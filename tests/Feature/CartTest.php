@@ -121,6 +121,6 @@ class CartTest extends StoreTestCase
 
         $html = $this->get('/')->assertOk()->getContent();
 
-        $this->assertMatchesRegularExpression('/cart-badge flex[^>]*>3<\/span>/', $html);
+        $this->assertMatchesRegularExpression('/cart-badge mv-badge is-on[^>]*>3<\/span>/', $html);
     }
 }

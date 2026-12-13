@@ -4,6 +4,9 @@ return [
     'email' => 'Email',
     'password' => 'Password',
     'email_placeholder' => 'name@email.com',
+    'tagline' => 'Global sound, Indonesian soul',
+    'back_to_shop' => 'Back to shop',
+    'show_password' => 'Show or hide password',
     'login' => [
         'title' => 'Sign In - Mavnus',
         'heading' => 'Sign In',

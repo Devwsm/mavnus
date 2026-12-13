@@ -1,90 +1,47 @@
-<div class="flex items-center justify-between border-b border-black/10 pb-4">
-    <div class="relative flex items-center gap-4">
-        <p class="text-sm font-semibold uppercase tracking-wide">
-            {{ __('site.listing.filter') }}
-        </p>
-
-        <button type="button" onclick="togglePriceFilter()" aria-expanded="false" aria-controls="priceFilterDropdown"
-            class="flex items-center gap-1.5 text-sm font-semibold uppercase underline tracking-wide">
-            {{ __('site.listing.price') }}
-            <i class="bi bi-chevron-down text-xs" aria-hidden="true"></i>
+@php
+    // ?price_min[]=1 (array) diabaikan: hanya angka biasa yang dipakai
+    $fMin = is_string(request('price_min')) && ctype_digit(request('price_min')) ? (int) request('price_min') : null;
+    $fMax = is_string(request('price_max')) && ctype_digit(request('price_max')) ? (int) request('price_max') : null;
+    $rp = fn($n) => 'Rp' . number_format($n, 0, ',', '.');
+    $range =
+        $fMin !== null && $fMax !== null
+            ? $rp($fMin) . ' - ' . $rp($fMax)
+            : ($fMin !== null
+                ? '≥ ' . $rp($fMin)
+                : ($fMax !== null
+                    ? '≤ ' . $rp($fMax)
+                    : null));
+@endphp
+<div class="flex flex-wrap items-center justify-between gap-3 border-y border-line py-3">
+    <div class="relative flex flex-wrap items-center gap-2">
+        <button type="button" data-sheet="priceSheet" aria-expanded="false" aria-controls="priceSheet"
+            class="mv-chip {{ $range ? 'is-on' : '' }}">
+            <i class="bi bi-sliders" aria-hidden="true"></i>{{ __('site.listing.price') }}
         </button>
+        @if ($range)
+            <a href="{{ route(request()->route()->getName()) }}" class="mv-chip"
+                aria-label="{{ __('site.listing.reset') }}">
+                {{ $range }} <i class="bi bi-x-lg text-xs" aria-hidden="true"></i>
+            </a>
+        @endif
 
-        {{-- Dropdown (tablet & desktop) --}}
-        <div id="priceFilterDropdown"
-            class="hidden absolute top-full left-0 mt-2 w-72 bg-white border border-black/10 rounded-lg shadow-lg p-4 z-20">
-            @include('components/price-filter-form', ['idPrefix' => 'desktop'])
+        {{-- Bottom sheet di mobile, popover di desktop --}}
+        <div id="priceSheet" class="mv-sheet" role="dialog" aria-label="{{ __('site.listing.price_filter_title') }}">
+            <div class="flex items-center justify-between mb-4">
+                <h2 class="mv-display text-3xl">{{ __('site.listing.price_filter_title') }}</h2>
+                <button type="button" data-sheet-close aria-label="{{ __('site.listing.close_price_filter') }}"
+                    class="mv-iconbtn text-black! hover:bg-black/5! text-2xl! md:hidden">
+                    <i class="bi bi-x" aria-hidden="true"></i>
+                </button>
+            </div>
+            @include('components/price-filter-form')
         </div>
     </div>
 
-    <div class="flex">
-        <p class="text-sm font-semibold uppercase tracking-wide">
-            {{ __('site.listing.products_count', ['count' => $products->total()]) }}
-        </p>
-    </div>
+    <p class="text-sm font-semibold">
+        {!! __('site.listing.products_count', [
+            'count' => '<span data-count="' . $products->total() . '">' . $products->total() . '</span>',
+        ]) !!}
+    </p>
 </div>
-
-{{-- Backdrop (mobile only) --}}
-<div id="priceFilterBackdrop"
-    class="hidden md:hidden! fixed inset-0 bg-black/50 z-70 opacity-0 pointer-events-none transition-opacity duration-300">
-</div>
-
-{{-- Drawer dari kiri (mobile only) --}}
-<div id="priceFilterDrawer"
-    class="fixed top-0 left-0 h-full w-3/4 bg-white text-black z-80
-    flex flex-col -translate-x-full transition-transform duration-300 md:hidden">
-
-    <div class="flex items-center justify-between p-6 border-b border-black/10">
-        <h2 class="text-lg font-bold uppercase tracking-wide">{{ __('site.listing.price_filter_title') }}</h2>
-        <button type="button" onclick="closePriceFilterMobile()"
-            aria-label="{{ __('site.listing.close_price_filter') }}" class="text-2xl">
-            <i class="bi bi-x" aria-hidden="true"></i>
-        </button>
-    </div>
-
-    <div class="p-6">
-        @include('components/price-filter-form', ['idPrefix' => 'mobile'])
-    </div>
-</div>
-
-@once
-    <script>
-        const priceFilterDropdown = document.getElementById('priceFilterDropdown');
-        const priceFilterDrawer = document.getElementById('priceFilterDrawer');
-        const priceFilterBackdrop = document.getElementById('priceFilterBackdrop');
-
-        function togglePriceFilter() {
-            if (window.innerWidth < 768) {
-                openPriceFilterMobile();
-            } else {
-                priceFilterDropdown.classList.toggle('hidden');
-                const priceToggleBtn = document.querySelector('[onclick="togglePriceFilter()"]');
-                priceToggleBtn?.setAttribute('aria-expanded', !priceFilterDropdown.classList.contains('hidden'));
-            }
-        }
-
-        function openPriceFilterMobile() {
-            priceFilterDrawer.classList.remove('-translate-x-full');
-            priceFilterBackdrop.classList.remove('hidden', 'opacity-0', 'pointer-events-none');
-            document.body.classList.add('overflow-hidden');
-        }
-
-        function closePriceFilterMobile() {
-            priceFilterDrawer.classList.add('-translate-x-full');
-            priceFilterBackdrop.classList.add('opacity-0', 'pointer-events-none');
-            document.body.classList.remove('overflow-hidden');
-            setTimeout(() => priceFilterBackdrop.classList.add('hidden'), 300);
-        }
-
-        priceFilterBackdrop.addEventListener('click', closePriceFilterMobile);
-
-        document.addEventListener('click', (e) => {
-            if (window.innerWidth >= 768) {
-                const isToggleBtn = e.target.closest('button')?.getAttribute('onclick') === 'togglePriceFilter()';
-                if (!priceFilterDropdown.contains(e.target) && !isToggleBtn) {
-                    priceFilterDropdown.classList.add('hidden');
-                }
-            }
-        });
-    </script>
-@endonce
+<div id="sheetBackdrop" class="mv-backdrop md:hidden" style="z-index:75" data-sheet-close></div>

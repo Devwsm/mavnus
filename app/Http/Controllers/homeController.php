@@ -23,7 +23,11 @@ class homeController extends Controller
             ->take(4)
             ->get();
 
-        return view('pages.home', compact('clothesProducts', 'accessoriesProducts'));
+        // Jumlah desain per kategori (tampil sebagai angka yang naik di kartu kategori)
+        $clothesCount = product::clothesCategory()->active()->count();
+        $accessoriesCount = product::accessoriesCategory()->active()->count();
+
+        return view('pages.home', compact('clothesProducts', 'accessoriesProducts', 'clothesCount', 'accessoriesCount'));
     }
 
     public function clothes()

@@ -21,85 +21,36 @@
         ['id' => 'footerHelpTitle', 'title' => __('site.footer.help_title'), 'links' => $footerHelp],
         ['id' => 'footerPolicyTitle', 'title' => __('site.footer.policy_title'), 'links' => $footerPolicy],
     ];
-    $footerLinkClass = 'inline-flex min-h-11 items-center text-sm text-white/70 hover:text-white transition';
+    $footerLinkClass = 'inline-flex min-h-11 items-center text-[15px] text-white/80 hover:text-white transition';
 @endphp
-<footer class="w-full bg-black text-white">
+<footer class="w-full bg-black text-white on-dark" style="content-visibility:auto;contain-intrinsic-size:auto 640px;">
     <div class="mx-auto w-full max-w-7xl px-6 lg:px-14">
 
-        <!-- ===================== Brand | Menu | Newsletter ===================== -->
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-x-10 gap-y-12 py-12 border-b border-white/10">
-
-            <!-- Brand + sosial media -->
-            <div
-                class="flex flex-col gap-5 items-center text-center md:items-start md:text-left md:order-1 lg:col-span-3">
-                <a href="{{ route('home') }}" class="inline-flex min-h-11 items-center">
-                    <img src="{{ \App\Support\Img::url('aset/logo/Whisnu-Santika_Logo-2025-White.webp', 'aset/logo/Whisnu-Santika_Logo-2025-White.png') }}"
-                        width="624" height="89" loading="lazy" decoding="async" alt="Whisnu Santika"
-                        class="w-44 h-auto">
-                </a>
-                <p class="text-sm text-white/70 leading-relaxed max-w-xs">{{ __('site.footer.about') }}</p>
-
-                <div class="flex items-center gap-0.5 text-lg">
-                    <a href="https://www.instagram.com/whisnusantika/" target="_blank" rel="noopener noreferrer"
-                        aria-label="Instagram Whisnu Santika"
-                        class="inline-flex min-h-11 min-w-10 items-center justify-center hover:opacity-70 transition"><i
-                            class="bi bi-instagram" aria-hidden="true"></i></a>
-                    <a href="https://www.youtube.com/@WhisnuSantika" target="_blank" rel="noopener noreferrer"
-                        aria-label="YouTube Whisnu Santika"
-                        class="inline-flex min-h-11 min-w-10 items-center justify-center hover:opacity-70 transition"><i
-                            class="bi bi-youtube" aria-hidden="true"></i></a>
-                    <a href="https://open.spotify.com/artist/6gvsmDZKW5wRvjKCPnbHDh?si=7jt9_kpmTsCcL-pVJYnblQ"
-                        target="_blank" rel="noopener noreferrer" aria-label="Spotify Whisnu Santika"
-                        class="inline-flex min-h-11 min-w-10 items-center justify-center hover:opacity-70 transition"><i
-                            class="bi bi-spotify" aria-hidden="true"></i></a>
-                </div>
+        {{-- Newsletter --}}
+        <div class="grid gap-8 lg:grid-cols-2 lg:items-end py-14 border-b border-white/10">
+            <div class="rv">
+                <h2 class="mv-display text-5xl sm:text-6xl max-w-md">{{ __('site.footer.newsletter_title') }}</h2>
             </div>
-
-            <!-- Menu: Belanja | Bantuan | Kebijakan -->
-            <nav aria-label="{{ __('site.footer.nav_label') }}"
-                class="grid grid-cols-2 sm:grid-cols-3 gap-x-8 gap-y-10 md:col-span-2 md:order-3 lg:col-span-5 lg:order-2">
-                @foreach ($footerGroups as $group)
-                    <div>
-                        <h2 id="{{ $group['id'] }}"
-                            class="text-xs font-bold uppercase tracking-widest text-white/60 mb-3">
-                            {{ $group['title'] }}</h2>
-                        <ul aria-labelledby="{{ $group['id'] }}" class="flex flex-col">
-                            @foreach ($group['links'] as $link)
-                                <li><a href="{{ $link['href'] }}"
-                                        class="{{ $footerLinkClass }}">{{ $link['label'] }}</a>
-                                </li>
-                            @endforeach
-                        </ul>
-                    </div>
-                @endforeach
-            </nav>
-
-            <!-- Newsletter -->
-            <div class="md:order-2 lg:col-span-4 lg:order-3 text-center md:text-left">
-                <h2 class="text-xs font-bold uppercase tracking-widest text-white/60 mb-4">
-                    {{ __('site.footer.newsletter_title') }}</h2>
-
+            <div class="rv" style="--i:1">
                 <form id="newsletterForm" action="{{ route('newsletter.subscribe') }}" method="POST" novalidate
-                    class="flex items-center border-b border-white/50 pb-2">
+                    class="flex items-center gap-1 rounded-full bg-white/10 pl-5 pr-1.5 focus-within:bg-white/15 transition">
                     @csrf
                     <label for="newsletterEmail" class="sr-only">{{ __('site.footer.email_label') }}</label>
-                    <input type="email" id="newsletterEmail" name="email"
+                    <input type="email" id="newsletterEmail" name="email" inputmode="email"
                         placeholder="{{ __('site.footer.email_placeholder') }}" autocomplete="email" required
                         maxlength="255"
-                        class="bg-transparent outline-none placeholder-white/60 text-white w-full text-sm">
+                        class="bg-transparent outline-none placeholder-white/60 text-white w-full text-base h-14">
                     {{-- Honeypot: manusia tidak melihatnya, bot biasanya mengisinya --}}
                     <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"
                         class="absolute left-[-9999px] h-0 w-0 opacity-0">
                     <button type="submit" aria-label="{{ __('site.footer.subscribe_aria') }}"
-                        class="inline-flex min-h-11 min-w-11 items-center justify-center text-xl shrink-0">
-                        <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                        class="mv-btn bg-white text-black hover:bg-white/90 min-h-11! w-11! px-0! shrink-0">
+                        <i class="bi bi-arrow-right text-lg" aria-hidden="true"></i>
                     </button>
                 </form>
-
-                <p id="newsletterMessage" role="status" aria-live="polite" class="text-xs mt-2 min-h-4"></p>
-
-                {{-- Tautan syarat & privasi diarahkan ke halaman /info (dulu salah ke beranda) --}}
-                <p class="text-xs text-white/60 mt-4 leading-relaxed">
+                <p id="newsletterMessage" role="status" aria-live="polite" class="text-sm mt-2 min-h-5 pl-5"></p>
+                {{-- Tautan syarat & privasi diarahkan ke halaman /info --}}
+                <p class="text-xs text-white/60 mt-2 pl-5 leading-relaxed">
                     {!! __('site.footer.newsletter_note', [
                         'brand' => '<a href="' . e(route('home')) . '" class="underline hover:text-white">Mavnus</a>',
                         'terms' =>
@@ -119,17 +70,53 @@
             </div>
         </div>
 
-        <!-- ===================== Bahasa + Wilayah + Copyright ===================== -->
-        <div class="py-6 flex flex-col-reverse md:flex-row items-center justify-between gap-4 text-xs text-white/70">
+        {{-- Brand + menu --}}
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-x-10 gap-y-10 py-12">
+            <div class="md:col-span-5 flex flex-col gap-5 rv">
+                <a href="{{ route('home') }}" class="inline-flex min-h-11 items-center">
+                    <img src="{{ \App\Support\Img::url('aset/logo/Whisnu-Santika_Logo-2025-White.webp', 'aset/logo/Whisnu-Santika_Logo-2025-White.png') }}"
+                        width="624" height="89" loading="lazy" decoding="async" alt="Whisnu Santika"
+                        class="w-44 h-auto">
+                </a>
+                <p class="text-sm text-white/70 leading-relaxed max-w-xs">{{ __('site.footer.about') }}</p>
+                <div class="flex items-center gap-2">
+                    @foreach ([['https://www.instagram.com/whisnusantika/', 'bi-instagram', 'Instagram'], ['https://www.youtube.com/@WhisnuSantika', 'bi-youtube', 'YouTube'], ['https://open.spotify.com/artist/6gvsmDZKW5wRvjKCPnbHDh?si=7jt9_kpmTsCcL-pVJYnblQ', 'bi-spotify', 'Spotify']] as [$url, $icon, $name])
+                        <a href="{{ $url }}" target="_blank" rel="noopener noreferrer"
+                            aria-label="{{ $name }} Whisnu Santika"
+                            class="inline-flex w-11 h-11 items-center justify-center rounded-full border border-white/20 text-lg hover:bg-white hover:text-black transition"><i
+                                class="bi {{ $icon }}" aria-hidden="true"></i></a>
+                    @endforeach
+                </div>
+            </div>
+
+            <nav aria-label="{{ __('site.footer.nav_label') }}"
+                class="md:col-span-7 grid grid-cols-2 sm:grid-cols-3 gap-x-8 gap-y-10">
+                @foreach ($footerGroups as $n => $group)
+                    <div class="rv" style="--i:{{ $n + 1 }}">
+                        <h2 id="{{ $group['id'] }}" class="text-sm font-bold text-white/60 mb-2">
+                            {{ $group['title'] }}</h2>
+                        <ul aria-labelledby="{{ $group['id'] }}" class="flex flex-col">
+                            @foreach ($group['links'] as $link)
+                                <li><a href="{{ $link['href'] }}"
+                                        class="{{ $footerLinkClass }}">{{ $link['label'] }}</a></li>
+                            @endforeach
+                        </ul>
+                    </div>
+                @endforeach
+            </nav>
+        </div>
+
+        {{-- Bahasa + wilayah + copyright --}}
+        <div
+            class="py-6 border-t border-white/10 flex flex-col-reverse md:flex-row items-center justify-between gap-4 text-xs text-white/70">
             <p class="text-center md:text-left">
                 {!! __('site.footer.copyright', [
                     'year' => date('Y'),
                     'brand' => '<a href="' . e(route('home')) . '" class="hover:text-white">Mavnus</a>',
                 ]) !!}
             </p>
-
             <div class="flex flex-col sm:flex-row items-center gap-3 sm:gap-6">
-                {{-- Toko ini hanya melayani Indonesia & harga hanya dalam Rupiah (tidak ada pilihan negara/mata uang) --}}
+                {{-- Toko ini hanya melayani Indonesia & harga hanya dalam Rupiah --}}
                 <p>
                     <span class="text-white/60">{{ __('site.footer.region_title') }}:</span>
                     <span class="font-semibold text-white">{{ __('site.footer.region_value') }}</span>
@@ -161,7 +148,7 @@
 
         form.addEventListener('submit', async (e) => {
             e.preventDefault();
-            message.className = 'text-xs mt-2 min-h-4 text-white/70';
+            message.className = 'text-sm mt-2 min-h-5 pl-5 text-white/70';
             message.textContent = footerI18n.sending;
 
             try {
@@ -177,18 +164,18 @@
                 const data = await res.json().catch(() => ({}));
 
                 if (res.ok) {
-                    message.className = 'text-xs mt-2 min-h-4 text-green-400';
+                    message.className = 'text-sm mt-2 min-h-5 pl-5 text-green-400';
                     message.textContent = data.message || footerI18n.subscribed;
                     form.reset();
                 } else {
                     const first = data.errors ? Object.values(data.errors)[0][0] : null;
-                    message.className = 'text-xs mt-2 min-h-4 text-red-400';
+                    message.className = 'text-sm mt-2 min-h-5 pl-5 text-red-400';
                     message.textContent = first || (res.status === 429 ?
                         footerI18n.tooMany :
                         footerI18n.failed);
                 }
             } catch (err) {
-                message.className = 'text-xs mt-2 min-h-4 text-red-400';
+                message.className = 'text-sm mt-2 min-h-5 pl-5 text-red-400';
                 message.textContent = footerI18n.networkFailed;
             }
         });

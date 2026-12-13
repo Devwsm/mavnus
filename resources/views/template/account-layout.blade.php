@@ -9,7 +9,7 @@
         (dipakai account-edit.blade.php karena udah ada sticky "Simpan Perubahan" sendiri)
 --}}
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" class="bg-black">
 
 <head>
     <meta charset="UTF-8">
@@ -29,6 +29,8 @@
     <meta property="og:url" content="{{ url()->current() }}">
     <meta property="og:image" content="@yield('og_image', asset('aset/logo/Whisnu-Santika_Logo-2025-2-White.png'))">
 
+    <meta name="theme-color" content="#000000">
+    @include('components/mv-config')
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     <link rel="icon" href="{{ asset('aset/logo/Whisnu-Santika_Logo-2025-2-White.png') }}" type="image/png">
 </head>

@@ -1,6 +1,7 @@
-//
-import Swal from "sweetalert2";
-window.Swal = Swal; // biar bisa dipanggil dari script inline di Blade
+import "./swal";
+import "./ui";
+import "./nav";
+import "./cart";
 
 // Input yang cuma boleh angka (nomor HP). Pakai atribut `data-digits-only`
 // di <input>-nya. Event delegation, jadi otomatis berlaku juga buat

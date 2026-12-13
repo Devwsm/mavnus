@@ -1,94 +1,85 @@
-<section class="flex flex-col w-full max-w-7xl gap-20 p-6 lg:p-14">
+@php
+    $clothesCount = $clothesCount ?? $clothesProducts->count();
+    $accessoriesCount = $accessoriesCount ?? $accessoriesProducts->count();
+    $tiles = [
+        [
+            'route' => route('clothes'),
+            'label' => __('site.nav.clothes'),
+            'count' => $clothesCount,
+            'img' => $clothesProducts->first()?->images->first(),
+        ],
+        [
+            'route' => route('accessoris'),
+            'label' => __('site.nav.accessories'),
+            'count' => $accessoriesCount,
+            'img' => $accessoriesProducts->first()?->images->first(),
+        ],
+    ];
+    $sections = [
+        [
+            'title' => __('site.nav.clothes'),
+            'route' => route('clothes'),
+            'items' => $clothesProducts,
+            'detail' => 'product_detail.clothes',
+            'empty' => __('site.listing.empty_clothes'),
+        ],
+        [
+            'title' => __('site.nav.accessories'),
+            'route' => route('accessoris'),
+            'items' => $accessoriesProducts,
+            'detail' => 'product_detail.accessories',
+            'empty' => __('site.listing.empty_accessories'),
+        ],
+    ];
+@endphp
 
-    <!-- ===================== clothes ===================== -->
-    <div class="flex flex-col gap-6">
-        <!-- ===================== Section Header ===================== -->
-        <div class="flex items-end text-black justify-between border-b border-black/10 pb-4">
-            <h2 class="text-2xl md:text-3xl font-bold uppercase tracking-wide">
-                {{ __('site.nav.clothes') }}
-            </h2>
-            <a href="{{ route('clothes') }}"
-                class="text-sm font-semibold uppercase tracking-wide underline underline-offset-4 decoration-black/30 hover:decoration-black transition">
-                {{ __('site.home.shop_all') }}
+{{-- Kategori --}}
+<section class="w-full bg-band" aria-label="{{ __('site.home.shop_category') }}">
+    <div class="mx-auto max-w-7xl px-4 md:px-6 lg:px-14 py-8 lg:py-12 grid grid-cols-2 gap-3 md:gap-5">
+        @foreach ($tiles as $n => $tile)
+            <a href="{{ $tile['route'] }}" class="mv-tile rv-pop p-5 md:p-8 md:min-h-80" style="--i:{{ $n }}">
+                @if ($tile['img'])
+                    <img src="{{ Storage::url($tile['img']->image_path) }}" alt="" width="600" height="600"
+                        loading="lazy" decoding="async">
+                @endif
+                <span class="mv-display text-3xl md:text-6xl">{{ $tile['label'] }}</span>
+                <span class="flex items-center justify-between mt-2 text-sm md:text-base text-white/85">
+                    <span><span data-count="{{ $tile['count'] }}">{{ $tile['count'] }}</span>
+                        {{ __('site.home.designs') }}</span>
+                    <i class="bi bi-arrow-up-right text-lg md:text-2xl" aria-hidden="true"></i>
+                </span>
             </a>
-        </div>
-
-        <!-- ===================== Product clothes Grid ===================== -->
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-
-            @forelse ($clothesProducts as $product)
-                <a href="{{ route('product_detail.clothes', $product->slug) }}"
-                    class="group flex flex-col bg-black gap-4 p-5 rounded-2xl overflow-hidden border border-white/5 hover:border-white/15 hover:bg-black/80 transition-all duration-300">
-                    <div class="w-full aspect-square overflow-hidden rounded-lg">
-                        @if ($product->images->first())
-                            <img src="{{ Storage::url($product->images->first()->image_path) }}" decoding="async"
-                                alt="{{ $product->name }}"
-                                class="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105">
-                        @else
-                            <div class="w-full h-full flex items-center justify-center bg-white/5">
-                                <i class="bi bi-image text-white/20 text-3xl"></i>
-                            </div>
-                        @endif
-                    </div>
-                    <div class="flex flex-col text-center gap-1">
-                        <h3 class="text-sm font-semibold uppercase tracking-wide text-white transition">
-                            {{ $product->name }}
-                        </h3>
-                        <p class="text-sm text-white/70">{{ $product->formatted_price }}</p>
-                    </div>
-                </a>
-            @empty
-                <p class="col-span-full text-center text-black/60 text-sm py-10">
-                    {{ __('site.listing.empty_clothes') }}
-                </p>
-            @endforelse
-
-        </div>
-    </div>
-
-    <!-- ===================== Accessoris ===================== -->
-    <div class="flex flex-col gap-6">
-        <!-- ===================== Section Header ===================== -->
-        <div class="flex items-end text-black justify-between border-b border-black/10 pb-4">
-            <h2 class="text-2xl md:text-3xl font-bold uppercase tracking-wide">
-                {{ __('site.nav.accessories') }}
-            </h2>
-            <a href="{{ route('accessoris') }}"
-                class="text-sm font-semibold uppercase tracking-wide underline underline-offset-4 decoration-black/30 hover:decoration-black transition">
-                {{ __('site.home.shop_all') }}
-            </a>
-        </div>
-
-        <!-- ===================== Product Accessoris Grid ===================== -->
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-
-            @forelse ($accessoriesProducts as $product)
-                <a href="{{ route('product_detail.accessories', $product->slug) }}"
-                    class="group flex flex-col bg-black gap-4 p-5 rounded-2xl overflow-hidden border border-white/5 hover:border-white/15 hover:bg-black/80 transition-all duration-300">
-                    <div class="w-full aspect-square overflow-hidden rounded-lg">
-                        @if ($product->images->first())
-                            <img src="{{ Storage::url($product->images->first()->image_path) }}" loading="lazy"
-                                decoding="async" alt="{{ $product->name }}"
-                                class="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105">
-                        @else
-                            <div class="w-full h-full flex items-center justify-center bg-white/5">
-                                <i class="bi bi-image text-white/20 text-3xl"></i>
-                            </div>
-                        @endif
-                    </div>
-                    <div class="flex flex-col text-center gap-1">
-                        <h3 class="text-sm font-semibold uppercase tracking-wide text-white transition">
-                            {{ $product->name }}
-                        </h3>
-                        <p class="text-sm text-white/70">{{ $product->formatted_price }}</p>
-                    </div>
-                </a>
-            @empty
-                <p class="col-span-full text-center text-black/60 text-sm py-10">
-                    {{ __('site.listing.empty_accessories') }}
-                </p>
-            @endforelse
-
-        </div>
+        @endforeach
     </div>
 </section>
+
+{{-- Produk terbaru --}}
+<div class="flex flex-col w-full max-w-7xl gap-14 lg:gap-20 px-4 md:px-6 lg:px-14 py-12 lg:py-20">
+    @foreach ($sections as $sec)
+        <section class="flex flex-col gap-6" style="content-visibility:auto;contain-intrinsic-size:auto 600px;">
+            <div class="flex items-end justify-between gap-4">
+                <h2 class="mv-display text-5xl md:text-7xl rv-title"><span>{{ $sec['title'] }}</span></h2>
+                <a href="{{ $sec['route'] }}" class="mv-chip shrink-0 rv">{{ __('site.home.shop_all') }}<i
+                        class="bi bi-arrow-right" aria-hidden="true"></i></a>
+            </div>
+
+            @if ($sec['items']->isNotEmpty())
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-x-3 gap-y-7 md:gap-x-5">
+                    @foreach ($sec['items'] as $product)
+                        @include('components/product-card', [
+                            'product' => $product,
+                            'routeName' => $sec['detail'],
+                            'i' => $loop->index,
+                            'eager' => false,
+                        ])
+                    @endforeach
+                </div>
+            @else
+                <div class="rounded-3xl border border-dashed border-line bg-white/60 py-14 text-center rv">
+                    <p class="mv-display text-3xl">{{ __('site.listing.empty_title') }}</p>
+                    <p class="text-sm text-muted mt-2">{{ $sec['empty'] }}</p>
+                </div>
+            @endif
+        </section>
+    @endforeach
+</div>

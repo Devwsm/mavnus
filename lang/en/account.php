@@ -5,6 +5,8 @@ return [
     'subtitle' => 'Manage your information & orders here.',
     'my_orders' => 'My Orders',
     'view_all' => 'View All',
+    'orders_total_label' => 'orders in total',
+    'member_since' => 'Member since :year',
     'info' => 'Account Information',
     'name' => 'Name',
     'email' => 'Email',

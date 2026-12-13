@@ -21,7 +21,7 @@
     <meta property="og:image" content="@yield('og_image', asset('aset/logo/Whisnu-Santika_Logo-2025-2-White.png'))">
     <meta name="twitter:card" content="summary_large_image">
 
-    {{-- Dipasang di <head> (bukan di app.js) supaya SUDAH ada sebelum script inline di halaman jalan.
+    {{-- Dipasang di <head> supaya SUDAH ada sebelum script inline di halaman jalan.
         Semua teks dari server/API yang disisipkan lewat innerHTML WAJIB lewat fungsi ini,
         kalau tidak, nama produk berisi <script> / <img onerror> akan dieksekusi di browser pembeli. --}}
     <script>
@@ -35,6 +35,7 @@
             })[ch]);
         }
     </script>
+    @include('components/mv-config')
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     <link rel="icon"
@@ -44,9 +45,13 @@
 </head>
 
 <body class="bg-black flex flex-col w-full">
+    <a href="#main-content"
+        class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-100 focus:bg-white focus:text-black focus:px-4 focus:py-2 focus:rounded-full">{{ __('site.nav.skip') }}</a>
     @include('components/navbar')
     <div class="flex flex-col justify-center items-center">
         @yield('content')
     </div>
     @include('components/footer')
 </body>
+
+</html>

@@ -12,12 +12,12 @@
         {{-- Previous --}}
         @if ($paginator->onFirstPage())
             <span aria-disabled="true" aria-label="{{ __('pagination.previous') }}"
-                class="w-9 h-9 flex items-center justify-center rounded-lg text-gray-300 cursor-not-allowed">
+                class="w-11 h-11 flex items-center justify-center rounded-full text-gray-300 cursor-not-allowed">
                 <i class="bi bi-chevron-left text-sm"></i>
             </span>
         @else
             <a href="{{ $paginator->previousPageUrl() }}" rel="prev" aria-label="{{ __('pagination.previous') }}"
-                class="w-9 h-9 flex items-center justify-center rounded-lg bg-white text-gray-500 shadow-sm shadow-black/5 hover:text-black transition">
+                class="w-11 h-11 flex items-center justify-center rounded-full border border-line bg-white text-muted hover:border-black hover:text-black transition">
                 <i class="bi bi-chevron-left text-sm"></i>
             </a>
         @endif
@@ -27,7 +27,7 @@
             {{-- "Three Dots" Separator --}}
             @if (is_string($element))
                 <span aria-disabled="true"
-                    class="w-9 h-9 flex items-center justify-center text-gray-300 text-sm select-none">
+                    class="w-11 h-11 flex items-center justify-center text-gray-300 text-sm select-none">
                     {{ $element }}
                 </span>
             @endif
@@ -37,12 +37,12 @@
                 @foreach ($element as $page => $url)
                     @if ($page == $paginator->currentPage())
                         <span aria-current="page"
-                            class="w-9 h-9 flex items-center justify-center rounded-lg bg-black text-white text-sm font-semibold">
+                            class="w-11 h-11 flex items-center justify-center rounded-full bg-black text-white text-sm font-semibold">
                             {{ $page }}
                         </span>
                     @else
                         <a href="{{ $url }}" aria-label="{{ __('Go to page :page', ['page' => $page]) }}"
-                            class="w-9 h-9 flex items-center justify-center rounded-lg bg-white text-gray-500 shadow-sm shadow-black/5 hover:text-black text-sm transition">
+                            class="w-11 h-11 flex items-center justify-center rounded-full border border-line bg-white text-muted hover:border-black hover:text-black text-sm transition">
                             {{ $page }}
                         </a>
                     @endif
@@ -53,12 +53,12 @@
         {{-- Next --}}
         @if ($paginator->hasMorePages())
             <a href="{{ $paginator->nextPageUrl() }}" rel="next" aria-label="{{ __('pagination.next') }}"
-                class="w-9 h-9 flex items-center justify-center rounded-lg bg-white text-gray-500 shadow-sm shadow-black/5 hover:text-black transition">
+                class="w-11 h-11 flex items-center justify-center rounded-full border border-line bg-white text-muted hover:border-black hover:text-black transition">
                 <i class="bi bi-chevron-right text-sm"></i>
             </a>
         @else
             <span aria-disabled="true" aria-label="{{ __('pagination.next') }}"
-                class="w-9 h-9 flex items-center justify-center rounded-lg text-gray-300 cursor-not-allowed">
+                class="w-11 h-11 flex items-center justify-center rounded-full text-gray-300 cursor-not-allowed">
                 <i class="bi bi-chevron-right text-sm"></i>
             </span>
         @endif

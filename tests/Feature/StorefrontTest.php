@@ -81,7 +81,7 @@ class StorefrontTest extends StoreTestCase
         $html = $this->get('/')->getContent();
 
         $this->assertStringContainsString('function escapeHtml', $html);
-        $this->assertLessThan(strpos($html, 'function openCart'), strpos($html, 'function escapeHtml'));
+        $this->assertLessThan(strpos($html, 'window.MV'), strpos($html, 'function escapeHtml'));
     }
 
     // ---------- newsletter ----------

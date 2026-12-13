@@ -5,6 +5,8 @@ return [
     'subtitle' => 'Kelola informasi & pesanan kamu di sini.',
     'my_orders' => 'Pesanan Saya',
     'view_all' => 'Lihat Semua',
+    'orders_total_label' => 'total pesanan',
+    'member_since' => 'Member sejak :year',
     'info' => 'Informasi Akun',
     'name' => 'Nama',
     'email' => 'Email',
