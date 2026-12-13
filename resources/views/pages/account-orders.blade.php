@@ -13,7 +13,7 @@
         @include('components/errors/alerts')
 
         <div class="hidden lg:block">
-            <h1 class="mv-display text-7xl">{{ __('account.orders_title') }}</h1>
+            <h1 class="mv-display text-5xl">{{ __('account.orders_title') }}</h1>
             <p class="text-muted mt-2">{{ __('account.subtitle') }}</p>
         </div>
 
@@ -68,8 +68,7 @@
                         </div>
                         <div class="flex items-center justify-between pt-4 border-t border-line">
                             <span class="text-sm text-muted">{{ __('account.order_total') }}</span>
-                            <span
-                                class="mv-display normal-case text-3xl">Rp{{ number_format($order->total, 0, ',', '.') }}</span>
+                            <span class="mv-display text-2xl">Rp{{ number_format($order->total, 0, ',', '.') }}</span>
                         </div>
                     </a>
                 @empty

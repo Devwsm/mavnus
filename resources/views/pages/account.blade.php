@@ -25,7 +25,7 @@
         @include('components/errors/alerts')
 
         <div class="hidden lg:block">
-            <h1 class="mv-display text-7xl">{{ __('account.title') }}</h1>
+            <h1 class="mv-display text-5xl">{{ __('account.title') }}</h1>
             <p class="text-muted mt-2">{{ __('account.subtitle') }}</p>
         </div>
 
@@ -51,16 +51,15 @@
                     <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-3">
                         @foreach ($statusTiles as $n => $tile)
                             <a href="{{ route('account.orders', ['status' => $tile['key']]) }}"
-                                class="flex items-center gap-3 rounded-2xl border border-line p-3 transition hover:border-black active:scale-95">
+                                class="flex flex-col items-start gap-2 rounded-card border border-line p-3.5 transition hover:border-black active:scale-95">
                                 <span
                                     class="w-10 h-10 shrink-0 rounded-full flex items-center justify-center {{ $tile['tone'] }}">
                                     <i class="bi {{ $tile['icon'] }}" aria-hidden="true"></i>
                                 </span>
-                                <span class="min-w-0">
-                                    <span class="mv-display block text-3xl leading-none"
+                                <span class="min-w-0 w-full">
+                                    <span class="mv-display block text-2xl leading-none"
                                         data-count="{{ $orderCounts[$tile['key']] ?? 0 }}">{{ $orderCounts[$tile['key']] ?? 0 }}</span>
-                                    <span
-                                        class="block text-xs text-muted truncate">{{ __('order.status.' . $tile['key']) }}</span>
+                                    <span class="block text-xs text-muted">{{ __('order.status.' . $tile['key']) }}</span>
                                 </span>
                             </a>
                         @endforeach

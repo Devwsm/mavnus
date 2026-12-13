@@ -28,7 +28,7 @@
         {{-- Bottom sheet di mobile, popover di desktop --}}
         <div id="priceSheet" class="mv-sheet" role="dialog" aria-label="{{ __('site.listing.price_filter_title') }}">
             <div class="flex items-center justify-between mb-4">
-                <h2 class="mv-display text-3xl">{{ __('site.listing.price_filter_title') }}</h2>
+                <h2 class="mv-display text-xl">{{ __('site.listing.price_filter_title') }}</h2>
                 <button type="button" data-sheet-close aria-label="{{ __('site.listing.close_price_filter') }}"
                     class="mv-iconbtn text-black! hover:bg-black/5! text-2xl! md:hidden">
                     <i class="bi bi-x" aria-hidden="true"></i>

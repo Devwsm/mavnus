@@ -9,7 +9,7 @@
         </a>
         <div class="flex flex-col gap-8">
             <span class="mv-ball-hero" aria-hidden="true"></span>
-            <p class="mv-display text-8xl max-w-md">{{ __('auth.tagline') }}</p>
+            <p class="mv-display text-5xl xl:text-6xl max-w-md">{{ __('auth.tagline') }}</p>
         </div>
         <a href="{{ route('home') }}" class="text-sm text-white/70 hover:text-white w-fit">
             <i class="bi bi-arrow-left" aria-hidden="true"></i> {{ __('auth.back_to_shop') }}
@@ -30,7 +30,7 @@
 
         <div class="flex-1 flex items-center justify-center px-5 py-10 sm:px-10">
             <div class="w-full max-w-md">
-                <h1 class="mv-display text-6xl">{{ $heading }}</h1>
+                <h1 class="mv-display text-4xl sm:text-5xl">{{ $heading }}</h1>
                 <p class="text-muted mt-2 mb-8">{{ $sub }}</p>
                 {{ $slot }}
             </div>

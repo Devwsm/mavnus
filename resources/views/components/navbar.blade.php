@@ -16,7 +16,7 @@
 @endphp
 
 {{-- Header. Drawer, pencarian & keranjang sengaja di LUAR <header> (header ikut bergeser saat disembunyikan,
-     elemen fixed di dalamnya akan ikut bergeser). --}}
+    elemen fixed di dalamnya akan ikut bergeser). --}}
 <header id="mvHeader" class="mv-header on-dark">
     <div class="mv-header__in">
         {{-- Burger (mobile/tablet) --}}
@@ -118,7 +118,7 @@
 <div id="mobileMenu" class="mv-drawer mv-drawer--left on-dark" role="dialog" aria-modal="true"
     aria-label="{{ __('site.nav.open_menu') }}">
     <div class="flex items-center justify-between h-16 px-3">
-        <span class="mv-display text-xl text-white/60 pl-2">Mavnus</span>
+        <span class="mv-display text-lg text-white/60 pl-2">Mavnus</span>
         <button id="menuClose" type="button" data-menu-close aria-label="{{ __('site.nav.close_menu') }}"
             class="mv-iconbtn text-3xl!">
             <i class="bi bi-x" aria-hidden="true"></i>

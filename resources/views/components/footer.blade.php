@@ -29,7 +29,7 @@
         {{-- Newsletter --}}
         <div class="grid gap-8 lg:grid-cols-2 lg:items-end py-14 border-b border-white/10">
             <div class="rv">
-                <h2 class="mv-display text-5xl sm:text-6xl max-w-md">{{ __('site.footer.newsletter_title') }}</h2>
+                <h2 class="mv-display text-3xl sm:text-4xl max-w-md">{{ __('site.footer.newsletter_title') }}</h2>
             </div>
             <div class="rv" style="--i:1">
                 <form id="newsletterForm" action="{{ route('newsletter.subscribe') }}" method="POST" novalidate

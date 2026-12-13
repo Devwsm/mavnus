@@ -8,7 +8,7 @@
         <div class="relative flex items-center gap-4">
             <div class="relative shrink-0">
                 <div
-                    class="mv-display w-16 h-16 rounded-full bg-white text-black flex items-center justify-center text-4xl pt-1">
+                    class="w-16 h-16 rounded-full bg-white text-black flex items-center justify-center text-2xl font-semibold">
                     {{ Str::substr($user->name, 0, 1) }}
                 </div>
                 <a href="{{ route('account.edit') }}" aria-label="{{ __('account.menu.edit_profile') }}"

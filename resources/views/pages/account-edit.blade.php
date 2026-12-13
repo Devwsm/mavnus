@@ -18,7 +18,7 @@
                 <i class="bi bi-arrow-left text-lg"></i>
             </a>
             <div>
-                <h1 class="mv-display text-3xl lg:text-6xl">
+                <h1 class="mv-display text-xl lg:text-4xl">
                     {{ __('account.edit.title') }}</h1>
                 <p class="hidden lg:block text-muted mt-1">{{ __('account.edit.subtitle') }}</p>
             </div>

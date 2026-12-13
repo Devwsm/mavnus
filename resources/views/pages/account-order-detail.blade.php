@@ -20,7 +20,7 @@
                 <i class="bi bi-arrow-left text-lg"></i>
             </a>
             <div class="min-w-0 flex-1">
-                <h1 class="mv-display text-3xl lg:text-6xl truncate">
+                <h1 class="mv-display text-xl lg:text-4xl truncate">
                     {{ $order->order_number }}
                 </h1>
                 <p class="hidden lg:block text-muted mt-1">

@@ -28,14 +28,14 @@
 <section class="w-full bg-black overflow-hidden" style="padding-top: var(--hh);">
     {{-- Banner promo: satu gambar, satu tautan. Banner = elemen LCP, jadi dimuat paling awal. --}}
     <a href="{{ route('clothes') }}" aria-label="{{ __('site.home.banner_cta') }}"
-        class="mv-hero block w-full max-w-[100rem] mx-auto md:px-6 md:pt-6 lg:px-10 lg:pt-8">
+        class="mv-hero block w-full max-w-[100rem] mx-auto px-3 pt-3 md:px-6 md:pt-6 lg:px-10 lg:pt-8">
         <img src="{{ $banner1600 }}" srcset="{{ $banner800 }} 800w, {{ $banner1600 }} 1600w" sizes="100vw"
             alt="{{ __('site.home.banner_alt') }}" width="1600" height="400" loading="eager" fetchpriority="high"
-            decoding="async" class="w-full md:rounded-3xl object-cover">
+            decoding="async" class="w-full rounded-card md:rounded-3xl object-cover">
     </a>
 
     {{-- Ticker (animasi CSS murni, ringan) --}}
-    <div class="mv-marquee mv-hero-ticker mt-6" aria-hidden="true">
+    <div class="mv-marquee mv-hero-ticker mt-4" aria-hidden="true">
         <div class="mv-marquee__track">
             @foreach ([0, 1] as $copy)
                 <div class="mv-marquee__group">

@@ -9,7 +9,13 @@
         "Instrument Sans", ui-sans-serif, system-ui, sans-serif,
         "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol",
         "Noto Color Emoji";
-    --font-display: "Big Shoulders Display", "Arial Narrow", Impact, sans-serif;
+    /* Satu keluarga font saja: lebih ringan dan lebih kalem */
+    --font-display: var(--font-sans);
+
+    /* Sudut: 3 ukuran saja supaya bentuknya konsisten */
+    --radius-field: 14px; /* input, hasil pencarian */
+    --radius-card: 20px; /* foto produk, kartu kecil */
+    --radius-panel: 24px; /* panel, tile, banner, sheet */
 
     --color-ground: #f5f7fa;
     --color-band: #e6edf7;
@@ -158,9 +164,9 @@
     .mv-nav a {
         position: relative;
         padding: 0.5rem 0;
-        font-size: 0.95rem;
-        font-weight: 600;
-        color: rgb(255 255 255 / 0.6);
+        font-size: 0.9rem;
+        font-weight: 500;
+        color: rgb(255 255 255 / 0.65);
         transition: color 0.2s;
     }
     .mv-nav a::after {
@@ -298,12 +304,12 @@
         display: flex;
         align-items: center;
         gap: 0.75rem;
-        font-family: var(--font-display);
-        font-weight: 800;
-        font-size: 3rem;
-        line-height: 1.05;
-        text-transform: uppercase;
-        color: rgb(255 255 255 / 0.55);
+        padding: 0.35rem 0;
+        font-weight: 600;
+        font-size: 1.85rem;
+        line-height: 1.15;
+        letter-spacing: -0.02em;
+        color: rgb(255 255 255 / 0.6);
         opacity: 0;
         transform: translate3d(-16px, 0, 0);
         transition: color 0.2s;
@@ -375,7 +381,7 @@
     .mv-search__body {
         background: #fff;
         color: #000;
-        border-radius: 0 0 28px 28px;
+        border-radius: 0 0 var(--radius-panel) var(--radius-panel);
         max-height: min(70dvh, 34rem);
         overflow-y: auto;
         overscroll-behavior: contain;
@@ -417,7 +423,7 @@
         align-items: center;
         gap: 0.9rem;
         padding: 0.55rem;
-        border-radius: 16px;
+        border-radius: var(--radius-field);
         transition: background-color 0.15s;
         animation: mv-in-up 0.4s var(--ease-expo) both;
         animation-delay: calc(var(--i, 0) * 35ms);
@@ -506,7 +512,7 @@
         min-height: 48px;
         padding: 0 1.5rem;
         border-radius: 999px;
-        font-weight: 700;
+        font-weight: 600;
         font-size: 0.95rem;
         text-align: center;
         transition:
@@ -569,7 +575,7 @@
         min-height: 52px;
         padding: 0 1rem;
         border: 1.5px solid var(--color-line);
-        border-radius: 14px;
+        border-radius: var(--radius-field);
         background: #fff;
         font-size: 16px; /* cegah zoom otomatis di iOS */
         transition:
@@ -592,7 +598,7 @@
     .mv-panel {
         background: #fff;
         border: 1px solid var(--color-line);
-        border-radius: 22px;
+        border-radius: var(--radius-panel);
     }
     .mv-strength {
         display: grid;
@@ -619,12 +625,12 @@
 
     /* ================= Produk ================= */
     .mv-display {
-        font-family: var(--font-display);
-        font-weight: 800;
-        text-transform: uppercase;
-        line-height: 0.95;
-        letter-spacing: 0.005em;
+        font-family: var(--font-sans);
+        font-weight: 600;
+        line-height: 1.1;
+        letter-spacing: -0.025em;
         overflow-wrap: break-word;
+        text-wrap: balance;
     }
     .mv-card {
         display: block;
@@ -633,7 +639,7 @@
         position: relative;
         aspect-ratio: 1;
         overflow: hidden;
-        border-radius: 18px;
+        border-radius: var(--radius-card);
         background: #000;
     }
     .mv-card__media img {
@@ -654,7 +660,7 @@
         padding: 0.2rem 0.65rem;
         border-radius: 999px;
         font-size: 0.72rem;
-        font-weight: 700;
+        font-weight: 600;
         background: var(--color-cobalt);
         color: #fff;
     }
@@ -666,9 +672,9 @@
         display: flex;
         flex-direction: column;
         justify-content: flex-end;
-        min-height: 15rem;
+        min-height: 13rem;
         overflow: hidden;
-        border-radius: 26px;
+        border-radius: var(--radius-panel);
         background: #000;
         color: #fff;
         isolation: isolate;
@@ -714,12 +720,10 @@
         display: flex;
         flex-shrink: 0;
         align-items: center;
-        gap: 2rem;
-        padding: 0.7rem 2rem 0.7rem 0;
-        font-family: var(--font-display);
-        font-weight: 800;
-        font-size: 1.35rem;
-        text-transform: uppercase;
+        gap: 1.75rem;
+        padding: 0.65rem 1.75rem 0.65rem 0;
+        font-weight: 600;
+        font-size: 0.9rem;
         white-space: nowrap;
     }
     .mv-marquee__ball {
@@ -752,11 +756,11 @@
     }
     @keyframes mv-hero {
         from {
-            clip-path: inset(0 0 100% 0 round 24px);
+            clip-path: inset(0 0 100% 0 round 20px);
             transform: scale(1.06);
         }
         to {
-            clip-path: inset(0 0 0 0 round 24px);
+            clip-path: inset(0 0 0 0 round 20px);
             transform: none;
         }
     }
@@ -824,7 +828,7 @@
         z-index: 80;
         padding: 1.25rem 1.25rem
             calc(1.25rem + env(safe-area-inset-bottom, 0px));
-        border-radius: 28px 28px 0 0;
+        border-radius: var(--radius-panel) var(--radius-panel) 0 0;
         background: #fff;
         color: #000;
         visibility: hidden;
@@ -845,7 +849,7 @@
             position: absolute;
             inset: calc(100% + 0.5rem) auto auto 0;
             width: 21rem;
-            border-radius: 20px;
+            border-radius: var(--radius-card);
             border: 1px solid var(--color-line);
             box-shadow: 0 20px 40px -20px rgb(0 0 0 / 0.35);
             padding: 1.25rem;
@@ -884,12 +888,14 @@
         padding: 0.35rem 0.8rem;
         border-radius: 999px;
         font-size: 0.75rem;
-        font-weight: 700;
+        font-weight: 600;
     }
     .mv-bottomnav {
         position: fixed;
-        inset: auto 0.75rem calc(0.75rem + env(safe-area-inset-bottom, 0px))
-            0.75rem;
+        inset: auto 0 calc(0.75rem + env(safe-area-inset-bottom, 0px)) 0;
+        width: calc(100% - 1.5rem);
+        max-width: 26rem;
+        margin-inline: auto;
         z-index: 40;
         background: #000;
         border-radius: 999px;
@@ -922,15 +928,14 @@
 
     /* ================= SweetAlert2 ikut tema ================= */
     .mv-swal {
-        border-radius: 24px !important;
+        border-radius: var(--radius-panel) !important;
         font-family: var(--font-sans) !important;
         padding: 1.75rem 1.25rem !important;
     }
     .mv-swal .swal2-title {
-        font-family: var(--font-display);
-        font-weight: 800;
-        text-transform: uppercase;
-        font-size: 1.9rem;
+        font-weight: 600;
+        letter-spacing: -0.02em;
+        font-size: 1.4rem;
     }
     .mv-swal .swal2-actions {
         gap: 0.6rem;

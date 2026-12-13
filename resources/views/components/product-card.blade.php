@@ -30,7 +30,7 @@
         @endif
     </div>
     <div class="flex flex-col md:flex-row md:items-start md:justify-between gap-1 md:gap-3 pt-3 px-1">
-        <h3 class="mv-display text-[1.35rem] md:text-2xl leading-[0.95]">{{ $product->name }}</h3>
+        <h3 class="mv-display text-[0.95rem] md:text-lg leading-snug">{{ $product->name }}</h3>
         <p class="text-sm font-semibold text-muted md:text-black whitespace-nowrap md:pt-0.5">
             {{ $product->formatted_price }}</p>
     </div>

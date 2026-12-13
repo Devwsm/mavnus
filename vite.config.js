@@ -12,11 +12,6 @@ export default defineConfig({
                 bunny("Instrument Sans", {
                     weights: [400, 500, 600],
                 }),
-                // Font judul (kondensed tebal) - cuma 1 bobot supaya ringan
-                bunny("Big Shoulders Display", {
-                    weights: [800],
-                    preload: false,
-                }),
             ],
         }),
         tailwindcss(),

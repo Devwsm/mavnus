@@ -10,7 +10,7 @@
     <div id="cartDrawer" class="mv-drawer mv-drawer--right on-dark" role="dialog" aria-modal="true"
         aria-label="{{ __('site.cart.label') }}">
         <div class="flex items-center justify-between h-16 px-5 border-b border-white/10 shrink-0">
-            <h2 class="mv-display text-3xl">{{ __('site.cart.title') }} <span id="cartCount"
+            <h2 class="mv-display text-2xl">{{ __('site.cart.title') }} <span id="cartCount"
                     class="text-white/50 text-2xl"></span></h2>
             <button id="cartClose" type="button" data-cart-close aria-label="{{ __('site.cart.close') }}"
                 class="mv-iconbtn text-3xl! -mr-2">
@@ -35,7 +35,7 @@
             style="padding-bottom: calc(1.25rem + env(safe-area-inset-bottom, 0px));">
             <div class="flex items-baseline justify-between">
                 <span class="text-white/60">{{ __('site.cart.total') }}</span>
-                <span id="cartTotal" class="mv-display normal-case text-4xl">Rp0</span>
+                <span id="cartTotal" class="mv-display text-3xl">Rp0</span>
             </div>
             <a href="{{ route('order.checkout') }}"
                 class="mv-btn mv-btn--brick w-full min-h-14! text-base">{{ __('site.cart.checkout') }}</a>
