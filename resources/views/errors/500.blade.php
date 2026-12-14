@@ -1,12 +1,10 @@
-@extends('template.bare-layout')
+@extends('layouts.bare')
 @section('content')
-    <div class="min-h-screen bg-black flex flex-col uppercase items-center justify-center text-center px-4">
-        <h1 class="text-8xl font-bold text-white">500</h1>
-        <p class="text-2xl font-semibold text-white mt-4">{{ __('site.errors.server_title') }}</p>
-        <p class="text-white mt-2">{{ __('site.errors.server_text') }}</p>
-        <a href="{{ route('home') }}"
-            class="mt-6 px-4 py-2 bg-white text-black rounded-lg font-semibold hover:bg-gray-100 transition">
-            {{ __('site.errors.back_home') }}
-        </a>
-    </div>
+    <main id="main-content" class="min-h-dvh bg-ground flex flex-col items-center justify-center text-center px-5 py-16">
+        <span class="inline-flex items-center justify-center h-24 w-24 rounded-full bg-band text-4xl rotate-6 mb-6"><i class="bi bi-tools" aria-hidden="true"></i></span>
+        <p class="mv-display text-8xl md:text-9xl text-cobalt">500</p>
+        <h1 class="mv-display text-3xl md:text-4xl mt-2">{{ __('site.errors.server_title') }}</h1>
+        <p class="text-muted mt-3 max-w-md">{{ __('site.errors.server_text') }}</p>
+        <a href="{{ route('home') }}" class="mv-btn mv-btn--ink mt-8 min-h-14! px-8!"><i class="bi bi-arrow-left" aria-hidden="true"></i>{{ __('site.errors.back_home') }}</a>
+    </main>
 @endsection

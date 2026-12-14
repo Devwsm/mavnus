@@ -43,7 +43,7 @@
 
     <div id="scheduledAtWrapper{{ $suffix }}" style="display: {{ $scheduled ? 'block' : 'none' }};"
         data-default-hour="{{ $defHour }}" data-default-minute="{{ $defMinute }}">
-        @include('components.dashboard.release-schedule-picker', [
+        @include('partials.dashboard-release-picker', [
             'id' => $pickerId,
             'date' => $date,
             'hour' => $hour,

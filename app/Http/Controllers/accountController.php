@@ -12,7 +12,7 @@ class accountController extends Controller
     // Halaman akun customer (read-only overview) - cuma bisa diakses kalau udah login
     public function index()
     {
-        return view('pages.account', [
+        return view('account.index', [
             'user' => Auth::user(),
             // Ringkasan status pesanan buat quick-access di halaman profil
             'orderCounts' => Order::countByStatus(Auth::id()),
@@ -22,7 +22,7 @@ class accountController extends Controller
     // Halaman edit profil - terpisah dari halaman overview, diakses lewat ikon pensil
     public function edit()
     {
-        return view('pages.account-edit', [
+        return view('account.edit', [
             'user' => Auth::user(),
         ]);
     }
@@ -111,7 +111,7 @@ class accountController extends Controller
         $filters = ['all' => __('account.filter_all')]
             + collect(Order::STATUSES)->mapWithKeys(fn($s) => [$s => __('order.status.' . $s)])->all();
 
-        return view('pages.account-orders', [
+        return view('account.orders', [
             'user'         => Auth::user(),
             'orders'       => $orders,
             'statusFilter' => $status,
@@ -129,7 +129,7 @@ class accountController extends Controller
 
         $order->load('items');
 
-        return view('pages.account-order-detail', [
+        return view('account.order-detail', [
             'user'  => Auth::user(),
             'order' => $order,
         ]);

@@ -195,24 +195,24 @@ Dibangun dengan **Laravel 13** (PHP 8.4.1 atau lebih baru), MySQL, Tailwind CSS 
 <details>
 <summary><strong>Folder dan file lainnya</strong></summary>
 
-| Lokasi                                           | Fungsi                                                                                                    |
-| ------------------------------------------------ | --------------------------------------------------------------------------------------------------------- |
-| `routes/web.php`                                 | Daftar semua alamat halaman dan siapa yang boleh membukanya.                                              |
-| `config/mavnus.php`                              | Pengaturan khas toko: bahasa tersedia, batas waktu pesanan, retensi keranjang, email.                     |
-| `config/services.php`                            | Pengaturan RajaOngkir. File `config/` lain adalah bawaan Laravel.                                         |
-| `database/migrations/`                           | Riwayat pembuatan dan perubahan tabel database.                                                           |
-| `database/seeders/`                              | Pembuat 3 akun tim awal.                                                                                  |
-| `lang/id/`, `lang/en/`                           | Terjemahan per topik (lihat [mengubah teks](#mengubah-teks-atau-terjemahan)).                             |
-| `resources/views/pages/`                         | Halaman utuh: beranda, produk, checkout, akun, login, info, dan halaman dashboard.                        |
-| `resources/views/components/`                    | Potongan tampilan yang dipakai ulang: menu atas, banner, footer, keranjang, filter, tombol bahasa.        |
-| `resources/views/template/`                      | Kerangka halaman: layout pembeli, layout akun, layout dashboard.                                          |
-| `resources/views/emails/`, `exports/`, `errors/` | Email, invoice PDF, dan halaman error (404, 429, 500, 503).                                               |
-| `resources/css/`, `js/`                          | Gaya tampilan (Tailwind) dan skrip pendukung.                                                             |
-| `public/`                                        | Aset yang bisa diakses langsung (logo, banner, `index.php`). Folder `build/` dibuat otomatis saat deploy. |
-| `scripts/`                                       | Pembuat font ikon.                                                                                        |
-| `tests/Feature/`                                 | Tes otomatis: akun, keranjang, checkout, status pesanan, produk, akses tim, tampilan toko, dan bahasa.    |
-| `.github/workflows/deploy.yml`                   | Resep auto deploy ke hosting.                                                                             |
-| `.env.example`                                   | Contoh pengaturan untuk komputer sendiri.                                                                 |
+| Lokasi                                                         | Fungsi                                                                                                            |
+| -------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| `routes/web.php`                                               | Daftar semua alamat halaman dan siapa yang boleh membukanya.                                                      |
+| `config/mavnus.php`                                            | Pengaturan khas toko: bahasa tersedia, batas waktu pesanan, retensi keranjang, email.                             |
+| `config/services.php`                                          | Pengaturan RajaOngkir. File `config/` lain adalah bawaan Laravel.                                                 |
+| `database/migrations/`                                         | Riwayat pembuatan dan perubahan tabel database.                                                                   |
+| `database/seeders/`                                            | Pembuat 3 akun tim awal.                                                                                          |
+| `lang/id/`, `lang/en/`                                         | Terjemahan per topik (lihat [mengubah teks](#mengubah-teks-atau-terjemahan)).                                     |
+| `resources/views/store/`, `auth/`, `account/`, `dashboard/`    | Halaman utuh: toko (beranda, produk, checkout, bantuan), login/daftar, akun member, dan dashboard tim.            |
+| `resources/views/partials/`, `components/`                     | Potongan tampilan: menu atas, tab bar, footer, keranjang, kartu produk, filter (partials) dan komponen dashboard. |
+| `resources/views/layouts/`                                     | Kerangka halaman: `store`, `account`, `bare` (login/error), dan `dashboard`.                                      |
+| `resources/views/emails/`, `exports/`, `errors/`               | Email, invoice PDF, dan halaman error (404, 429, 500, 503).                                                       |
+| `resources/css/`, `js/`                                        | Gaya tampilan (Tailwind) dan skrip pendukung.                                                                     |
+| `public/`                                                      | Aset yang bisa diakses langsung (logo, banner, `index.php`). Folder `build/` dibuat otomatis saat deploy.         |
+| `scripts/`                                                     | Pembuat font ikon.                                                                                                |
+| `tests/Feature/Store`, `Account`, `Dashboard`, `tests/Support` | Tes otomatis per area: toko, akun member, dashboard tim, dan kelas dasar tes.                                     |
+| `.github/workflows/deploy.yml`                                 | Resep auto deploy ke hosting.                                                                                     |
+| `.env.example`                                                 | Contoh pengaturan untuk komputer sendiri.                                                                         |
 
 </details>
 

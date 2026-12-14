@@ -3,6 +3,7 @@
 return [
     'title' => 'Info - Mavnus',
     'description' => 'Informasi seputar Mavnus: kebijakan, kontak, dan bantuan.',
+    'kicker' => 'Pusat bantuan',
     'heading' => 'Informasi & Bantuan',
     'subheading' => 'Semua yang perlu kamu tahu soal belanja di Mavnus.',
     'search' => [

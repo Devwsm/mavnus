@@ -29,7 +29,7 @@ class MemberController extends Controller
             'withOrders' => User::has('orders')->count(),
         ];
 
-        return view('pages.dashboard.members', compact('members', 'stats', 'q'));
+        return view('dashboard.members', compact('members', 'stats', 'q'));
     }
 
     public function show(User $user)
@@ -40,7 +40,7 @@ class MemberController extends Controller
         $totalSpent = (int) $user->orders()->where('status', 'completed')->sum('total');
         $statusCounts = Order::countByStatus($user->id);
 
-        return view('pages.dashboard.member-detail', [
+        return view('dashboard.member-detail', [
             'member'       => $user,
             'orders'       => $orders,
             'orderCount'   => array_sum($statusCounts),

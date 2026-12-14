@@ -54,7 +54,7 @@ class visitorController extends Controller
             ->paginate(15)
             ->withQueryString();
 
-        return view('pages.dashboard.visitors', compact(
+        return view('dashboard.visitors', compact(
             'totalVisits',
             'totalUniqueVisitors',
             'visitsToday',
@@ -80,6 +80,6 @@ class visitorController extends Controller
             ->paginate(20);
         $maxPageVisit = max(1, optional($pages->first())->total ?? 1);
 
-        return view('pages.dashboard.visitor-pages', compact('pages', 'maxPageVisit'));
+        return view('dashboard.visitor-pages', compact('pages', 'maxPageVisit'));
     }
 }

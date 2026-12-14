@@ -58,7 +58,7 @@ class productController extends Controller
             ->orderBy('stock')
             ->get();
 
-        return view('pages.dashboard.produk', compact('products', 'lowStockVariants', 'lowStockAccessories'));
+        return view('dashboard.produk', compact('products', 'lowStockVariants', 'lowStockAccessories'));
     }
 
     public function store(Request $request)
@@ -397,6 +397,6 @@ class productController extends Controller
             abort(404);
         }
 
-        return view('pages.product_detail', compact('product'));
+        return view('store.product', compact('product'));
     }
 }

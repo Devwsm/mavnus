@@ -1,4 +1,4 @@
-@extends('template.bare-layout')
+@extends('layouts.bare')
 @section('content')
     <div class="min-h-screen bg-black flex text-white items-center justify-center text-center">
         <img src="{{ \App\Support\Img::url('aset/mavnus-maintenance.webp', 'aset/mavnus-maintenance.png') }}"

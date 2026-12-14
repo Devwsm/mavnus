@@ -23,7 +23,7 @@ class dashboardController extends Controller
         $orderStatusCounts = Order::countByStatus();
         $omzetPerBulan = $this->monthlyRevenue(6);
 
-        return view('pages.dashboard.index', [
+        return view('dashboard.index', [
             // Perlu ditindak
             'pendingOrders'       => $orderStatusCounts['pending'],
             'lowStockCount'       => $stock['low'],

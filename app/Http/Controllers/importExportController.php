@@ -24,7 +24,7 @@ class importExportController extends Controller
      */
     public function index()
     {
-        return view('pages.dashboard.import-export');
+        return view('dashboard.import-export');
     }
 
     // ================= Invoice & laporan pesanan =================

@@ -12,13 +12,13 @@ class authController extends Controller
     // Halaman masuk akun customer
     public function login()
     {
-        return view('pages.login');
+        return view('auth.login');
     }
 
     // Halaman daftar akun customer
     public function register()
     {
-        return view('pages.register');
+        return view('auth.register');
     }
 
     public function processRegister(Request $request)

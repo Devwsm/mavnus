@@ -27,7 +27,7 @@ class homeController extends Controller
         $clothesCount = product::clothesCategory()->active()->count();
         $accessoriesCount = product::accessoriesCategory()->active()->count();
 
-        return view('pages.home', compact('clothesProducts', 'accessoriesProducts', 'clothesCount', 'accessoriesCount'));
+        return view('store.home', compact('clothesProducts', 'accessoriesProducts', 'clothesCount', 'accessoriesCount'));
     }
 
     public function clothes()
@@ -40,7 +40,7 @@ class homeController extends Controller
             ->latest()
             ->paginate(12)
             ->withQueryString();
-        return view('pages.clothes', compact('products'));
+        return view('store.clothes', compact('products'));
     }
 
     public function accessoris()
@@ -53,12 +53,12 @@ class homeController extends Controller
             ->latest()
             ->paginate(12)
             ->withQueryString();
-        return view('pages.accessoris', compact('products'));
+        return view('store.accessories', compact('products'));
     }
 
     public function footerInfo()
     {
-        return view('pages.footer-info');
+        return view('store.help');
     }
 
     // ?price_min[]=1 (array) atau ?price_min=abc bikin query error 500 — cuma terima angka biasa

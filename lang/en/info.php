@@ -3,6 +3,7 @@
 return [
     'title' => 'Info - Mavnus',
     'description' => 'Information about Mavnus: policies, contact, and help.',
+    'kicker' => 'Help center',
     'heading' => 'Information & Help',
     'subheading' => 'Everything you need to know about shopping at Mavnus.',
     'search' => [

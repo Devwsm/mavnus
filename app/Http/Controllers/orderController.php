@@ -40,13 +40,13 @@ class orderController extends Controller
         // per page & bisa lagi difilter) supaya angkanya selalu total asli.
         $statusCounts = Order::countByStatus();
 
-        return view('pages.dashboard.orders', compact('orders', 'status', 'statusCounts', 'filters'));
+        return view('dashboard.orders', compact('orders', 'status', 'statusCounts', 'filters'));
     }
 
     public function dashboardShow(Order $order)
     {
         $order->load('items.product.images');
-        return view('pages.dashboard.order-detail', compact('order'));
+        return view('dashboard.order-detail', compact('order'));
     }
 
     public function updateStatus(Request $request, Order $order)
@@ -98,7 +98,7 @@ class orderController extends Controller
             return redirect()->route('home')->with('error', __('checkout.msg.cart_empty'));
         }
 
-        return view('pages.checkout', compact('cartItems'));
+        return view('store.checkout', compact('cartItems'));
     }
 
     public function store(Request $request, RajaOngkirService $rajaOngkir)
@@ -308,7 +308,7 @@ class orderController extends Controller
         }
 
         $order->load('items');
-        return view('pages.order-success', compact('order'));
+        return view('store.order-success', compact('order'));
     }
 
     // Berat dalam gram, minimal 1 (syarat API ongkir). Dipakai di hitung ongkir & di dalam transaksi

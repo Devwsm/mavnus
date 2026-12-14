@@ -33,7 +33,7 @@ class AppServiceProvider extends ServiceProvider
 
         // Jumlah isi keranjang dirender langsung di HTML (badge navbar). Dulu dihitung lewat
         // request fetch() tambahan di SETIAP halaman yang dibuka.
-        View::composer('components.cart', function ($view) {
+        View::composer('partials.cart', function ($view) {
             $key = CartSession::peek();
 
             $view->with('cartCount', $key
@@ -42,7 +42,7 @@ class AppServiceProvider extends ServiceProvider
         });
 
         // Badge stok menipis di navbar dashboard (dihitung sekali per halaman, dipakai bersama kartu dashboard)
-        View::composer('components.dashboard.navbar', function ($view) {
+        View::composer('partials.dashboard-navbar', function ($view) {
             $view->with('navLowStockCount', Stock::lowCount());
         });
     }

@@ -12,7 +12,7 @@ class loginController extends Controller
     // Halaman login staff - gak dilink di mana pun di sisi customer
     public function crewLogin()
     {
-        return view('pages.crew-login');
+        return view('auth.crew-login');
     }
 
     public function prosesLogin(Request $request)

@@ -26,7 +26,7 @@ if (drawer && MV) {
         [0, 1]
             .map(
                 () =>
-                    '<div class="flex gap-4 py-4"><div class="mv-skel bg-white/10! w-20 h-20 shrink-0"></div><div class="flex-1 flex flex-col gap-2 pt-1"><div class="mv-skel bg-white/10! h-3 w-3/4"></div><div class="mv-skel bg-white/10! h-3 w-1/3"></div></div></div>',
+                    '<div class="flex gap-4 py-4"><div class="mv-skel bg-ground! w-20 h-20 shrink-0"></div><div class="flex-1 flex flex-col gap-2 pt-1"><div class="mv-skel bg-ground! h-3 w-3/4"></div><div class="mv-skel bg-ground! h-3 w-1/3"></div></div></div>',
             )
             .join("");
 
@@ -63,18 +63,18 @@ if (drawer && MV) {
                     item,
                     i,
                 ) => `<div class="mv-cart-row" data-id="${Number(item.id)}" style="--i:${i}"><div>
-            <div class="flex gap-4 py-4 border-b border-white/10">
-              <div class="w-20 h-20 rounded-2xl overflow-hidden bg-[#111] shrink-0 flex items-center justify-center">${
+            <div class="flex gap-4 py-4 border-b border-line">
+              <div class="w-20 h-20 rounded-2xl overflow-hidden bg-ground shrink-0 flex items-center justify-center">${
                   item.image
                       ? `<img src="${esc(item.image)}" alt="${esc(item.name)}" width="80" height="80" loading="lazy" class="w-full h-full object-cover">`
-                      : '<i class="bi bi-image text-white/20 text-xl" aria-hidden="true"></i>'
+                      : '<i class="bi bi-image text-muted text-xl" aria-hidden="true"></i>'
               }</div>
               <div class="flex-1 min-w-0 flex flex-col gap-1">
                 <div class="flex items-start justify-between gap-2">
                   <span class="font-semibold leading-snug line-clamp-2">${esc(item.name)}</span>
                   <button type="button" data-act="rm" data-id="${Number(item.id)}" aria-label="${esc(t.removeItem.replace(":name", item.name))}" class="mv-iconbtn w-9! h-9! -mr-2 -mt-1 text-base!"><i class="bi bi-trash" aria-hidden="true"></i></button>
                 </div>
-                ${item.size ? `<span class="text-xs text-white/60">${esc(t.size)}: ${esc(item.size)}</span>` : ""}
+                ${item.size ? `<span class="text-xs text-muted">${esc(t.size)}: ${esc(item.size)}</span>` : ""}
                 <div class="flex items-center justify-between gap-2 pt-2">
                   <div class="mv-stepper">
                     <button type="button" data-act="dec" data-id="${Number(item.id)}" data-q="${Number(item.quantity)}" aria-label="${esc(t.decreaseItem.replace(":name", item.name))}">-</button>
@@ -98,7 +98,7 @@ if (drawer && MV) {
             .then(renderCart)
             .catch(() => {
                 empty.hidden = true;
-                list.innerHTML = `<p class="py-10 text-center text-sm text-white/60">${esc(t.loadFailed)}</p>`;
+                list.innerHTML = `<p class="py-10 text-center text-sm text-muted">${esc(t.loadFailed)}</p>`;
             });
     }
 

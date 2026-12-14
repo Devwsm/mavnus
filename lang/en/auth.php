@@ -5,6 +5,7 @@ return [
     'password' => 'Password',
     'email_placeholder' => 'name@email.com',
     'tagline' => 'Global sound, Indonesian soul',
+    'sticker' => 'Welcome!',
     'back_to_shop' => 'Back to shop',
     'show_password' => 'Show or hide password',
     'login' => [
