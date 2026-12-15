@@ -27,4 +27,22 @@ return [
 
     // Bahasa yang dipakai kalau pengunjung belum pernah memilih
     'default_locale' => 'id',
+
+    // Data kontak & identitas resmi, dipakai di halaman Info & Bantuan. Sumber: whisnusantika.com
+    // (halaman /privasi dan /profile). Kalau ada perubahan, cukup ubah di sini (lalu config:cache).
+    'contact' => [
+        'company' => 'PT Whisnu Santika Musik',
+        'website' => 'https://whisnusantika.com',
+        'privacy_url' => 'https://whisnusantika.com/privasi',
+        // Pertanyaan umum & pesanan
+        'email' => 'info@whisnusantika.com',
+        // Kolaborasi brand & partnership
+        'email_brand' => 'marketing@whisnusantika.com',
+        // Data pribadi / pelindungan data (pengendali data)
+        'email_privacy' => 'legal@whisnusantika.com',
+        'instagram' => 'https://www.instagram.com/whisnusantika',
+        'tiktok' => 'https://www.tiktok.com/@whisnusantika',
+        'youtube' => 'https://youtube.com/@whisnusantika',
+        'spotify' => 'https://open.spotify.com/artist/6gvsmDZKW5wRvjKCPnbHDh',
+    ],
 ];

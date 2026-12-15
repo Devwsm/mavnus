@@ -4,5 +4,6 @@
     'tone' => 'bg-ink text-white',
     'icon' => 'bi-box-seam',
     'detailRoute' => 'product_detail.accessories',
+    'emptyVariant' => 'accessories',
     'emptyText' => __('site.listing.empty_accessories'),
 ])

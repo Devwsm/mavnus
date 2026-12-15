@@ -20,11 +20,14 @@ return [
     ],
     'contact' => [
         'title' => 'Hubungi Kami',
-        'p1' => 'Ada pertanyaan soal pesanan, produk, atau kendala lainnya? Tim kami siap membantu.',
-        'email' => 'Email',
-        'whatsapp' => 'WhatsApp',
-        'hours_label' => 'Jam operasional',
-        'hours_value' => 'Senin–Jumat, 09.00–17.00 WIB',
+        'p1' => 'Ada pertanyaan soal pesanan, produk, atau kolaborasi? Kirim email ke tim Whisnu Santika, kami siap membantu.',
+        'general' => 'Pertanyaan & pesanan',
+        'brand' => 'Brand & partnership',
+        'privacy' => 'Data pribadi',
+    ],
+    'channels' => [
+        'title' => 'Kanal resmi',
+        'text' => 'Ikuti Whisnu Santika untuk kabar rilis, jadwal tur, dan merch terbaru.',
     ],
     'terms' => [
         'title' => 'Syarat & Ketentuan',
@@ -36,8 +39,10 @@ return [
     ],
     'privacy' => [
         'title' => 'Kebijakan Privasi',
-        'p1' => 'Kami menghargai privasi kamu. Data pribadi yang kamu berikan (nama, alamat, kontak) hanya digunakan untuk keperluan pemrosesan pesanan dan komunikasi terkait transaksi.',
-        'p2' => 'Kami tidak akan membagikan, menjual, atau menyewakan data pribadimu kepada pihak ketiga tanpa izin, kecuali diwajibkan oleh hukum yang berlaku.',
+        'p1' => 'Data pribadi yang kamu berikan (nama, email, nomor HP, dan alamat) hanya dipakai untuk memproses pesanan, pengiriman, dan komunikasi terkait transaksi. Pengendali Data Pribadi adalah :company, sesuai UU No. 27 Tahun 2022 tentang Pelindungan Data Pribadi.',
+        'p2' => 'Kami tidak menjual, menyewakan, atau memperdagangkan data pribadimu. Data hanya dibagikan secara terbatas kepada penyedia hosting dan infrastruktur, pihak yang membantu pemenuhan dan pengiriman pesanan, atau instansi berwenang jika diwajibkan oleh hukum.',
+        'p3' => 'Kamu berhak mengakses, memperbarui, dan meminta penghapusan datamu. Hubungi :email, atau hapus akunmu langsung dari halaman Edit Profil.',
+        'full' => 'Baca kebijakan privasi lengkap',
     ],
     'cookie' => [
         'title' => 'Kebijakan Cookie',

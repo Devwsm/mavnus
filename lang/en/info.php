@@ -20,11 +20,14 @@ return [
     ],
     'contact' => [
         'title' => 'Contact Support',
-        'p1' => 'Have a question about an order, a product, or anything else? Our team is ready to help.',
-        'email' => 'Email',
-        'whatsapp' => 'WhatsApp',
-        'hours_label' => 'Business hours',
-        'hours_value' => 'Monday–Friday, 09:00–17:00 WIB',
+        'p1' => 'Have a question about an order, a product, or a collaboration? Email the Whisnu Santika team, we\'re happy to help.',
+        'general' => 'Questions & orders',
+        'brand' => 'Brand & partnership',
+        'privacy' => 'Personal data',
+    ],
+    'channels' => [
+        'title' => 'Official channels',
+        'text' => 'Follow Whisnu Santika for release news, tour dates, and the latest merch.',
     ],
     'terms' => [
         'title' => 'Terms & Conditions',
@@ -36,8 +39,10 @@ return [
     ],
     'privacy' => [
         'title' => 'Privacy Policy',
-        'p1' => 'We value your privacy. The personal data you provide (name, address, contact) is only used for order processing and transaction-related communication.',
-        'p2' => 'We will not share, sell, or rent your personal data to third parties without permission, unless required by applicable law.',
+        'p1' => 'The personal data you provide (name, email, phone number, and address) is only used to process orders, shipping, and transaction-related communication. The Personal Data Controller is :company, in line with Indonesia\'s Law No. 27 of 2022 on Personal Data Protection.',
+        'p2' => 'We do not sell, rent, or trade your personal data. It is only shared on a limited basis with hosting and infrastructure providers, parties that help fulfil and ship orders, or authorities where required by law.',
+        'p3' => 'You have the right to access, update, and request deletion of your data. Contact :email, or delete your account directly from the Edit Profile page.',
+        'full' => 'Read the full privacy policy',
     ],
     'cookie' => [
         'title' => 'Cookie Policy',
