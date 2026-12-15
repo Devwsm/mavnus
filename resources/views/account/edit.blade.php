@@ -8,7 +8,7 @@
 @section('hideBottomNav', 'yes')
 @section('content')
     <section id="main-content"
-        class="flex flex-col w-full bg-ground gap-4 p-3 sm:p-6 lg:p-14 pt-(--hh) pb-28 lg:pb-14 min-h-screen">
+        class="flex flex-col w-full bg-ground gap-4 px-3 sm:px-6 lg:px-12 pt-(--hh) pb-28 lg:pb-14 min-h-screen max-w-400 mx-auto w-full">
         @include('partials.alerts')
 
         {{-- Top bar: back + judul --}}
@@ -24,8 +24,8 @@
             </div>
         </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
-            <div class="lg:col-span-2 lg:col-start-1">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-6 items-start">
+            <div class="lg:col-span-8">
                 <form id="editProfileForm" action="{{ route('account.update') }}" method="POST"
                     class="flex flex-col gap-5 mv-panel p-4 sm:p-6">
                     @csrf
@@ -92,6 +92,9 @@
                         <i class="bi bi-trash3"></i> {{ __('account.edit.delete_button') }}
                     </button>
                 </div>
+            </div>
+            <div class="lg:col-span-4 hidden lg:block">
+                @include('partials.account.aside', ['withInfo' => false])
             </div>
         </div>
     </section>

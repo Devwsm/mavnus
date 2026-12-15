@@ -16,9 +16,9 @@
     @endphp
     <main id="main-content" class="w-full max-w-400 px-4 md:px-8 lg:px-12 pb-16" style="padding-top: calc(var(--hh) + 1.5rem);">
         {{-- Pembuka --}}
-        <header class="rounded-4xl bg-sun px-6 py-9 md:px-12 md:py-14 relative overflow-hidden">
+        <header class="rounded-4xl bg-ink text-white px-6 py-9 md:px-12 md:py-14 relative overflow-hidden">
             <p class="text-sm font-bold">{{ __('info.kicker') }}</p>
-            <h1 class="mv-display text-5xl md:text-8xl mt-1 rv-title"><span>{{ __('info.heading') }}</span></h1>
+            <h1 class="mv-display mv-h-page mt-1 rv-title"><span>{{ __('info.heading') }}</span></h1>
             <p class="mt-4 max-w-xl text-lg">{{ __('info.subheading') }}</p>
             <span class="absolute -right-4 -bottom-10 text-9xl md:scale-200 origin-bottom-right leading-none opacity-15 -rotate-12 select-none" aria-hidden="true"><i class="bi bi-life-preserver"></i></span>
         </header>
@@ -30,11 +30,11 @@
                 <span><span class="block text-sm text-muted">{{ __('info.contact.email') }}</span><span class="font-bold break-all">support@mavnus.com</span></span>
             </a>
             <div class="mv-panel p-5 flex items-center gap-4 rv" style="--i:1">
-                <span class="w-12 h-12 shrink-0 rounded-full bg-leaf text-ink flex items-center justify-center text-xl"><i class="bi bi-whatsapp" aria-hidden="true"></i></span>
+                <span class="w-12 h-12 shrink-0 rounded-full bg-cobalt text-white flex items-center justify-center text-xl"><i class="bi bi-whatsapp" aria-hidden="true"></i></span>
                 <span><span class="block text-sm text-muted">{{ __('info.contact.whatsapp') }}</span><span class="font-bold">+62 812-xxxx-xxxx</span></span>
             </div>
             <div class="mv-panel p-5 flex items-center gap-4 rv" style="--i:2">
-                <span class="w-12 h-12 shrink-0 rounded-full bg-lime flex items-center justify-center text-xl"><i class="bi bi-clock" aria-hidden="true"></i></span>
+                <span class="w-12 h-12 shrink-0 rounded-full bg-hot text-white flex items-center justify-center text-xl"><i class="bi bi-clock" aria-hidden="true"></i></span>
                 <span><span class="block text-sm text-muted">{{ __('info.contact.hours_label') }}</span><span class="font-bold">{{ __('info.contact.hours_value') }}</span></span>
             </div>
         </div>
@@ -61,17 +61,17 @@
                 <p class="text-muted leading-relaxed">{{ __('info.returns.p1') }}</p>
                 <ul class="grid gap-2">
                     @foreach (['li1', 'li2', 'li3'] as $li)
-                        <li class="flex gap-3 text-muted leading-relaxed"><i class="bi bi-check-circle-fill text-leaf mt-0.5" aria-hidden="true"></i><span>{{ __("info.returns.$li") }}</span></li>
+                        <li class="flex gap-3 text-muted leading-relaxed"><i class="bi bi-check-circle-fill text-cobalt mt-0.5" aria-hidden="true"></i><span>{{ __("info.returns.$li") }}</span></li>
                     @endforeach
                 </ul>
             </section>
 
             <section id="contact" style="{{ $scrollMt }}" class="lg:col-span-2 rounded-4xl bg-ink text-white p-6 md:p-10 flex flex-col md:flex-row md:items-center justify-between gap-6 rv">
                 <div class="max-w-xl">
-                    <h2 class="mv-display text-4xl md:text-5xl text-lime">{{ __('info.contact.title') }}</h2>
+                    <h2 class="mv-display text-4xl md:text-5xl text-white">{{ __('info.contact.title') }}</h2>
                     <p class="mt-3 text-white/70 leading-relaxed">{{ __('info.contact.p1') }}</p>
                 </div>
-                <a href="mailto:support@mavnus.com" class="mv-btn mv-btn--lime min-h-14! px-8! shrink-0"><i class="bi bi-envelope" aria-hidden="true"></i>support@mavnus.com</a>
+                <a href="mailto:support@mavnus.com" class="mv-btn mv-btn--hot min-h-14! px-8! shrink-0"><i class="bi bi-envelope" aria-hidden="true"></i>support@mavnus.com</a>
             </section>
 
             {{-- Kebijakan: akordeon supaya ringkas dan enak dipindai --}}

@@ -37,7 +37,7 @@
                 <span>{{ $item['label'] }}</span>
             </a>
         @endforeach
-        <button type="button" onclick="confirmLogoutMobile()" class="text-red-300!">
+        <button type="button" onclick="confirmLogoutMobile()" class="text-hot-soft!">
             <i class="bi bi-box-arrow-right text-lg" aria-hidden="true"></i>
             <span>{{ __('account.menu.logout') }}</span>
         </button>

@@ -23,30 +23,35 @@
                 title: @json(__('site.alerts.error_title')),
                 // Pesan di-escape lewat JS (bukan disisipkan mentah ke template literal) supaya
                 // karakter ` atau ${ di pesan error tidak bisa merusak/menyuntik script ini
-                html: '<ul style="text-align: left; padding-left: 1.2rem;">' +
+                html: '<ul class="mv-swal-list">' +
                     @json($errors->all()).map(msg => '<li>' + escapeHtml(msg) + '</li>').join('') +
                     '</ul>',
-                confirmButtonColor: '#B71C1C',
+                confirmButtonText: @json(__('site.alerts.ok')),
+                customClass: { confirmButton: 'mv-btn mv-btn--hot' },
             });
         });
     </script>
 @endif
-
 @if (session('success'))
     <script>
         document.addEventListener('DOMContentLoaded', () => {
+            // Kabar baik tampil sebagai toast kecil di atas, hilang sendiri
             Swal.fire({
+                toast: true,
+                position: 'top',
                 icon: 'success',
-                title: @json(__('site.alerts.success_title')),
-                text: @json(session('success')),
-                confirmButtonColor: '#1C7B1C ',
-                timer: 2500,
+                iconHtml: '<i class="bi bi-check-lg" aria-hidden="true"></i>',
+                title: @json(session('success')),
+                showConfirmButton: false,
+                timer: 3500,
                 timerProgressBar: true,
+                customClass: { popup: 'mv-toast' },
+                showClass: { popup: 'mv-swal-show' },
+                hideClass: { popup: 'mv-swal-hide' },
             });
         });
     </script>
 @endif
-
 @if (session('error'))
     <script>
         document.addEventListener('DOMContentLoaded', () => {
@@ -54,7 +59,8 @@
                 icon: 'error',
                 title: @json(__('site.alerts.failed_title')),
                 text: @json(session('error')),
-                confirmButtonColor: '#B71C1C',
+                confirmButtonText: @json(__('site.alerts.ok')),
+                customClass: { confirmButton: 'mv-btn mv-btn--hot' },
             });
         });
     </script>

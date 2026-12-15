@@ -1,6 +1,11 @@
 <?php
 
 return [
+    'hero_hi' => 'Halo, :name!',
+    'shop_more' => 'Lanjut belanja',
+    'help_title' => 'Butuh bantuan?',
+    'help_text' => 'Soal pesanan, pengiriman, atau tukar ukuran? Tim kami siap bantu.',
+    'help_cta' => 'Buka pusat bantuan',
     'title' => 'Akun Saya',
     'subtitle' => 'Kelola informasi & pesanan kamu di sini.',
     'my_orders' => 'Pesanan Saya',

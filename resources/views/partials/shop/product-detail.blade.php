@@ -42,7 +42,7 @@
         <!-- Info produk -->
         <div class="flex flex-col gap-6 mv-panel p-6 md:p-8">
             <div class="flex flex-col gap-3">
-                <span class="mv-chip w-fit bg-lime! border-lime! min-h-8! text-xs">{{ $catLabel }}</span>
+                <span class="mv-chip w-fit bg-hot! border-hot! text-white min-h-8! text-xs">{{ $catLabel }}</span>
                 <h1 class="mv-display text-4xl md:text-5xl">{{ $product->name }}</h1>
                 <p class="mv-display text-3xl text-cobalt-ink">{{ $product->formatted_price }}</p>
             </div>

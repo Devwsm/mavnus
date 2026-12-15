@@ -26,6 +26,8 @@ return [
         'recent' => 'Pencarian terakhir',
         'browse' => 'Jelajahi',
         'help' => 'Bantuan',
+        'recent_clear' => 'Hapus semua',
+        'recent_remove' => 'Hapus ":q" dari riwayat',
         'tabbar' => 'Navigasi utama',
     ],
     'meta' => [
@@ -156,6 +158,7 @@ return [
         'error_title' => 'Terjadi kesalahan',
         'success_title' => 'Berhasil',
         'failed_title' => 'Gagal',
+        'ok' => 'Oke, paham',
     ],
     'errors' => [
         'back_home' => 'Kembali ke Beranda',

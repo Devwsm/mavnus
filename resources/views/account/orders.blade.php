@@ -9,22 +9,14 @@
 @extends('layouts.account')
 @section('content')
     <section id="main-content"
-        class="flex flex-col w-full bg-ground gap-4 lg:gap-10 px-3 sm:px-6 lg:px-14 pt-(--hh) pb-28 lg:pb-14 min-h-screen">
+        class="flex flex-col w-full bg-ground gap-4 lg:gap-6 px-3 sm:px-6 lg:px-12 pt-(--hh) pb-28 lg:pb-14 min-h-screen max-w-400 mx-auto">
         @include('partials.alerts')
 
-        <div class="hidden lg:block">
-            <h1 class="mv-display text-5xl">{{ __('account.orders_title') }}</h1>
-            <p class="text-muted mt-2">{{ __('account.subtitle') }}</p>
-        </div>
+        @include('partials.account.header', ['active' => 'orders'])
 
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 lg:gap-8">
-            <div class="lg:col-span-1">
-                <div class="lg:sticky lg:top-28">
-                    @include('partials.account.menu', ['active' => 'orders'])
-                </div>
-            </div>
-
-            <div class="lg:col-span-2 flex flex-col gap-4">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-6 items-start">
+            <div class="lg:col-span-8 flex flex-col gap-4">
+                <h1 class="mv-display text-3xl lg:text-4xl hidden lg:block">{{ __('account.orders_title') }}</h1>
                 <div class="flex gap-2 overflow-x-auto pb-1 -mx-3 px-3 sm:mx-0 sm:px-0 no-scrollbar" role="navigation">
                     @foreach ($filters as $value => $label)
                         <a href="{{ route('account.orders', $value === 'all' ? [] : ['status' => $value]) }}"
@@ -36,10 +28,10 @@
                 @forelse ($orders as $order)
                     @php
                         $tone = match ($order->status) {
-                            'completed' => 'bg-green-50 text-green-700',
-                            'cancelled' => 'bg-red-50 text-red-700',
-                            'shipped', 'processing' => 'bg-blue-50 text-blue-700',
-                            default => 'bg-amber-50 text-amber-700',
+                            'completed' => 'bg-band text-cobalt-ink',
+                            'cancelled' => 'bg-hot/10 text-hot-deep',
+                            'shipped', 'processing' => 'bg-band text-cobalt-ink',
+                            default => 'bg-ground text-ink',
                         };
                     @endphp
                     <a href="{{ route('account.orders.show', $order) }}"
@@ -90,6 +82,9 @@
                 @if ($orders->hasPages())
                     <div class="mt-2">{{ $orders->links('partials.shop.pagination') }}</div>
                 @endif
+            </div>
+            <div class="lg:col-span-4 hidden lg:block">
+                @include('partials.account.aside', ['withInfo' => false])
             </div>
         </div>
     </section>

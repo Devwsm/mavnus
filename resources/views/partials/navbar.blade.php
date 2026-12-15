@@ -72,8 +72,12 @@
     <div class="mv-search__body">
         <div class="mv-search__inner">
             <div id="searchIdle" class="flex flex-col gap-5">
-                <div id="searchRecent" hidden>
-                    <p class="text-sm font-bold mb-2">{{ __('site.nav.recent') }}</p>
+                <div id="searchRecent" hidden data-remove-label="{{ __('site.nav.recent_remove') }}">
+                    <div class="flex items-center justify-between mb-2">
+                        <p class="text-sm font-bold">{{ __('site.nav.recent') }}</p>
+                        <button type="button" data-recent-clear
+                            class="text-sm font-bold text-hot hover:text-hot-deep underline underline-offset-4">{{ __('site.nav.recent_clear') }}</button>
+                    </div>
                     <div data-list class="flex flex-wrap gap-2"></div>
                 </div>
                 <div>

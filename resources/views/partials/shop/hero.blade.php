@@ -27,10 +27,10 @@
 <section class="w-full overflow-hidden" style="padding-top: var(--hh);">
     <div class="mx-auto max-w-400 px-4 md:px-8 lg:px-12 pt-6 pb-12 lg:pt-10 lg:pb-16 flex flex-col gap-8 lg:gap-10">
         {{-- Sambutan: judul besar di kiri, ajakan belanja di kanan --}}
-        <div class="grid lg:grid-cols-12 gap-6 lg:gap-10 lg:items-end">
+        <div class="grid lg:grid-cols-12 gap-6 lg:gap-10 lg:items-end *:min-w-0">
             <div class="lg:col-span-8 flex flex-col gap-5 items-start">
-                <span class="mv-chip bg-lime! border-lime! text-ink"><i class="bi bi-stars" aria-hidden="true"></i>{{ __('site.home.hero_kicker') }}</span>
-                <h1 class="mv-display text-6xl sm:text-7xl xl:text-9xl">{{ __('site.home.hero_title') }}</h1>
+                <span class="mv-chip bg-hot! border-hot! text-white"><i class="bi bi-stars" aria-hidden="true"></i>{{ __('site.home.hero_kicker') }}</span>
+                <h1 class="mv-display mv-h-hero">{{ __('site.home.hero_title') }}</h1>
             </div>
             <div class="lg:col-span-4 flex flex-col gap-5 items-start">
                 <p class="text-lg text-muted leading-relaxed">{{ __('site.home.hero_text') }}</p>
@@ -47,8 +47,8 @@
                     alt="{{ __('site.home.banner_alt') }}" width="1600" height="400" loading="eager" fetchpriority="high"
                     decoding="async" class="w-full rounded-4xl object-cover shadow-2xl shadow-ink/20">
             </a>
-            <span class="mv-sticker hidden sm:inline-flex absolute -top-4 left-4 lg:left-10 -rotate-6 rounded-2xl bg-sun px-4 py-2 mv-display text-lg" style="--i:0">{{ __('site.home.sticker_a') }}</span>
-            <span class="mv-sticker absolute -bottom-4 right-3 lg:right-10 rotate-3 rounded-2xl bg-cobalt text-white px-4 py-2 mv-display text-base sm:text-lg" style="--i:1">{{ __('site.home.sticker_b') }}</span>
+            <span class="mv-sticker hidden sm:inline-flex absolute -top-4 left-4 lg:left-10 -rotate-6 rounded-2xl bg-white text-ink border border-line px-4 py-2 mv-display text-lg" style="--i:0">{{ __('site.home.sticker_a') }}</span>
+            <span class="mv-sticker hidden sm:inline-flex absolute -bottom-4 right-3 lg:right-10 rotate-3 rounded-2xl bg-hot text-white px-4 py-2 mv-display text-lg" style="--i:1">{{ __('site.home.sticker_b') }}</span>
         </div>
     </div>
     {{-- Ticker (animasi CSS murni, ringan) --}}

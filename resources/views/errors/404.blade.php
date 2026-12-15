@@ -1,7 +1,7 @@
 @extends('layouts.bare')
 @section('content')
     <main id="main-content" class="min-h-dvh bg-ground flex flex-col items-center justify-center text-center px-5 py-16">
-        <span class="inline-flex items-center justify-center h-24 w-24 rounded-full bg-lime text-4xl rotate-6 mb-6"><i class="bi bi-compass" aria-hidden="true"></i></span>
+        <span class="inline-flex items-center justify-center h-24 w-24 rounded-full bg-hot text-white text-4xl rotate-6 mb-6"><i class="bi bi-compass" aria-hidden="true"></i></span>
         <p class="mv-display text-8xl md:text-9xl text-cobalt">404</p>
         <h1 class="mv-display text-3xl md:text-4xl mt-2">{{ __('site.errors.not_found_title') }}</h1>
         <p class="text-muted mt-3 max-w-md">{{ __('site.errors.not_found_text') }}</p>

@@ -17,23 +17,23 @@
                         @foreach ($cartItems as $item)
                             <div class="flex gap-3 pt-4 first:pt-0">
                                 <div
-                                    class="w-14 h-14 rounded-lg overflow-hidden bg-gray-100 shrink-0 flex items-center justify-center">
+                                    class="w-14 h-14 rounded-lg overflow-hidden bg-ground shrink-0 flex items-center justify-center">
                                     @if ($item->product->images->first())
                                         <img src="{{ Storage::url($item->product->images->first()->image_path) }}"
                                             alt="{{ $item->product->name }}" width="56" height="56" loading="lazy"
                                             class="w-full h-full object-cover object-center">
                                     @else
-                                        <i class="bi bi-image text-gray-300"></i>
+                                        <i class="bi bi-image text-muted/40"></i>
                                     @endif
                                 </div>
                                 <div class="flex flex-col flex-1 gap-0.5">
                                     <span class="text-sm font-semibold">{{ $item->product->name }}</span>
                                     @if ($item->variant)
-                                        <span class="text-xs text-gray-500">{{ __('order.size') }}:
+                                        <span class="text-xs text-muted">{{ __('order.size') }}:
                                             {{ $item->variant->label }}</span>
                                     @endif
                                     <div class="flex items-center justify-between text-sm mt-1">
-                                        <span class="text-gray-500">{{ $item->quantity }}x</span>
+                                        <span class="text-muted">{{ $item->quantity }}x</span>
                                         <span
                                             class="font-semibold">Rp{{ number_format($item->product->price * $item->quantity, 0, ',', '.') }}</span>
                                     </div>
@@ -44,14 +44,14 @@
 
                     <div class="flex flex-col gap-2 pt-4 border-t border-line">
                         <div class="flex items-center justify-between text-sm">
-                            <span class="text-gray-500">{{ __('order.subtotal') }}</span>
+                            <span class="text-muted">{{ __('order.subtotal') }}</span>
                             <span
                                 class="font-semibold">Rp{{ number_format($cartItems->sum(fn($i) => $i->product->price * $i->quantity), 0, ',', '.') }}</span>
                         </div>
                         <div class="flex items-center justify-between text-sm">
-                            <span class="text-gray-500">{{ __('order.shipping') }}</span>
+                            <span class="text-muted">{{ __('order.shipping') }}</span>
                             <span id="checkoutShippingDisplay"
-                                class="text-gray-400">{{ __('checkout.not_selected') }}</span>
+                                class="text-muted">{{ __('checkout.not_selected') }}</span>
                         </div>
                         <div class="flex items-center justify-between text-base font-bold pt-2 border-t border-line">
                             <span>{{ __('order.total') }}</span>
@@ -76,7 +76,7 @@
                             class="mv-field"
                             placeholder="{{ __('checkout.name_placeholder') }}">
                         @auth
-                            <p class="text-xs text-gray-400 mt-1.5">{{ __('checkout.name_hint') }}</p>
+                            <p class="text-xs text-muted mt-1.5">{{ __('checkout.name_hint') }}</p>
                         @endauth
                     </div>
                     <div>
@@ -87,7 +87,7 @@
                             value="{{ old('customer_phone', preg_replace('/\D/', '', auth()->user()->phone ?? '')) }}"
                             class="mv-field"
                             placeholder="08xxxxxxxxxx">
-                        <p class="text-xs text-gray-400 mt-1.5">{{ __('checkout.phone_hint') }}</p>
+                        <p class="text-xs text-muted mt-1.5">{{ __('checkout.phone_hint') }}</p>
                     </div>
                     <div>
                         <label for="customer_email"
@@ -96,7 +96,7 @@
                             maxlength="255" value="{{ old('customer_email', auth()->user()->email ?? '') }}"
                             class="mv-field"
                             placeholder="{{ __('auth.email_placeholder') }}">
-                        <p class="text-xs text-gray-400 mt-1.5">{{ __('checkout.email_hint') }}</p>
+                        <p class="text-xs text-muted mt-1.5">{{ __('checkout.email_hint') }}</p>
                     </div>
                     <div class="relative">
                         <label for="destinationSearch"
@@ -111,7 +111,7 @@
                         <div id="destinationResults"
                             class="hidden absolute top-full left-0 mt-1 w-full bg-paper border border-line rounded-2xl shadow-xl max-h-60 overflow-y-auto z-20">
                         </div>
-                        <p id="destinationSelected" class="text-xs text-gray-500 mt-1.5"></p>
+                        <p id="destinationSelected" class="text-xs text-muted mt-1.5"></p>
                     </div>
                     <div>
                         <label for="customer_address"
@@ -135,10 +135,10 @@
                 <input type="hidden" id="shippingCost" value="0">
 
                 {{-- Placeholder payment — nanti diisi Midtrans --}}
-                <div class="flex flex-col gap-2 border border-line rounded-xl p-6 bg-gray-50">
+                <div class="flex flex-col gap-2 border border-line rounded-xl p-6 bg-ground">
                     <h2 class="mv-display text-2xl">{{ __('checkout.payment') }}
                     </h2>
-                    <p class="text-sm text-gray-500">{{ __('checkout.payment_note') }}</p>
+                    <p class="text-sm text-muted">{{ __('checkout.payment_note') }}</p>
                 </div>
 
                 <button type="submit" id="checkoutSubmitBtn"
@@ -202,7 +202,7 @@
                             return; // sudah mengetik hal lain
                         if (data.error) {
                             destinationResults.innerHTML =
-                                `<p class="text-sm text-red-500 p-3">${escapeHtml(data.error)}</p>`;
+                                `<p class="text-sm text-hot-deep p-3">${escapeHtml(data.error)}</p>`;
                             destinationResults.classList.remove('hidden');
                             return;
                         }
@@ -210,7 +210,7 @@
                     })
                     .catch(() => {
                         destinationResults.innerHTML =
-                            `<p class="text-sm text-gray-400 p-3">${escapeHtml(checkoutI18n.errorGeneric)}</p>`;
+                            `<p class="text-sm text-muted p-3">${escapeHtml(checkoutI18n.errorGeneric)}</p>`;
                         destinationResults.classList.remove('hidden');
                     });
             }, 300);
@@ -219,14 +219,14 @@
         function renderDestinationResults(results) {
             if (results.length === 0) {
                 destinationResults.innerHTML =
-                    `<p class="text-sm text-gray-400 p-3">${escapeHtml(checkoutI18n.notFound)}</p>`;
+                    `<p class="text-sm text-muted p-3">${escapeHtml(checkoutI18n.notFound)}</p>`;
                 destinationResults.classList.remove('hidden');
                 return;
             }
 
             destinationResults.innerHTML = results.map(item => `
                 <button type="button"
-                    class="destination-option w-full text-left px-4 py-2.5 text-sm hover:bg-gray-50 border-b border-black/5 last:border-0"
+                    class="destination-option w-full text-left px-4 py-2.5 text-sm hover:bg-ground border-b border-black/5 last:border-0"
                     data-id="${escapeHtml(item.id)}" data-label="${escapeHtml(item.label)}">
                     ${escapeHtml(item.label)}
                 </button>
@@ -264,7 +264,7 @@
         const cartSubtotal = {{ $cartItems->sum(fn($i) => $i->product->price * $i->quantity) }};
 
         function fetchShippingCost(destinationIdValue) {
-            shippingOptionsList.innerHTML = `<p class="text-sm text-gray-400">${escapeHtml(checkoutI18n.calculating)}</p>`;
+            shippingOptionsList.innerHTML = `<p class="text-sm text-muted">${escapeHtml(checkoutI18n.calculating)}</p>`;
             shippingOptionsWrapper.classList.remove('hidden');
             shippingOptionsWrapper.classList.add('flex');
 
@@ -283,21 +283,21 @@
                 .then(data => {
                     if (data.error) {
                         shippingOptionsList.innerHTML =
-                            `<p class="text-sm text-red-500">${escapeHtml(data.error)}</p>`;
+                            `<p class="text-sm text-hot-deep">${escapeHtml(data.error)}</p>`;
                         return;
                     }
                     renderShippingOptions(data.data);
                 })
                 .catch(() => {
                     shippingOptionsList.innerHTML =
-                        `<p class="text-sm text-red-500">${escapeHtml(checkoutI18n.calcFailed)}</p>`;
+                        `<p class="text-sm text-hot-deep">${escapeHtml(checkoutI18n.calcFailed)}</p>`;
                 });
         }
 
         function renderShippingOptions(options) {
             if (!options || options.length === 0) {
                 shippingOptionsList.innerHTML =
-                    `<p class="text-sm text-gray-400">${escapeHtml(checkoutI18n.noService)}</p>`;
+                    `<p class="text-sm text-muted">${escapeHtml(checkoutI18n.noService)}</p>`;
                 return;
             }
 
@@ -309,7 +309,7 @@
                             data-courier="${escapeHtml(opt.name)}" data-service="${escapeHtml(opt.service)}" data-cost="${Number(opt.cost) || 0}">
                         <div class="flex flex-col">
                             <span class="text-sm font-semibold">${escapeHtml(opt.name)} - ${escapeHtml(opt.service)}</span>
-                            <span class="text-xs text-gray-500">${escapeHtml(opt.description)}${opt.etd ? ' · ' + escapeHtml(opt.etd) : ''}</span>
+                            <span class="text-xs text-muted">${escapeHtml(opt.description)}${opt.etd ? ' · ' + escapeHtml(opt.etd) : ''}</span>
                         </div>
                     </div>
                     <span class="text-sm font-bold">Rp${(Number(opt.cost) || 0).toLocaleString('id-ID')}</span>

@@ -26,6 +26,8 @@ return [
         'recent' => 'Recent searches',
         'browse' => 'Browse',
         'help' => 'Help',
+        'recent_clear' => 'Clear all',
+        'recent_remove' => 'Remove ":q" from history',
         'tabbar' => 'Main navigation',
     ],
     'meta' => [
@@ -155,6 +157,7 @@ return [
     'alerts' => [
         'error_title' => 'Something went wrong',
         'success_title' => 'Success',
+        'ok' => 'Got it',
         'failed_title' => 'Failed',
     ],
     'errors' => [

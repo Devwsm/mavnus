@@ -2,8 +2,31 @@
 // diunduh saat pertama kali dipanggil. Cara pakai di Blade tidak berubah:
 // Swal.fire({...}).then(...). Method lain (mis. showValidationMessage) hanya
 // dipanggil dari dalam dialog yang sedang terbuka, jadi library-nya sudah termuat.
+//
+// Tampilan alert (kartu bergaris, ikon stiker miring, toast pil) diatur di
+// resources/css/app.css bagian "Alert (SweetAlert2)".
 let real = null;
 let loading = null;
+
+// Ikon Bootstrap Icons menggantikan animasi ikon bawaan SweetAlert2.
+const ICONS = {
+    success: "bi-check-lg",
+    error: "bi-x-lg",
+    warning: "bi-exclamation-lg",
+    info: "bi-info-lg",
+    question: "bi-question-lg",
+};
+
+function decorate(options) {
+    if (!options || typeof options !== "object") return options;
+    if (!options.icon || options.iconHtml || !ICONS[options.icon]) {
+        return options;
+    }
+    return {
+        ...options,
+        iconHtml: `<i class="bi ${ICONS[options.icon]}" aria-hidden="true"></i>`,
+    };
+}
 
 function load() {
     if (!loading) {
@@ -11,11 +34,13 @@ function load() {
             real = m.default.mixin({
                 buttonsStyling: false,
                 reverseButtons: true,
+                showClass: { popup: "mv-swal-show" },
+                hideClass: { popup: "mv-swal-hide" },
                 customClass: {
                     popup: "mv-swal",
                     confirmButton: "mv-btn mv-btn--ink",
                     cancelButton: "mv-btn mv-btn--ghost",
-                    denyButton: "mv-btn mv-btn--brick",
+                    denyButton: "mv-btn mv-btn--hot",
                 },
             });
             return real;
@@ -29,7 +54,8 @@ window.Swal = new Proxy(
     {
         get(_, key) {
             if (key === "fire")
-                return (...args) => load().then((S) => S.fire(...args));
+                return (first, ...rest) =>
+                    load().then((S) => S.fire(decorate(first), ...rest));
             if (key === "then") return undefined;
             return (...args) =>
                 real && typeof real[key] === "function"

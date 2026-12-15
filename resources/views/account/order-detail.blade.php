@@ -10,7 +10,7 @@
 @extends('layouts.account')
 @section('content')
     <section id="main-content"
-        class="flex flex-col w-full bg-ground gap-4 p-3 sm:p-6 lg:p-14 pt-(--hh) pb-28 lg:pb-14 min-h-screen">
+        class="flex flex-col w-full bg-ground gap-4 px-3 sm:px-6 lg:px-12 pt-(--hh) pb-28 lg:pb-14 min-h-screen max-w-400 mx-auto w-full">
         @include('partials.alerts')
 
         {{-- Top bar: back + judul --}}
@@ -29,23 +29,16 @@
             </div>
         </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 lg:gap-8">
-            {{-- Menu / sidebar --}}
-            <div class="lg:col-span-1 order-1">
-                <div class="lg:sticky lg:top-28">
-                    @include('partials.account.menu', ['active' => 'orders'])
-                </div>
-            </div>
-
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-6 items-start">
             {{-- Konten detail pesanan --}}
-            <div class="lg:col-span-2 order-2 flex flex-col gap-4">
+            <div class="lg:col-span-8 flex flex-col gap-4">
                 {{-- Status --}}
                 @php
                     $statusStyle = match ($order->status) {
-                        'completed' => ['bg-green-50', 'text-green-700', 'bg-green-500'],
-                        'cancelled' => ['bg-red-50', 'text-red-600', 'bg-red-500'],
-                        'shipped', 'processing' => ['bg-blue-50', 'text-blue-600', 'bg-blue-500'],
-                        default => ['bg-amber-50', 'text-amber-600', 'bg-amber-500'],
+                        'completed' => ['bg-band', 'text-cobalt-ink', 'bg-cobalt'],
+                        'cancelled' => ['bg-hot/10', 'text-hot-deep', 'bg-hot'],
+                        'shipped', 'processing' => ['bg-band', 'text-cobalt-ink', 'bg-blue-500'],
+                        default => ['bg-ground', 'text-ink', 'bg-ink'],
                     };
                 @endphp
                 <div class="mv-panel p-4 sm:p-5 flex items-center justify-between">
@@ -107,7 +100,7 @@
                     <h2 class="text-sm font-bold mb-1">{{ __('order.cost_summary') }}</h2>
                     <div class="flex items-center justify-between text-sm">
                         <span class="text-muted">{{ __('order.total_weight') }}</span>
-                        <span class="text-gray-600">{{ __('order.grams', ['count' => $order->total_weight]) }}</span>
+                        <span class="text-muted">{{ __('order.grams', ['count' => $order->total_weight]) }}</span>
                     </div>
                     <div class="flex items-center justify-between text-sm">
                         <span class="text-muted">{{ __('order.subtotal') }}</span>
@@ -115,7 +108,7 @@
                     </div>
                     <div class="flex items-center justify-between text-sm">
                         <span class="text-muted">{{ __('order.courier') }}</span>
-                        <span class="text-gray-600">{{ $order->shipping_courier }} - {{ $order->shipping_service }}</span>
+                        <span class="text-muted">{{ $order->shipping_courier }} - {{ $order->shipping_service }}</span>
                     </div>
                     <div class="flex items-center justify-between text-sm">
                         <span class="text-muted">{{ __('order.shipping') }}</span>
@@ -126,6 +119,9 @@
                         <span>Rp{{ number_format($order->total, 0, ',', '.') }}</span>
                     </div>
                 </div>
+            </div>
+            <div class="lg:col-span-4 hidden lg:block">
+                @include('partials.account.aside', ['withInfo' => false])
             </div>
         </div>
     </section>

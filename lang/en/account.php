@@ -1,6 +1,11 @@
 <?php
 
 return [
+    'hero_hi' => 'Hi, :name!',
+    'shop_more' => 'Keep shopping',
+    'help_title' => 'Need a hand?',
+    'help_text' => 'Questions about orders, shipping or size exchanges? Our team is happy to help.',
+    'help_cta' => 'Open the help center',
     'title' => 'My Account',
     'subtitle' => 'Manage your information & orders here.',
     'my_orders' => 'My Orders',

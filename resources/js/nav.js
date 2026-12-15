@@ -61,16 +61,27 @@ if (panel && MV) {
         }
     };
 
+    // Hapus satu kata dari riwayat, atau seluruhnya
+    const writeRecent = (list) => {
+        try {
+            if (list.length) localStorage.setItem("mv_recent", JSON.stringify(list));
+            else localStorage.removeItem("mv_recent");
+        } catch (_) {
+            /* storage diblokir: abaikan */
+        }
+    };
+
     function showIdle() {
         results.hidden = true;
         results.innerHTML = "";
         idle.hidden = false;
         const recent = loadRecent();
         recentBox.hidden = recent.length === 0;
+        const removeLabel = recentBox.dataset.removeLabel || "Remove :q";
         recentBox.querySelector("[data-list]").innerHTML = recent
             .map(
                 (q) =>
-                    `<button type="button" class="mv-chip" data-recent="${esc(q)}"><i class="bi bi-clock-history text-sm" aria-hidden="true"></i>${esc(q)}</button>`,
+                    `<span class="mv-chip mv-chip--recent"><button type="button" class="mv-chip__main" data-recent="${esc(q)}"><i class="bi bi-clock-history text-sm" aria-hidden="true"></i>${esc(q)}</button><button type="button" class="mv-chip__del" data-recent-del="${esc(q)}" aria-label="${esc(removeLabel.replace(":q", q))}"><i class="bi bi-x-lg" aria-hidden="true"></i></button></span>`,
             )
             .join("");
     }
@@ -210,6 +221,17 @@ if (panel && MV) {
         if (open) return setOpen(true, open);
         if (e.target.closest("[data-search-close]") || e.target === bd)
             return setOpen(false);
+        const del = e.target.closest("[data-recent-del]");
+        if (del) {
+            writeRecent(loadRecent().filter((x) => x !== del.dataset.recentDel));
+            showIdle();
+            return;
+        }
+        if (e.target.closest("[data-recent-clear]")) {
+            writeRecent([]);
+            showIdle();
+            return;
+        }
         const rec = e.target.closest("[data-recent]");
         if (rec) {
             input.value = rec.dataset.recent;

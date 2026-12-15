@@ -38,7 +38,7 @@
                 <span id="cartTotal" class="mv-display text-3xl">Rp0</span>
             </div>
             <a href="{{ route('order.checkout') }}"
-                class="mv-btn mv-btn--lime w-full min-h-14! text-base">{{ __('site.cart.checkout') }}</a>
+                class="mv-btn mv-btn--hot w-full min-h-14! text-base">{{ __('site.cart.checkout') }}</a>
         </div>
     </div>
 @endif

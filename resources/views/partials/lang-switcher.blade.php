@@ -53,7 +53,7 @@
             <li>
                 <a href="{{ route('lang.switch', $code) }}" lang="{{ $code }}" hreflang="{{ $code }}"
                     @if ($code === $current) aria-current="true" @endif
-                    class="inline-flex min-h-11 items-center gap-2 rounded-full border px-3.5 text-xs font-semibold transition {{ $code === $current ? 'border-lime bg-lime text-ink' : 'border-white/30 text-white/80 hover:border-white/70 hover:text-white' }}">
+                    class="inline-flex min-h-11 items-center gap-2 rounded-full border px-3.5 text-xs font-semibold transition {{ $code === $current ? 'border-hot bg-hot text-white' : 'border-white/30 text-white/80 hover:border-white/70 hover:text-white' }}">
                     @include('partials.flag', ['code' => $code, 'class' => 'w-5 h-3.5'])
                     {{ __('site.lang.' . $code) }}
                 </a>

@@ -29,7 +29,7 @@
     <meta property="og:url" content="{{ url()->current() }}">
     <meta property="og:image" content="@yield('og_image', asset('aset/logo/Whisnu-Santika_Logo-2025-2-White.png'))">
 
-    <meta name="theme-color" content="#f4f1ea">
+    <meta name="theme-color" content="#f4f4f5">
     @include('partials.js-config')
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     <link rel="icon" href="{{ asset('aset/logo/Whisnu-Santika_Logo-2025-2-White.png') }}" type="image/png">

@@ -3,8 +3,8 @@
 @section('content')
     <section id="main-content" class="flex flex-col w-full gap-10 p-4 md:p-8 lg:p-14 py-14 min-h-screen justify-center">
         <div class="flex flex-col items-center text-center gap-3">
-            <div class="w-16 h-16 rounded-full bg-green-100 flex items-center justify-center">
-                <i class="bi bi-check-lg text-green-600 text-3xl"></i>
+            <div class="w-16 h-16 rounded-full bg-band flex items-center justify-center">
+                <i class="bi bi-check-lg text-cobalt-ink text-3xl"></i>
             </div>
             <h1 class="text-2xl md:text-3xl font-bold uppercase tracking-wide">{{ __('checkout.success.heading') }}</h1>
             <p class="text-sm text-muted">
@@ -19,8 +19,8 @@
                 @php
                     $badge =
                         $order->status === 'cancelled'
-                            ? ['bg-red-50 text-red-600', 'bg-red-500']
-                            : ['bg-amber-50 text-amber-600', 'bg-amber-500'];
+                            ? ['bg-hot/10 text-hot-deep', 'bg-hot']
+                            : ['bg-ground text-ink', 'bg-ink'];
                 @endphp
                 <span
                     class="inline-flex items-center gap-1.5 {{ $badge[0] }} text-xs font-semibold uppercase tracking-wide px-3 py-1.5 rounded-full">
@@ -70,7 +70,7 @@
             <div class="flex flex-col gap-2 pt-4 border-t border-line">
                 <div class="flex items-center justify-between text-sm">
                     <span class="text-muted">{{ __('order.total_weight') }}</span>
-                    <span class="text-gray-600">{{ __('order.grams', ['count' => $order->total_weight]) }}</span>
+                    <span class="text-muted">{{ __('order.grams', ['count' => $order->total_weight]) }}</span>
                 </div>
                 <div class="flex items-center justify-between text-sm">
                     <span class="text-muted">{{ __('order.subtotal') }}</span>
@@ -78,7 +78,7 @@
                 </div>
                 <div class="flex items-center justify-between text-sm">
                     <span class="text-muted">{{ __('order.courier') }}</span>
-                    <span class="text-gray-600">{{ $order->shipping_courier }} - {{ $order->shipping_service }}</span>
+                    <span class="text-muted">{{ $order->shipping_courier }} - {{ $order->shipping_service }}</span>
                 </div>
                 <div class="flex items-center justify-between text-sm">
                     <span class="text-muted">{{ __('order.shipping') }}</span>

@@ -6,87 +6,73 @@
     $active = 'account';
     $totalOrders = array_sum($orderCounts);
     $statusTiles = [
-        ['key' => 'pending', 'icon' => 'bi-hourglass-split', 'tone' => 'bg-sun/30 text-ink'],
+        ['key' => 'pending', 'icon' => 'bi-hourglass-split', 'tone' => 'bg-ground text-ink'],
         ['key' => 'processing', 'icon' => 'bi-box-seam', 'tone' => 'bg-band text-cobalt-ink'],
         ['key' => 'shipped', 'icon' => 'bi-truck', 'tone' => 'bg-cobalt text-white'],
-        ['key' => 'completed', 'icon' => 'bi-check-circle', 'tone' => 'bg-lime text-ink'],
-    ];
-    $infoRows = [
-        ['icon' => 'bi-person', 'label' => __('account.name'), 'value' => $user->name],
-        ['icon' => 'bi-envelope', 'label' => __('account.email'), 'value' => $user->email],
-        ['icon' => 'bi-telephone', 'label' => __('account.phone'), 'value' => $user->phone ?: '—'],
-        ['icon' => 'bi-geo-alt', 'label' => __('account.address'), 'value' => $user->address ?: '—'],
+        ['key' => 'completed', 'icon' => 'bi-check-circle', 'tone' => 'bg-ink text-white'],
     ];
 @endphp
 @extends('layouts.account')
 @section('content')
     <section id="main-content"
-        class="flex flex-col w-full bg-ground gap-4 lg:gap-10 px-3 sm:px-6 lg:px-14 pt-(--hh) pb-28 lg:pb-14 min-h-screen">
+        class="flex flex-col w-full gap-4 lg:gap-6 px-3 sm:px-6 lg:px-12 pt-(--hh) pb-28 lg:pb-14 min-h-screen max-w-400 mx-auto">
         @include('partials.alerts')
+        <h1 class="sr-only">{{ __('account.title') }}</h1>
 
-        <div class="hidden lg:block">
-            <h1 class="mv-display text-5xl">{{ __('account.title') }}</h1>
-            <p class="text-muted mt-2">{{ __('account.subtitle') }}</p>
-        </div>
+        @include('partials.account.header', ['active' => 'account', 'orderCounts' => $orderCounts])
 
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 lg:gap-8">
-            <div class="lg:col-span-1">
-                <div class="lg:sticky lg:top-28">
-                    @include('partials.account.menu', ['active' => 'account'])
-                </div>
-            </div>
-
-            <div class="lg:col-span-2 flex flex-col gap-4">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-6 items-start">
+            <div class="lg:col-span-8 flex flex-col gap-4 lg:gap-6">
                 {{-- Status pesanan: angka naik saat terlihat --}}
-                <div class="mv-panel p-4 sm:p-6">
-                    <div class="flex items-center justify-between mb-4">
-                        <div>
-                            <h2 class="font-bold">{{ __('account.my_orders') }}</h2>
+                <div class="mv-panel p-4 sm:p-6 lg:p-8">
+                    <div class="flex items-center justify-between gap-3 mb-5">
+                        <div class="min-w-0">
+                            <h2 class="mv-display text-2xl lg:text-3xl">{{ __('account.my_orders') }}</h2>
                             <p class="text-sm text-muted"><span data-count="{{ $totalOrders }}">{{ $totalOrders }}</span>
                                 {{ __('account.orders_total_label') }}</p>
                         </div>
-                        <a href="{{ route('account.orders') }}" class="mv-chip">{{ __('account.view_all') }}<i
+                        <a href="{{ route('account.orders') }}" class="mv-chip shrink-0">{{ __('account.view_all') }}<i
                                 class="bi bi-chevron-right text-xs" aria-hidden="true"></i></a>
                     </div>
-                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-3">
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3">
                         @foreach ($statusTiles as $n => $tile)
                             <a href="{{ route('account.orders', ['status' => $tile['key']]) }}"
-                                class="flex flex-col items-start gap-2 rounded-card border border-line p-3.5 transition hover:border-ink active:scale-95">
-                                <span
-                                    class="w-10 h-10 shrink-0 rounded-full flex items-center justify-center {{ $tile['tone'] }}">
+                                class="flex flex-col items-start gap-3 rounded-3xl border border-line p-4 transition hover:border-ink hover:-translate-y-0.5 active:scale-95">
+                                <span class="w-11 h-11 shrink-0 rounded-full flex items-center justify-center {{ $tile['tone'] }}">
                                     <i class="bi {{ $tile['icon'] }}" aria-hidden="true"></i>
                                 </span>
                                 <span class="min-w-0 w-full">
-                                    <span class="mv-display block text-2xl leading-none"
+                                    <span class="mv-display block text-3xl leading-none"
                                         data-count="{{ $orderCounts[$tile['key']] ?? 0 }}">{{ $orderCounts[$tile['key']] ?? 0 }}</span>
-                                    <span class="block text-xs text-muted">{{ __('order.status.' . $tile['key']) }}</span>
+                                    <span class="block text-xs text-muted mt-1">{{ __('order.status.' . $tile['key']) }}</span>
                                 </span>
                             </a>
                         @endforeach
                     </div>
                 </div>
 
-                {{-- Informasi akun --}}
-                <div class="mv-panel p-4 sm:p-6">
-                    <h2 class="font-bold mb-1">{{ __('account.info') }}</h2>
-                    <div class="flex flex-col divide-y divide-line">
-                        @foreach ($infoRows as $row)
-                            <div class="flex items-start gap-4 py-3.5">
-                                <span
-                                    class="w-10 h-10 rounded-full bg-ground flex items-center justify-center text-muted shrink-0">
-                                    <i class="bi {{ $row['icon'] }}" aria-hidden="true"></i>
-                                </span>
-                                <div class="min-w-0 flex-1">
-                                    <p class="text-xs text-muted">{{ $row['label'] }}</p>
-                                    <p class="font-semibold wrap-break-word">{{ $row['value'] }}</p>
-                                </div>
-                            </div>
-                        @endforeach
+                {{-- Ajak lanjut belanja --}}
+                <div>
+                    <h2 class="mv-display text-2xl lg:text-3xl mb-3">{{ __('account.shop_more') }}</h2>
+                    <div class="grid grid-cols-2 gap-3 lg:gap-4">
+                        <a href="{{ route('clothes') }}"
+                            class="group relative overflow-hidden rounded-4xl bg-cobalt text-white p-5 lg:p-7 min-h-36 lg:min-h-44 flex flex-col justify-end transition hover:-translate-y-0.5">
+                            <i class="bi bi-handbag absolute right-3 top-2 text-7xl lg:text-8xl opacity-20 -rotate-12 transition group-hover:rotate-0" aria-hidden="true"></i>
+                            <span class="mv-display text-xl lg:text-3xl">{{ __('site.nav.clothes') }}</span>
+                            <span class="text-sm text-white/80 inline-flex items-center gap-1">{{ __('site.home.shop_all') }}<i class="bi bi-arrow-right" aria-hidden="true"></i></span>
+                        </a>
+                        <a href="{{ route('accessoris') }}"
+                            class="group relative overflow-hidden rounded-4xl bg-hot text-white p-5 lg:p-7 min-h-36 lg:min-h-44 flex flex-col justify-end transition hover:-translate-y-0.5">
+                            <i class="bi bi-box-seam absolute right-3 top-2 text-7xl lg:text-8xl opacity-20 rotate-12 transition group-hover:rotate-0" aria-hidden="true"></i>
+                            <span class="mv-display text-xl lg:text-3xl">{{ __('site.nav.accessories') }}</span>
+                            <span class="text-sm text-white/85 inline-flex items-center gap-1">{{ __('site.home.shop_all') }}<i class="bi bi-arrow-right" aria-hidden="true"></i></span>
+                        </a>
                     </div>
-                    <a href="{{ route('account.edit') }}" class="mv-btn mv-btn--ink w-full mt-3">
-                        <i class="bi bi-pencil" aria-hidden="true"></i> {{ __('account.edit_data') }}
-                    </a>
                 </div>
+            </div>
+
+            <div class="lg:col-span-4">
+                @include('partials.account.aside', ['withInfo' => true])
             </div>
         </div>
     </section>

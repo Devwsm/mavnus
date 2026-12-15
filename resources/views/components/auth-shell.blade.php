@@ -15,7 +15,7 @@
             <a href="{{ route('home') }}" class="text-sm font-semibold text-white/80 hover:text-white w-fit">
                 <i class="bi bi-arrow-left" aria-hidden="true"></i> {{ __('auth.back_to_shop') }}
             </a>
-            <span class="rotate-3 rounded-2xl bg-sun text-ink px-4 py-2 mv-display text-lg">{{ __('auth.sticker') }}</span>
+            <span class="rotate-3 rounded-2xl bg-white text-ink px-4 py-2 mv-display text-lg">{{ __('auth.sticker') }}</span>
         </div>
         <span class="absolute -right-24 -bottom-24 w-96 h-96 rounded-full bg-cobalt-ink" aria-hidden="true"></span>
     </div>

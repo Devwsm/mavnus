@@ -3,7 +3,7 @@
     style="padding-top: calc(var(--hh) + 1.5rem);">
     <div class="rounded-4xl {{ $tone ?? 'bg-cobalt text-white' }} px-6 py-9 md:px-12 md:py-14 relative overflow-hidden">
         <p class="text-sm font-bold opacity-80">{{ $kicker ?? '' }}</p>
-        <h1 class="mv-display text-5xl md:text-8xl rv-title mt-1"><span>{{ $title }}</span></h1>
+        <h1 class="mv-display mv-h-page rv-title mt-1"><span>{{ $title }}</span></h1>
         <span class="absolute -right-6 -bottom-10 text-9xl md:scale-200 origin-bottom-right leading-none opacity-15 rotate-12 select-none" aria-hidden="true"><i class="bi {{ $icon ?? 'bi-bag' }}"></i></span>
     </div>
     @include('partials.shop.filters')

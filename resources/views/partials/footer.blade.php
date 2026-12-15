@@ -30,7 +30,7 @@
         {{-- Newsletter --}}
         <div class="grid gap-8 lg:grid-cols-2 lg:items-end py-14 border-b border-white/10">
             <div class="rv">
-                <h2 class="mv-display text-4xl sm:text-5xl max-w-md text-lime">{{ __('site.footer.newsletter_title') }}</h2>
+                <h2 class="mv-display text-4xl sm:text-5xl max-w-md text-white">{{ __('site.footer.newsletter_title') }}</h2>
             </div>
             <div class="rv" style="--i:1">
                 <form id="newsletterForm" action="{{ route('newsletter.subscribe') }}" method="POST" novalidate
@@ -45,7 +45,7 @@
                     <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"
                         class="absolute left-[-9999px] h-0 w-0 opacity-0">
                     <button type="submit" aria-label="{{ __('site.footer.subscribe_aria') }}"
-                        class="mv-btn mv-btn--lime min-h-11! w-11! px-0! shrink-0">
+                        class="mv-btn mv-btn--hot min-h-11! w-11! px-0! shrink-0">
                         <i class="bi bi-arrow-right text-lg" aria-hidden="true"></i>
                     </button>
                 </form>
@@ -84,7 +84,7 @@
                     @foreach ([['https://www.instagram.com/whisnusantika/', 'bi-instagram', 'Instagram'], ['https://www.youtube.com/@WhisnuSantika', 'bi-youtube', 'YouTube'], ['https://open.spotify.com/artist/6gvsmDZKW5wRvjKCPnbHDh?si=7jt9_kpmTsCcL-pVJYnblQ', 'bi-spotify', 'Spotify']] as [$url, $icon, $name])
                         <a href="{{ $url }}" target="_blank" rel="noopener noreferrer"
                             aria-label="{{ $name }} Whisnu Santika"
-                            class="inline-flex w-11 h-11 items-center justify-center rounded-full border border-white/20 text-lg hover:bg-lime hover:text-ink hover:border-lime transition"><i
+                            class="inline-flex w-11 h-11 items-center justify-center rounded-full border border-white/20 text-lg hover:bg-hot hover:text-white hover:border-hot transition"><i
                                 class="bi {{ $icon }}" aria-hidden="true"></i></a>
                     @endforeach
                 </div>
@@ -94,7 +94,7 @@
                 class="md:col-span-7 grid grid-cols-2 sm:grid-cols-3 gap-x-8 gap-y-10">
                 @foreach ($footerGroups as $n => $group)
                     <div class="rv" style="--i:{{ $n + 1 }}">
-                        <h2 id="{{ $group['id'] }}" class="text-sm font-bold text-lime mb-2">
+                        <h2 id="{{ $group['id'] }}" class="text-sm font-bold text-hot-soft mb-2">
                             {{ $group['title'] }}</h2>
                         <ul aria-labelledby="{{ $group['id'] }}" class="flex flex-col">
                             @foreach ($group['links'] as $link)
@@ -165,18 +165,18 @@
                 const data = await res.json().catch(() => ({}));
 
                 if (res.ok) {
-                    message.className = 'text-sm mt-2 min-h-5 pl-5 text-green-400';
+                    message.className = 'text-sm mt-2 min-h-5 pl-5 text-white';
                     message.textContent = data.message || footerI18n.subscribed;
                     form.reset();
                 } else {
                     const first = data.errors ? Object.values(data.errors)[0][0] : null;
-                    message.className = 'text-sm mt-2 min-h-5 pl-5 text-red-400';
+                    message.className = 'text-sm mt-2 min-h-5 pl-5 text-hot-soft';
                     message.textContent = first || (res.status === 429 ?
                         footerI18n.tooMany :
                         footerI18n.failed);
                 }
             } catch (err) {
-                message.className = 'text-sm mt-2 min-h-5 pl-5 text-red-400';
+                message.className = 'text-sm mt-2 min-h-5 pl-5 text-hot-soft';
                 message.textContent = footerI18n.networkFailed;
             }
         });
