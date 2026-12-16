@@ -3,7 +3,7 @@
 @section('title', __('auth.login.title'))
 @section('content')
     <x-auth-shell :heading="__('auth.login.heading')" :sub="__('auth.login.subheading')">
-        <form action="{{ route('login.proses') }}" method="POST" class="flex flex-col gap-5">
+        <form action="{{ route('login.proses') }}" method="POST" class="flex flex-col gap-5" data-enter-next>
             @csrf
             @include('partials.alerts')
 

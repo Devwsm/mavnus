@@ -4,26 +4,30 @@
     <main id="main-content" class="fixed inset-0 z-50 overflow-y-auto bg-zinc-950 text-zinc-100" style="color-scheme: dark">
         <div class="relative flex min-h-full items-center justify-center px-4 py-10">
             {{-- Hiasan lembut di latar --}}
-            <span class="pointer-events-none absolute -top-32 -left-24 h-96 w-96 rounded-full bg-hot/20 blur-3xl" aria-hidden="true"></span>
-            <span class="pointer-events-none absolute -bottom-32 -right-24 h-96 w-96 rounded-full bg-cobalt/20 blur-3xl" aria-hidden="true"></span>
+            <span class="pointer-events-none absolute -top-32 -left-24 h-96 w-96 rounded-full bg-hot/20 blur-3xl"
+                aria-hidden="true"></span>
+            <span class="pointer-events-none absolute -bottom-32 -right-24 h-96 w-96 rounded-full bg-cobalt/20 blur-3xl"
+                aria-hidden="true"></span>
 
             <div class="relative w-full max-w-sm">
                 <div class="mb-8 flex flex-col items-center gap-3 text-center">
-                    <span class="flex h-14 w-14 items-center justify-center rounded-3xl bg-hot text-2xl font-extrabold text-white">M</span>
+                    <span
+                        class="flex h-14 w-14 items-center justify-center rounded-3xl bg-hot text-2xl font-extrabold text-white">M</span>
                     <div>
                         <h1 class="text-2xl font-bold tracking-tight text-white">Selamat datang kembali</h1>
                         <p class="mt-1 text-sm text-zinc-400">Masuk untuk mengelola toko Mavnus.</p>
                     </div>
                 </div>
 
-                <form action="{{ route('crew.login.proses') }}" method="POST" class="flex flex-col gap-4 rounded-3xl border border-white/10 bg-zinc-900/70 p-6 backdrop-blur">
+                <form action="{{ route('crew.login.proses') }}" method="POST" data-enter-next
+                    class="flex flex-col gap-4 rounded-3xl border border-white/10 bg-zinc-900/70 p-6 backdrop-blur">
                     @csrf
                     @include('partials.alerts')
 
                     <div class="flex flex-col gap-1.5">
                         <label for="username" class="text-sm font-medium text-zinc-200">Username</label>
-                        <input type="text" id="username" name="username" value="{{ old('username') }}" autocomplete="username" autofocus required
-                            placeholder="contoh: nama.kamu"
+                        <input type="text" id="username" name="username" value="{{ old('username') }}"
+                            autocomplete="username" autofocus required placeholder="contoh: nama.kamu"
                             class="w-full rounded-2xl border border-white/10 bg-zinc-950 px-4 py-3 text-base text-white placeholder:text-zinc-600 focus:border-hot focus:outline-none focus:ring-4 focus:ring-hot/15">
                     </div>
 

@@ -186,3 +186,65 @@ document.addEventListener("input", (e) => {
     if (/[^A-Za-z0-9]/.test(v) || v.length >= 12) s++;
     meter.dataset.level = v ? String(Math.max(1, s)) : "0";
 });
+
+// ---------- Form: Enter pindah ke kolom wajib yang masih kosong ----------
+// Pasang `data-enter-next` di <form>. Tekan Enter: kalau masih ada kolom WAJIB yang kosong,
+// kursor pindah ke sana (kolom opsional dilewati). Kalau semua sudah terisi, Enter mengirim form seperti biasa.
+const NOT_TEXT = [
+    "hidden",
+    "checkbox",
+    "radio",
+    "file",
+    "button",
+    "submit",
+    "reset",
+    "image",
+];
+document.addEventListener("keydown", (e) => {
+    if (e.key !== "Enter" || e.isComposing) return;
+    if (e.shiftKey || e.ctrlKey || e.metaKey || e.altKey) return;
+    const el = e.target;
+    if (!(el instanceof HTMLInputElement) || NOT_TEXT.includes(el.type)) return;
+    const form = el.form;
+    if (!form || !form.hasAttribute("data-enter-next")) return;
+
+    const empty = [...form.elements].filter(
+        (f) =>
+            f instanceof HTMLInputElement &&
+            f.required &&
+            !f.disabled &&
+            !NOT_TEXT.includes(f.type) &&
+            f.getClientRects().length > 0 &&
+            (f.type === "password" ? f.value === "" : f.value.trim() === ""),
+    );
+    if (!empty.length) return; // semua terisi: biarkan Enter mengirim form
+
+    e.preventDefault();
+    const after = empty.find(
+        (f) => el.compareDocumentPosition(f) & Node.DOCUMENT_POSITION_FOLLOWING,
+    );
+    const target = after || empty[0];
+    target.focus();
+    if (target === el) el.reportValidity();
+});
+
+// ---------- Stok: panah kiri/kanan pindah antar kolom ----------
+// Pasang `data-arrow-nav` di pembungkus kolom-kolom angka (mis. stok S, M, L, XL).
+document.addEventListener("keydown", (e) => {
+    if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+    if (e.isComposing || e.shiftKey || e.ctrlKey || e.metaKey || e.altKey)
+        return;
+    const el = e.target;
+    if (!(el instanceof HTMLInputElement)) return;
+    const group = el.closest("[data-arrow-nav]");
+    if (!group) return;
+
+    const items = [
+        ...group.querySelectorAll("input:not([disabled]):not([type=hidden])"),
+    ];
+    const next = items[items.indexOf(el) + (e.key === "ArrowRight" ? 1 : -1)];
+    if (!next) return;
+    e.preventDefault();
+    next.focus();
+    next.select?.(); // angka lama terblok, jadi langsung bisa diketik ulang
+});

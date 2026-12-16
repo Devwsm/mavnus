@@ -5,6 +5,7 @@ use App\Http\Controllers\authController;
 use App\Http\Controllers\cartController;
 use App\Http\Controllers\productController;
 use App\Http\Controllers\dashboardController;
+use App\Http\Controllers\DashboardSearchController;
 use App\Http\Controllers\homeController;
 use App\Http\Controllers\importExportController;
 use App\Http\Controllers\LocaleController;
@@ -46,6 +47,9 @@ Route::prefix('/')->group(function () {
 Route::prefix('/dashboard')->middleware('cekLogin')->group(function () {
     // Semua akun staf yang aktif punya akses yang sama ke seluruh dashboard (role belum dipakai).
     Route::get('/', [dashboardController::class, 'dashboard'])->name('dashboard');
+
+    // Pencarian bar atas: pesanan + produk + anggota sekaligus
+    Route::get('/search', [DashboardSearchController::class, 'index'])->name('dashboard.search');
 
     Route::prefix('/orders')->group(function () {
         Route::get('/', [orderController::class, 'dashboardIndex'])->name('dashboard.orders');

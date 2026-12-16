@@ -180,17 +180,19 @@ class productController extends Controller
                 'before_or_equal:' . now()->addDays(7)->endOfDay(),
             ],
 
+            // Kolom milik kategori lain (mis. stok aksesoris yang tersembunyi di form pakaian) ikut
+            // terkirim kosong dari browser. exclude_unless membuang kolom itu sebelum divalidasi.
             // Clothes
             // Warna dipakai langsung di atribut style judul produk, jadi huruf/angka/spasi/#(),.% saja
-            'color'                 => ['required_if:category,clothes', 'string', 'max:200', 'regex:/^[\p{L}\p{N}\s#(),.%\/-]+$/u'],
-            'material'              => 'required_if:category,clothes|string|max:100',
-            'variants'              => 'required_if:category,clothes|array|min:1',
-            'variants.*.size'       => 'required_if:category,clothes|in:S,M,L,XL|distinct',
-            'variants.*.stock'      => 'required_if:category,clothes|integer|min:0',
+            'color'                 => ['exclude_unless:category,clothes', 'required_if:category,clothes', 'string', 'max:200', 'regex:/^[\p{L}\p{N}\s#(),.%\/-]+$/u'],
+            'material'              => 'exclude_unless:category,clothes|required_if:category,clothes|string|max:100',
+            'variants'              => 'exclude_unless:category,clothes|required_if:category,clothes|array|min:1',
+            'variants.*.size'       => 'exclude_unless:category,clothes|required_if:category,clothes|in:S,M,L,XL|distinct',
+            'variants.*.stock'      => 'exclude_unless:category,clothes|required_if:category,clothes|integer|min:0',
 
             // Accessories
-            'accessory_type'        => 'required_if:category,accessories|in:keychain,sticker,totebag',
-            'stock'                 => 'required_if:category,accessories|integer|min:0',
+            'accessory_type'        => 'exclude_unless:category,accessories|required_if:category,accessories|in:keychain,sticker,totebag',
+            'stock'                 => 'exclude_unless:category,accessories|required_if:category,accessories|integer|min:0',
 
             'images'                => 'nullable|array|max:8',
             'images.*'              => 'image|max:5120',
@@ -353,17 +355,19 @@ class productController extends Controller
                 'before_or_equal:' . now()->addDays(7)->endOfDay(),
             ],
 
+            // Kolom milik kategori lain (mis. stok aksesoris yang tersembunyi di form pakaian) ikut
+            // terkirim kosong dari browser. exclude_unless membuang kolom itu sebelum divalidasi.
             // Clothes
             // Warna dipakai langsung di atribut style judul produk, jadi huruf/angka/spasi/#(),.% saja
-            'color'                 => ['required_if:category,clothes', 'string', 'max:200', 'regex:/^[\p{L}\p{N}\s#(),.%\/-]+$/u'],
-            'material'              => 'required_if:category,clothes|string|max:100',
-            'variants'              => 'required_if:category,clothes|array|min:1',
-            'variants.*.size'       => 'required_if:category,clothes|in:S,M,L,XL|distinct',
-            'variants.*.stock'      => 'required_if:category,clothes|integer|min:0',
+            'color'                 => ['exclude_unless:category,clothes', 'required_if:category,clothes', 'string', 'max:200', 'regex:/^[\p{L}\p{N}\s#(),.%\/-]+$/u'],
+            'material'              => 'exclude_unless:category,clothes|required_if:category,clothes|string|max:100',
+            'variants'              => 'exclude_unless:category,clothes|required_if:category,clothes|array|min:1',
+            'variants.*.size'       => 'exclude_unless:category,clothes|required_if:category,clothes|in:S,M,L,XL|distinct',
+            'variants.*.stock'      => 'exclude_unless:category,clothes|required_if:category,clothes|integer|min:0',
 
             // Accessories
-            'accessory_type'        => 'required_if:category,accessories|in:keychain,sticker,totebag',
-            'stock'                 => 'required_if:category,accessories|integer|min:0',
+            'accessory_type'        => 'exclude_unless:category,accessories|required_if:category,accessories|in:keychain,sticker,totebag',
+            'stock'                 => 'exclude_unless:category,accessories|required_if:category,accessories|integer|min:0',
 
             'images'                => 'nullable|array|max:8',
             'images.*'              => 'image|max:5120',

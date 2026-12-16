@@ -65,6 +65,29 @@ class ProductFormTest extends StoreTestCase
         $this->assertTrue($product->is_active);
     }
 
+    public function test_clothes_can_be_saved_when_browser_also_sends_the_empty_accessory_stock(): void
+    {
+        // Form asli selalu mengirim kolom stok aksesoris (tersembunyi, kosong) walau yang dipilih pakaian
+        $this->asStaff()->post(route('produk.store'), $this->formPayload(['stock' => '', 'accessory_type' => 'keychain']))
+            ->assertSessionHasNoErrors()
+            ->assertRedirect(route('dashboard.produk'));
+
+        $this->assertSame(1, product::count());
+    }
+
+    public function test_accessory_can_be_saved_when_browser_also_sends_empty_clothes_fields(): void
+    {
+        $this->asStaff()->post(route('produk.store'), $this->formPayload([
+            'category'        => 'accessories',
+            'accessory_type'  => 'sticker',
+            'stock'           => '7',
+            'colors'          => [],
+            'material_choice' => '',
+        ]))->assertSessionHasNoErrors();
+
+        $this->assertSame(7, (int) product::first()->stock);
+    }
+
     public function test_at_least_one_size_stock_is_required(): void
     {
         $this->asStaff()->post(route('produk.store'), $this->formPayload(['sizes' => ['S' => '', 'M' => '', 'L' => '', 'XL' => '']]))
