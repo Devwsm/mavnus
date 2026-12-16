@@ -51,10 +51,13 @@
             </p>
             @if ($isClothes)
                 <dl class="flex flex-wrap gap-2 text-sm">
-                    <div class="mv-chip min-h-9! cursor-default hover:border-line!">
-                        <span class="w-3.5 h-3.5 rounded-full border border-line" style="background: {{ $product->clothes->color }}"></span>
-                        <dt class="sr-only">{{ __('site.product.color') }}</dt><dd>{{ $product->clothes->color }}</dd>
-                    </div>
+                    {{-- Satu chip per warna (produk bisa punya beberapa warna) --}}
+                    @foreach (\App\Support\Palette::parse($product->clothes->color) as $colorItem)
+                        <div class="mv-chip min-h-9! cursor-default hover:border-line!">
+                            <span class="w-3.5 h-3.5 rounded-full border border-line" style="background: {{ $colorItem['css'] }}"></span>
+                            <dt class="sr-only">{{ __('site.product.color') }}</dt><dd>{{ $colorItem['name'] }}</dd>
+                        </div>
+                    @endforeach
                     <div class="mv-chip min-h-9! cursor-default hover:border-line!">
                         <dt class="text-muted">{{ __('site.product.material') }}</dt><dd>{{ $product->clothes->material }}</dd>
                     </div>

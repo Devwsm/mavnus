@@ -1,118 +1,72 @@
 @extends('layouts.dashboard')
+@section('title', 'Laporan & backup')
 @section('content')
     @php
-        $btnPrimary =
-            'flex-1 flex items-center justify-center gap-2 bg-[#B71C1C] hover:bg-[#891212] text-white text-sm font-semibold uppercase tracking-wide py-3 rounded-lg transition';
-        $btnSecondary =
-            'flex-1 flex items-center justify-center gap-2 bg-white/5 hover:bg-white/10 text-white text-sm font-semibold uppercase tracking-wide py-3 rounded-lg transition';
-        $inputClass =
-            'w-full bg-black border border-white/10 rounded-lg px-3 py-2.5 text-white text-sm focus:outline-none focus:border-[#B71C1C] scheme-dark';
-        $labelClass = 'block text-white/40 text-[11px] uppercase tracking-wide mb-1.5';
+        $dateInput = 'w-full rounded-2xl border border-white/10 bg-zinc-950 px-4 py-2.5 text-sm text-white focus:border-hot focus:outline-none';
+        $label = 'text-xs text-zinc-500';
     @endphp
-    <div class="flex flex-col items-center bg-black text-white w-full min-h-screen mb-24">
-        @include('partials.dashboard-navbar')
 
-        <div class="flex flex-col items-center justify-center p-8 text-center">
-            <h1 class="text-3xl font-bold">Import / Export</h1>
-            <p class="text-white/50 text-sm mt-2 max-w-md">
-                Backup data untuk migrasi, atau export laporan untuk dilihat tim.
+    <x-dash.page title="Laporan & backup" subtitle="Unduh laporan pesanan untuk tim, atau simpan cadangan data sebelum ada perubahan besar." />
+
+    <div class="flex flex-col gap-4">
+        <x-dash.card title="Invoice & laporan pesanan">
+            <p class="-mt-2 mb-5 max-w-2xl text-sm text-zinc-400">
+                Pilih rentang tanggal dan status (boleh dikosongkan untuk semua pesanan), lalu lihat dulu atau langsung unduh.
+                Invoice satu pesanan ada di halaman detail pesanan.
             </p>
-        </div>
-
-        <div class="flex flex-col w-full max-w-4xl gap-2 px-6 lg:px-14">
-            @include('partials.alerts')
-        </div>
-
-        <div class="flex flex-col w-full max-w-4xl gap-6 p-6 lg:p-14">
-            {{-- Invoice & Laporan Order --}}
-            <div class="bg-[#0D0D0D] border border-white/10 rounded-2xl p-6 flex flex-col gap-4">
-                <div>
-                    <h2 class="text-lg font-bold uppercase tracking-wide">Invoice & Laporan Order</h2>
-                    <p class="text-white/40 text-sm mt-1">
-                        Pilih rentang tanggal dan status (boleh dikosongkan untuk semua pesanan), lalu preview atau
-                        download. Invoice satu pesanan ada di halaman detail pesanan.
-                    </p>
-                </div>
-                <form method="GET" class="flex flex-col gap-4">
-                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                        <div>
-                            <label for="export-from" class="{{ $labelClass }}">Dari
-                                tanggal</label>
-                            <input type="date" id="export-from" name="from" class="{{ $inputClass }}">
-                        </div>
-                        <div>
-                            <label for="export-to" class="{{ $labelClass }}">Sampai
-                                tanggal</label>
-                            <input type="date" id="export-to" name="to" class="{{ $inputClass }}">
-                        </div>
-                        <div>
-                            <label for="export-status" class="{{ $labelClass }}">Status</label>
-                            <select id="export-status" name="status" class="{{ $inputClass }}">
-                                <option value="">Semua status</option>
-                                @foreach (\App\Models\Order::STATUSES as $statusOption)
-                                    <option value="{{ $statusOption }}">{{ ucfirst($statusOption) }}</option>
-                                @endforeach
-                            </select>
-                        </div>
+            <form method="GET" class="flex flex-col gap-4">
+                <div class="grid gap-3 sm:grid-cols-3">
+                    <div class="flex flex-col gap-1.5">
+                        <label class="{{ $label }}" for="export-from">Dari tanggal</label>
+                        <input type="date" id="export-from" name="from" class="{{ $dateInput }}">
                     </div>
-                    <div class="flex flex-col sm:flex-row gap-3">
-                        <button type="submit" formaction="{{ route('export.orders.preview') }}" formtarget="_blank"
-                            class="{{ $btnSecondary }}">
-                            <i class="bi bi-eye"></i>
-                            Preview Invoice
-                        </button>
-                        <button type="submit" formaction="{{ route('export.orders.pdf') }}" class="{{ $btnPrimary }}">
-                            <i class="bi bi-file-earmark-pdf"></i>
-                            Download PDF
-                        </button>
-                        <button type="submit" formaction="{{ route('export.orders') }}" class="{{ $btnSecondary }}">
-                            <i class="bi bi-file-earmark-excel"></i>
-                            Download Excel
-                        </button>
+                    <div class="flex flex-col gap-1.5">
+                        <label class="{{ $label }}" for="export-to">Sampai tanggal</label>
+                        <input type="date" id="export-to" name="to" class="{{ $dateInput }}">
                     </div>
-                </form>
-            </div>
+                    <div class="flex flex-col gap-1.5">
+                        <label class="{{ $label }}" for="export-status">Status</label>
+                        <select id="export-status" name="status" class="{{ $dateInput }}">
+                            <option value="">Semua status</option>
+                            @foreach (\App\Models\Order::STATUSES as $statusOption)
+                                <option value="{{ $statusOption }}">{{ \App\Models\Order::STATUS_META[$statusOption]['label'] ?? ucfirst($statusOption) }}</option>
+                            @endforeach
+                        </select>
+                    </div>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                    <button type="submit" formaction="{{ route('export.orders.preview') }}" formtarget="_blank"
+                        class="inline-flex items-center gap-2 rounded-full bg-white/8 px-5 py-2.5 text-sm font-semibold text-zinc-100 transition hover:bg-white/14">
+                        <i class="bi bi-eye" aria-hidden="true"></i> Lihat invoice
+                    </button>
+                    <button type="submit" formaction="{{ route('export.orders.pdf') }}"
+                        class="inline-flex items-center gap-2 rounded-full bg-hot px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-hot/85">
+                        <i class="bi bi-file-earmark-pdf" aria-hidden="true"></i> Unduh PDF
+                    </button>
+                    <button type="submit" formaction="{{ route('export.orders') }}"
+                        class="inline-flex items-center gap-2 rounded-full bg-white/8 px-5 py-2.5 text-sm font-semibold text-zinc-100 transition hover:bg-white/14">
+                        <i class="bi bi-file-earmark-excel" aria-hidden="true"></i> Unduh Excel
+                    </button>
+                </div>
+            </form>
+        </x-dash.card>
 
-            {{-- Export data per modul (.sql) --}}
-            <div class="bg-[#0D0D0D] border border-white/10 rounded-2xl p-6 flex flex-col gap-4">
-                <div>
-                    <h2 class="text-lg font-bold uppercase tracking-wide">Export Data (.sql)</h2>
-                    <p class="text-white/40 text-sm mt-1">
-                        Dipakai setelah <code class="text-white/60">migrate:fresh --seed</code> di local.
-                    </p>
+        <div class="grid gap-4 lg:grid-cols-2">
+            <x-dash.card title="Data produk & pesanan (.sql)">
+                <p class="-mt-2 mb-5 text-sm text-zinc-400">Dipakai setelah <code class="rounded bg-white/8 px-1.5 py-0.5 text-zinc-200">migrate:fresh --seed</code> di komputer lokal.</p>
+                <div class="flex flex-wrap gap-2">
+                    <x-dash.btn :href="route('export.products.sql')" variant="soft" icon="bi-box-seam">Data produk</x-dash.btn>
+                    <x-dash.btn :href="route('export.orders.sql')" variant="soft" icon="bi-receipt">Data pesanan</x-dash.btn>
                 </div>
-                <div class="flex flex-col sm:flex-row gap-3">
-                    <a href="{{ route('export.products.sql') }}" class="{{ $btnSecondary }}">
-                        <i class="bi bi-box-seam"></i>
-                        Data Produk (.sql)
-                    </a>
-                    <a href="{{ route('export.orders.sql') }}" class="{{ $btnSecondary }}">
-                        <i class="bi bi-receipt"></i>
-                        Data Order (.sql)
-                    </a>
-                </div>
-            </div>
+            </x-dash.card>
 
-            {{-- Backup lengkap untuk migrasi/deploy — paling sensitif, Owner-only --}}
-            <div class="bg-[#0D0D0D] border border-white/10 rounded-2xl p-6 flex flex-col gap-4">
-                <div>
-                    <h2 class="text-lg font-bold uppercase tracking-wide">Backup Database & Foto</h2>
-                    <p class="text-white/40 text-sm mt-1">
-                        Dipakai sebelum update besar / pindah project. Simpan dua file ini bersamaan.
-                    </p>
+            <x-dash.card title="Backup database & foto" class="border-amber-400/20">
+                <p class="-mt-2 mb-5 text-sm text-zinc-400">Unduh sebelum update besar atau pindah server. Simpan kedua file ini bersamaan.</p>
+                <div class="flex flex-wrap gap-2">
+                    <x-dash.btn :href="route('export.database')" variant="primary" icon="bi-database">Database lengkap</x-dash.btn>
+                    <x-dash.btn :href="route('export.storage')" variant="soft" icon="bi-images">Foto (.zip)</x-dash.btn>
                 </div>
-                <div class="flex flex-col sm:flex-row gap-3">
-                    <a href="{{ route('export.database') }}" class="{{ $btnPrimary }}">
-                        <i class="bi bi-database-down"></i>
-                        Database Lengkap (.sql)
-                    </a>
-                    <a href="{{ route('export.storage') }}" class="{{ $btnSecondary }}">
-                        <i class="bi bi-images"></i>
-                        Foto (.zip)
-                    </a>
-                </div>
-            </div>
-
+            </x-dash.card>
         </div>
     </div>
 @endsection

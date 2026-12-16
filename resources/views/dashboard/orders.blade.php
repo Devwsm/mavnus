@@ -1,169 +1,108 @@
 @extends('layouts.dashboard')
+@section('title', 'Pesanan')
 @section('content')
     @php
-        // Link kartu ringkasan: ganti status saja, pencarian & tanggal tetap dibawa
-        $cardLink = fn(string $s) => route(
-            'dashboard.orders',
-            array_filter(array_merge($filters, ['status' => $s]), fn($v) => $v !== ''),
-        );
-        $filtersActive = collect($filters)->contains(fn($v) => $v !== '');
-        $inputClass =
-            'w-full bg-black border border-white/10 rounded-lg px-3 py-2.5 text-white text-sm focus:outline-none focus:border-[#B71C1C] [color-scheme:dark]';
-        $labelClass = 'block text-white/40 text-[11px] uppercase tracking-wide mb-1.5';
+        $rupiah = fn($amount) => 'Rp' . number_format($amount, 0, ',', '.');
+        $hasFilter = collect($filters)->filter(fn($v) => $v !== '' && $v !== null)->isNotEmpty();
+        $totalAll = array_sum($statusCounts);
+        $tabs = array_merge(['' => ['label' => 'Semua', 'count' => $totalAll]],
+            collect(\App\Models\Order::STATUS_META)->map(fn($meta, $key) => ['label' => $meta['label'], 'count' => $statusCounts[$key] ?? 0])->all());
+        $payLabels = ['paid' => 'Lunas', 'pending' => 'Menunggu bayar', 'unpaid' => 'Belum dibayar', 'expired' => 'Kedaluwarsa', 'failed' => 'Gagal', 'refunded' => 'Dikembalikan'];
     @endphp
-    <div class="flex flex-col items-center bg-black text-white w-full min-h-screen mb-24">
-        @include('partials.dashboard-navbar')
-        <div class="flex flex-col items-center justify-center p-8 text-center">
-            <h1 class="text-3xl font-bold">Pesanan</h1>
-            <p class="text-white/50 text-sm mt-2 max-w-md">
-                Pantau dan kelola semua pesanan yang masuk dari sini.
-            </p>
-        </div>
 
-        <div class="flex flex-col w-full max-w-6xl gap-5 p-6 lg:p-14">
-            {{-- Ringkasan cepat (angka total asli, sekaligus tombol filter) --}}
-            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
-                @foreach (['pending', 'processing', 'shipped', 'completed'] as $cardStatus)
-                    @php $meta = \App\Models\Order::STATUS_META[$cardStatus]; @endphp
-                    <a href="{{ $cardLink($cardStatus) }}"
-                        class="bg-[#0D0D0D] border rounded-2xl p-5 flex flex-col gap-1 transition {{ $status === $cardStatus ? '' : 'border-white/10 hover:border-white/20' }}"
-                        @if ($status === $cardStatus) style="border-color: {{ $meta['color'] }}99" @endif>
-                        <span class="text-2xl font-bold"
-                            style="color: {{ $meta['color'] }}">{{ $statusCounts[$cardStatus] }}</span>
-                        <span class="text-white/40 text-xs uppercase tracking-wide">{{ $meta['label'] }}</span>
-                    </a>
-                @endforeach
-            </div>
+    <x-dash.page title="Pesanan" subtitle="Pantau pesanan yang masuk, lalu proses satu per satu. Klik pesanan untuk melihat detail dan langkah berikutnya." />
 
-            {{-- Cari & filter: nomor pesanan / nama / HP / email, status, rentang tanggal --}}
-            <form method="GET" action="{{ route('dashboard.orders') }}"
-                class="bg-[#0D0D0D] border border-white/10 rounded-2xl p-5 grid grid-cols-1 md:grid-cols-12 gap-3 items-end">
-                <div class="md:col-span-4">
-                    <label for="filter-q" class="{{ $labelClass }}">Cari</label>
-                    <input type="search" id="filter-q" name="q" value="{{ $filters['q'] }}" maxlength="100"
-                        placeholder="No. pesanan, nama, HP, atau email" class="{{ $inputClass }}">
-                </div>
-                <div class="md:col-span-2">
-                    <label for="filter-status" class="{{ $labelClass }}">Status</label>
-                    <select id="filter-status" name="status" class="{{ $inputClass }}">
-                        <option value="">Semua</option>
-                        @foreach (\App\Models\Order::STATUSES as $statusOption)
-                            <option value="{{ $statusOption }}" @selected($filters['status'] === $statusOption)>
-                                {{ ucfirst($statusOption) }}
-                            </option>
-                        @endforeach
-                    </select>
-                </div>
-                <div class="md:col-span-2">
-                    <label for="filter-from" class="{{ $labelClass }}">Dari tanggal</label>
-                    <input type="date" id="filter-from" name="from" value="{{ $filters['from'] }}"
-                        class="{{ $inputClass }}">
-                </div>
-                <div class="md:col-span-2">
-                    <label for="filter-to" class="{{ $labelClass }}">Sampai tanggal</label>
-                    <input type="date" id="filter-to" name="to" value="{{ $filters['to'] }}"
-                        class="{{ $inputClass }}">
-                </div>
-                <div class="md:col-span-2 flex items-center gap-2">
-                    <button type="submit"
-                        class="flex-1 flex items-center justify-center gap-1.5 bg-[#B71C1C] hover:bg-[#891212] text-white text-sm font-semibold uppercase tracking-wide py-2.5 rounded-lg transition">
-                        <i class="bi bi-search"></i>
-                        Cari
-                    </button>
-                    @if ($filtersActive)
-                        <a href="{{ route('dashboard.orders') }}"
-                            class="text-[#e05656] hover:underline text-sm px-2 py-2.5">Reset</a>
-                    @endif
-                </div>
-            </form>
-
-            {{-- Grid card order --}}
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-                @forelse ($orders as $order)
-                    @php
-                        $previewImages = $order->items->take(3);
-                        $extraItemCount = $order->items->count() - 3;
-                    @endphp
-
-                    <div
-                        class="bg-[#0D0D0D] border border-white/10 rounded-2xl p-5 flex flex-col gap-4 hover:border-white/20 transition-all duration-300">
-                        {{-- Header card --}}
-                        <div class="flex items-start justify-between">
-                            <div class="flex flex-col">
-                                <span class="font-bold text-white tracking-wide">{{ $order->order_number }}</span>
-                                <span class="text-white/40 text-xs mt-0.5">{{ $order->created_at->diffForHumans() }}</span>
-                            </div>
-                            <x-dashboard.status-badge :order="$order" icon />
-                        </div>
-
-                        {{-- Preview foto barang --}}
-                        <div class="flex items-center gap-2">
-                            @foreach ($previewImages as $item)
-                                <div
-                                    class="w-12 h-12 rounded-lg overflow-hidden bg-black border border-white/10 shrink-0 flex items-center justify-center">
-                                    @if ($item->product_image)
-                                        <img src="{{ Storage::url($item->product_image) }}"
-                                            class="w-full h-full object-cover object-center">
-                                    @elseif ($item->product && $item->product->images->first())
-                                        <img src="{{ Storage::url($item->product->images->first()->image_path) }}"
-                                            class="w-full h-full object-cover object-center">
-                                    @else
-                                        <i class="bi bi-image text-white/20"></i>
-                                    @endif
-                                </div>
-                            @endforeach
-
-                            @if ($extraItemCount > 0)
-                                <div
-                                    class="w-12 h-12 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center shrink-0">
-                                    <span class="text-white/60 text-xs font-semibold">+{{ $extraItemCount }}</span>
-                                </div>
-                            @endif
-                        </div>
-
-                        {{-- Footer card --}}
-                        <div class="flex items-center justify-between pt-3 border-t border-white/6">
-                            <div class="flex flex-col">
-                                <span class="text-white/40 text-[11px] uppercase tracking-wide">Pembeli</span>
-                                <span class="text-white text-sm font-medium">{{ $order->customer_name }}</span>
-                            </div>
-                            <div class="flex flex-col items-end">
-                                <span class="text-white/40 text-[11px] uppercase tracking-wide">Total</span>
-                                <span class="text-white font-bold">Rp{{ number_format($order->total, 0, ',', '.') }}</span>
-                            </div>
-                        </div>
-
-                        {{-- Payment indicator --}}
-                        <div class="flex items-center gap-1.5 text-xs">
-                            <span
-                                class="w-1.5 h-1.5 rounded-full {{ $order->payment_status === 'paid' ? 'bg-[#1C7B1C]' : 'bg-white/20' }}"></span>
-                            <span class="{{ $order->payment_status === 'paid' ? 'text-[#1C7B1C]' : 'text-white/40' }}">
-                                {{ $order->payment_status === 'paid' ? 'Sudah dibayar' : ($order->isExpired() ? 'Pembayaran kedaluwarsa' : 'Menunggu pembayaran') }}
-                            </span>
-                        </div>
-
-                        {{-- Tombol Detail --}}
-                        <a href="{{ route('dashboard.orders.show', $order) }}"
-                            class="flex items-center justify-center gap-1.5 bg-[#B71C1C] hover:bg-[#891212] text-white text-sm font-semibold uppercase tracking-wide py-2.5 rounded-lg transition">
-                            <i class="bi bi-eye"></i>
-                            Lihat Detail
-                        </a>
-                    </div>
-                @empty
-                    <div class="col-span-full flex flex-col items-center gap-2 py-20">
-                        <i class="bi bi-receipt text-white/15 text-4xl"></i>
-                        <p class="text-white/30 text-sm">
-                            {{ $filtersActive ? 'Tidak ada pesanan yang cocok dengan filter.' : 'Belum ada pesanan masuk.' }}
-                        </p>
-                    </div>
-                @endforelse
-            </div>
-
-            @if ($orders->hasPages())
-                <div class="mt-4">
-                    {{ $orders->links() }}
-                </div>
-            @endif
+    {{-- Tab status: satu klik, lengkap dengan jumlahnya --}}
+    <div class="-mx-4 sm:mx-0 px-4 sm:px-0 overflow-x-auto pb-1">
+        <div class="flex gap-2 w-max">
+            @foreach ($tabs as $key => $tab)
+                @php $active = ($status ?? '') === (string) $key; @endphp
+                <a href="{{ route('dashboard.orders', array_filter(array_merge($filters, ['status' => $key]))) }}"
+                    class="inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-medium transition whitespace-nowrap
+                        {{ $active ? 'bg-white text-zinc-950' : 'bg-white/6 text-zinc-300 hover:bg-white/12' }}">
+                    {{ $tab['label'] }}
+                    <span class="rounded-full px-2 py-0.5 text-xs font-semibold {{ $active ? 'bg-zinc-950/10' : 'bg-white/10 text-zinc-400' }}">{{ $tab['count'] }}</span>
+                </a>
+            @endforeach
         </div>
     </div>
+
+    {{-- Pencarian & rentang tanggal --}}
+    <form method="GET" action="{{ route('dashboard.orders') }}" class="mt-4 grid gap-3 rounded-3xl border border-white/8 bg-zinc-900/50 p-4 sm:grid-cols-[1fr_auto_auto_auto] sm:items-end">
+        @if ($status)
+            <input type="hidden" name="status" value="{{ $status }}">
+        @endif
+        <div class="flex flex-col gap-1.5">
+            <label for="order-q" class="text-xs text-zinc-500">Cari</label>
+            <input id="order-q" type="search" name="q" value="{{ $filters['q'] }}" maxlength="100" placeholder="Nomor pesanan, nama, HP, atau email"
+                class="w-full rounded-2xl border border-white/10 bg-zinc-950 px-4 py-2.5 text-sm text-white placeholder:text-zinc-600 focus:border-hot focus:outline-none">
+        </div>
+        <div class="flex flex-col gap-1.5">
+            <label for="order-from" class="text-xs text-zinc-500">Dari tanggal</label>
+            <input id="order-from" type="date" name="from" value="{{ $filters['from'] }}"
+                class="rounded-2xl border border-white/10 bg-zinc-950 px-4 py-2.5 text-sm text-white focus:border-hot focus:outline-none">
+        </div>
+        <div class="flex flex-col gap-1.5">
+            <label for="order-to" class="text-xs text-zinc-500">Sampai tanggal</label>
+            <input id="order-to" type="date" name="to" value="{{ $filters['to'] }}"
+                class="rounded-2xl border border-white/10 bg-zinc-950 px-4 py-2.5 text-sm text-white focus:border-hot focus:outline-none">
+        </div>
+        <div class="flex items-center gap-3">
+            <x-dash.btn type="submit" variant="primary" icon="bi-search">Cari</x-dash.btn>
+            @if ($hasFilter)
+                <a href="{{ route('dashboard.orders') }}" class="text-sm text-zinc-400 underline underline-offset-4 hover:text-white">Reset</a>
+            @endif
+        </div>
+    </form>
+
+    {{-- Daftar pesanan --}}
+    <div class="mt-4 flex flex-col gap-3">
+        @forelse ($orders as $order)
+            @php
+                $itemCount = $order->items->sum('quantity');
+                $pay = $payLabels[$order->payment_status] ?? ucfirst($order->payment_status);
+            @endphp
+            <a href="{{ route('dashboard.orders.show', $order) }}"
+                class="group flex flex-col gap-4 rounded-3xl border border-white/8 bg-zinc-900/50 p-4 sm:p-5 transition hover:border-white/20 hover:bg-zinc-900 sm:flex-row sm:items-center">
+                <div class="flex items-center -space-x-3 shrink-0">
+                    @foreach ($order->items->take(3) as $item)
+                        <x-dash.thumb :path="$item->product_image ?: $item->product?->images->first()?->image_path" :alt="$item->product_name"
+                            size="w-12 h-12" class="ring-2 ring-zinc-900" />
+                    @endforeach
+                    @if ($order->items->count() > 3)
+                        <span class="w-12 h-12 rounded-xl bg-zinc-800 ring-2 ring-zinc-900 text-xs font-semibold text-zinc-300 flex items-center justify-center">+{{ $order->items->count() - 3 }}</span>
+                    @endif
+                </div>
+                <div class="min-w-0 flex-1">
+                    <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
+                        <span class="font-semibold text-white">{{ $order->order_number }}</span>
+                        <span class="text-xs text-zinc-500">{{ $order->created_at->format('d M Y, H:i') }} · {{ $order->created_at->diffForHumans() }}</span>
+                    </div>
+                    <p class="mt-0.5 truncate text-sm text-zinc-300">{{ $order->customer_name }} <span class="text-zinc-500">· {{ $order->customer_phone }}</span></p>
+                    <p class="text-xs text-zinc-500">{{ $itemCount }} barang · {{ $order->shipping_courier }} {{ $order->shipping_service }}</p>
+                </div>
+                <div class="flex items-center justify-between gap-4 sm:flex-col sm:items-end sm:gap-2 shrink-0">
+                    <span class="text-lg font-bold text-white">{{ $rupiah($order->total) }}</span>
+                    <div class="flex items-center gap-2">
+                        <span class="hidden sm:inline text-xs text-zinc-500">{{ $pay }}</span>
+                        <x-dash.status :order="$order" />
+                    </div>
+                </div>
+            </a>
+        @empty
+            <x-dash.card>
+                <x-dash.empty icon="bi-receipt"
+                    :title="$hasFilter ? 'Tidak ada pesanan yang cocok dengan filter.' : 'Belum ada pesanan masuk.'"
+                    :text="$hasFilter ? 'Coba kata kunci atau tanggal lain.' : 'Pesanan dari toko akan muncul di sini begitu pembeli checkout.'">
+                    @if ($hasFilter)
+                        <x-dash.btn :href="route('dashboard.orders')" variant="ghost" icon="bi-arrow-counterclockwise">Reset filter</x-dash.btn>
+                    @endif
+                </x-dash.empty>
+            </x-dash.card>
+        @endforelse
+    </div>
+
+    @if ($orders->hasPages())
+        <div class="mt-6">{{ $orders->links() }}</div>
+    @endif
 @endsection

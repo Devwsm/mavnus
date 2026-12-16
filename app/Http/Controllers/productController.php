@@ -8,6 +8,7 @@ use App\Models\clothes;
 use App\Models\accessoris;
 use App\Models\ProductImage;
 use App\Models\ProductVariant;
+use App\Support\Palette;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
@@ -17,52 +18,151 @@ use Intervention\Image\Laravel\Facades\Image;
 
 class productController extends Controller
 {
-    // Halaman "Input Produk" (satu halaman buat clothes & accessories,
-    // field yang muncul nyesuain kategori yang dipilih di dropdown).
+    // Daftar produk: cari nama, saring (semua / tersedia / perlu stok / terjadwal / nonaktif),
+    // dan ubah stok langsung dari kartu produk tanpa membuka form edit.
     public function produk(Request $request)
     {
-        $perPage = 24;
+        $q = $request->query('q');
+        $q = is_string($q) ? trim(mb_substr($q, 0, 100)) : '';
+        $filter = $request->query('filter');
+        $filter = in_array($filter, ['aktif', 'stok', 'terjadwal', 'nonaktif'], true) ? $filter : 'semua';
+        $category = $request->query('kategori');
+        $category = in_array($category, ['clothes', 'accessories'], true) ? $category : '';
 
-        // Kalau URL nunjuk ke produk tertentu lewat ?edit=ID (dari link
-        // "Stok Perlu Perhatian" / "Rilis Terjadwal" / "Produk Terbaru" di
-        // landing dashboard), otomatis lompat ke halaman yang beneran ada
-        // produk itu - biar deep-link gak nyasar selalu ke halaman 1.
-        if ($request->filled('edit') && !$request->filled('page')) {
-            $targetProduct = product::find($request->input('edit'));
-            if ($targetProduct) {
-                $position = product::whereIn('category', ['clothes', 'accessories'])
-                    ->where('created_at', '>', $targetProduct->created_at)
-                    ->count();
-                $request->query->set('page', intdiv($position, $perPage) + 1);
-            }
-        }
+        $base = product::whereIn('category', ['clothes', 'accessories']);
 
-        $products = product::whereIn('category', ['clothes', 'accessories'])
+        $counts = [
+            'semua'     => (clone $base)->count(),
+            'aktif'     => (clone $base)->where('is_active', true)->where(fn($w) => $w->whereNull('published_at')->orWhere('published_at', '<=', now()))->count(),
+            'stok'      => (clone $base)->where('is_active', true)->where(function ($w) {
+                $w->where(fn($a) => $a->where('category', 'accessories')->where('stock', '<=', product::LOW_STOCK_THRESHOLD))
+                    ->orWhereHas('variants', fn($v) => $v->where('stock', '<=', product::LOW_STOCK_THRESHOLD));
+            })->count(),
+            'terjadwal' => (clone $base)->where('published_at', '>', now())->count(),
+            'nonaktif'  => (clone $base)->where('is_active', false)->count(),
+        ];
+
+        $products = (clone $base)
             ->with(['images', 'clothes', 'accessories', 'variants'])
+            ->when($q !== '', fn($query) => $query->where('name', 'like', '%' . addcslashes($q, '%_\\') . '%'))
+            ->when($category !== '', fn($query) => $query->where('category', $category))
+            ->when($filter === 'aktif', fn($query) => $query->where('is_active', true)->where(fn($w) => $w->whereNull('published_at')->orWhere('published_at', '<=', now())))
+            ->when($filter === 'stok', fn($query) => $query->where('is_active', true)->where(function ($w) {
+                $w->where(fn($a) => $a->where('category', 'accessories')->where('stock', '<=', product::LOW_STOCK_THRESHOLD))
+                    ->orWhereHas('variants', fn($v) => $v->where('stock', '<=', product::LOW_STOCK_THRESHOLD));
+            }))
+            ->when($filter === 'terjadwal', fn($query) => $query->where('published_at', '>', now()))
+            ->when($filter === 'nonaktif', fn($query) => $query->where('is_active', false))
             ->latest()
-            ->paginate($perPage)
+            ->paginate(18)
             ->withQueryString();
 
-        // Varian clothes & accessories dengan stok menipis (1-3 pcs) dari produk yang masih aktif.
-        // Accessories punya stok tunggal di produknya, bukan varian.
-        $lowStockVariants = ProductVariant::with('product.images')
-            ->forActiveProduct()
-            ->lowStock()
-            ->orderBy('stock')
-            ->get();
+        return view('dashboard.produk', compact('products', 'counts', 'q', 'filter', 'category'));
+    }
 
-        $lowStockAccessories = product::accessoriesCategory()
-            ->with('images', 'accessories')
-            ->where('is_active', true)
-            ->lowStock()
-            ->orderBy('stock')
-            ->get();
+    // Form produk baru. ?salin=ID mengisi form dengan data produk lain (tanpa foto), jadi
+    // produk yang mirip (beda warna/desain) tidak perlu diketik dari nol.
+    public function create(Request $request)
+    {
+        $source = $request->filled('salin')
+            ? product::with(['clothes', 'accessories', 'variants'])->find($request->query('salin'))
+            : null;
 
-        return view('dashboard.produk', compact('products', 'lowStockVariants', 'lowStockAccessories'));
+        return view('dashboard.produk-form', [
+            'product' => null,
+            'source'  => $source,
+        ]);
+    }
+
+    public function edit(product $product)
+    {
+        abort_unless(in_array($product->category, ['clothes', 'accessories'], true), 404);
+
+        $product->load(['images', 'clothes', 'accessories', 'variants']);
+
+        return view('dashboard.produk-form', [
+            'product' => $product,
+            'source'  => null,
+        ]);
+    }
+
+    // Ubah stok saja (tanpa membuka form edit). Hanya mengubah angka stok ukuran/produk yang
+    // sudah ada: tidak pernah menghapus ukuran, jadi aman dipakai staf harian.
+    public function updateStock(Request $request, product $product)
+    {
+        if ($product->category === 'clothes') {
+            $data = $request->validate([
+                'sizes'   => 'required|array',
+                'sizes.*' => 'nullable|integer|min:0|max:100000',
+            ], [
+                'sizes.*.integer' => 'Stok harus berupa angka.',
+                'sizes.*.min'     => 'Stok tidak boleh kurang dari 0.',
+            ]);
+
+            foreach ($product->variants as $variant) {
+                $value = $data['sizes'][$variant->label] ?? null;
+                if ($value !== null && $value !== '') {
+                    $variant->update(['stock' => (int) $value]);
+                }
+            }
+        } else {
+            $data = $request->validate([
+                'stock' => 'required|integer|min:0|max:100000',
+            ], [
+                'stock.required' => 'Stok wajib diisi.',
+                'stock.integer'  => 'Stok harus berupa angka.',
+                'stock.min'      => 'Stok tidak boleh kurang dari 0.',
+            ]);
+
+            $product->update(['stock' => (int) $data['stock']]);
+        }
+
+        $product->load('variants');
+        $product->syncActiveStatus();
+
+        return back()->with('success', 'Stok "' . $product->name . '" sudah diperbarui.');
+    }
+
+    /**
+     * Rapikan isian form sebelum divalidasi:
+     * - sizes[S|M|L|XL] (kolom stok per ukuran, boleh kosong) -> variants. Kolom kosong = ukuran
+     *   itu tidak dijual; angka 0 = ukuran dijual tapi habis.
+     * - colors[] (palet warna) -> color, satu teks "Nama #hex, Nama #hex".
+     * - material_choice (dropdown) + material_other (tulis sendiri) -> material.
+     * Request lama yang langsung mengirim variants/color/material tetap diterima apa adanya.
+     */
+    private function normalizeInput(Request $request): void
+    {
+        if ($request->has('sizes')) {
+            $variants = [];
+            foreach (['S', 'M', 'L', 'XL'] as $size) {
+                $stock = $request->input("sizes.$size");
+                if ($stock !== null && $stock !== '') {
+                    $variants[] = ['size' => $size, 'stock' => $stock];
+                }
+            }
+            $request->merge(['variants' => $variants]);
+        }
+
+        if ($request->has('colors')) {
+            $colors = $request->input('colors');
+            $request->merge(['color' => is_array($colors) ? Palette::serialize($colors) : '']);
+        }
+
+        if ($request->filled('material_choice')) {
+            $choice = (string) $request->input('material_choice');
+            $request->merge([
+                'material' => $choice === Palette::OTHER
+                    ? trim((string) $request->input('material_other'))
+                    : $choice,
+            ]);
+        }
     }
 
     public function store(Request $request)
     {
+        $this->normalizeInput($request);
+
         $validated = $request->validate([
             'category'              => 'required|in:clothes,accessories',
 
@@ -82,7 +182,7 @@ class productController extends Controller
 
             // Clothes
             // Warna dipakai langsung di atribut style judul produk, jadi huruf/angka/spasi/#(),.% saja
-            'color'                 => ['required_if:category,clothes', 'string', 'max:100', 'regex:/^[\p{L}\p{N}\s#(),.%\/-]+$/u'],
+            'color'                 => ['required_if:category,clothes', 'string', 'max:200', 'regex:/^[\p{L}\p{N}\s#(),.%\/-]+$/u'],
             'material'              => 'required_if:category,clothes|string|max:100',
             'variants'              => 'required_if:category,clothes|array|min:1',
             'variants.*.size'       => 'required_if:category,clothes|in:S,M,L,XL|distinct',
@@ -109,13 +209,13 @@ class productController extends Controller
             'weight.integer'        => 'Berat harus berupa angka.',
             'weight.min'            => 'Berat minimal 1 gram.',
 
-            'color.required_if'     => 'Warna wajib diisi.',
+            'color.required_if'     => 'Pilih minimal satu warna.',
             'color.regex'           => 'Warna hanya boleh huruf, angka, dan karakter # ( ) , . % -',
             'images.max'            => 'Maksimal 8 foto per produk.',
             'variants.*.size.distinct' => 'Ukuran tidak boleh dobel.',
-            'color.max'             => 'Warna maksimal 100 karakter.',
+            'color.max'             => 'Daftar warna terlalu panjang, kurangi jumlah warnanya.',
 
-            'material.required_if'  => 'Material wajib diisi.',
+            'material.required_if'  => 'Bahan wajib dipilih atau diisi.',
             'material.max'          => 'Material maksimal 100 karakter.',
 
             'release_mode.required'        => 'Pilih mau publish sekarang atau dijadwalkan.',
@@ -125,9 +225,9 @@ class productController extends Controller
             'published_at.after'           => 'Waktu rilis harus di masa depan.',
             'published_at.before_or_equal' => 'Waktu rilis maksimal 7 hari dari sekarang.',
 
-            'variants.required_if'         => 'Minimal isi satu ukuran & stok.',
+            'variants.required_if'         => 'Isi stok minimal satu ukuran (ukuran yang tidak dijual boleh dikosongkan).',
             'variants.array'               => 'Format ukuran & stok tidak valid.',
-            'variants.min'                 => 'Minimal isi satu ukuran & stok.',
+            'variants.min'                 => 'Isi stok minimal satu ukuran (ukuran yang tidak dijual boleh dikosongkan).',
             'variants.*.size.required_if'  => 'Ukuran wajib dipilih.',
             'variants.*.size.in'           => 'Ukuran harus salah satu dari S, M, L, atau XL.',
             'variants.*.stock.required_if' => 'Stok wajib diisi.',
@@ -225,7 +325,7 @@ class productController extends Controller
         }
 
         return redirect()
-            ->route('dashboard')
+            ->route('dashboard.produk')
             ->with('success', 'Produk berhasil dihapus.');
     }
 
@@ -237,6 +337,7 @@ class productController extends Controller
         // input somehow gak kekirim/dimanipulasi.
         $category = $product->category;
         $request->merge(['category' => $category]);
+        $this->normalizeInput($request);
 
         $validated = $request->validate([
             'name'                  => 'required|string|max:255',
@@ -254,7 +355,7 @@ class productController extends Controller
 
             // Clothes
             // Warna dipakai langsung di atribut style judul produk, jadi huruf/angka/spasi/#(),.% saja
-            'color'                 => ['required_if:category,clothes', 'string', 'max:100', 'regex:/^[\p{L}\p{N}\s#(),.%\/-]+$/u'],
+            'color'                 => ['required_if:category,clothes', 'string', 'max:200', 'regex:/^[\p{L}\p{N}\s#(),.%\/-]+$/u'],
             'material'              => 'required_if:category,clothes|string|max:100',
             'variants'              => 'required_if:category,clothes|array|min:1',
             'variants.*.size'       => 'required_if:category,clothes|in:S,M,L,XL|distinct',
@@ -277,18 +378,18 @@ class productController extends Controller
             'weight.integer'        => 'Berat harus berupa angka.',
             'weight.min'            => 'Berat minimal 1 gram.',
 
-            'color.required_if'     => 'Warna wajib diisi.',
+            'color.required_if'     => 'Pilih minimal satu warna.',
             'color.regex'           => 'Warna hanya boleh huruf, angka, dan karakter # ( ) , . % -',
             'images.max'            => 'Maksimal 8 foto per produk.',
             'variants.*.size.distinct' => 'Ukuran tidak boleh dobel.',
-            'material.required_if'  => 'Material wajib diisi.',
+            'material.required_if'  => 'Bahan wajib dipilih atau diisi.',
 
             'release_mode.required'        => 'Pilih mau publish sekarang atau dijadwalkan.',
             'published_at.required_if'     => 'Tanggal & jam rilis wajib diisi kalau memilih jadwalkan.',
             'published_at.date'            => 'Format tanggal & jam tidak valid.',
             'published_at.before_or_equal' => 'Waktu rilis maksimal 7 hari dari sekarang.',
 
-            'variants.required_if'         => 'Minimal isi satu ukuran & stok.',
+            'variants.required_if'         => 'Isi stok minimal satu ukuran (ukuran yang tidak dijual boleh dikosongkan).',
             'variants.*.size.required_if'  => 'Ukuran wajib dipilih.',
             'variants.*.size.in'           => 'Ukuran harus salah satu dari S, M, L, atau XL.',
             'variants.*.stock.required_if' => 'Stok wajib diisi.',

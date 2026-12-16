@@ -1,85 +1,56 @@
 @extends('layouts.dashboard')
+@section('title', 'Anggota')
 @section('content')
-    @php
-        $rupiah = fn($amount) => 'Rp' . number_format($amount, 0, ',', '.');
-    @endphp
-    <div class="flex flex-col items-center bg-black text-white w-full min-h-screen mb-24">
-        @include('partials.dashboard-navbar')
+    @php $rupiah = fn($amount) => 'Rp' . number_format($amount, 0, ',', '.'); @endphp
 
-        <div class="flex flex-col items-center justify-center p-8 text-center">
-            <h1 class="text-3xl font-bold">Anggota</h1>
-            <p class="text-white/50 text-sm mt-2 max-w-md">
-                Pembeli yang sudah membuat akun. Pembeli tanpa akun (guest) tidak tercatat di sini.
-            </p>
-        </div>
+    <x-dash.page title="Anggota" subtitle="Pembeli yang sudah membuat akun. Pembeli tanpa akun (guest) tidak tercatat di sini." />
 
-        <div class="flex flex-col w-full max-w-5xl gap-5 px-6 lg:px-14 pb-14">
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                <x-dashboard.stat-card label="Total Anggota" :value="$stats['total']" />
-                <x-dashboard.stat-card label="Baru Bulan Ini" :value="$stats['newMonth']" />
-                <x-dashboard.stat-card label="Pernah Memesan" :value="$stats['withOrders']" :note="$stats['total'] > 0
-                    ? round(($stats['withOrders'] / $stats['total']) * 100) . '% dari seluruh anggota'
-                    : null" />
-            </div>
-
-            <form method="GET" action="{{ route('dashboard.members') }}"
-                class="bg-[#0D0D0D] border border-white/10 rounded-2xl p-5 flex flex-col sm:flex-row gap-3 sm:items-end">
-                <div class="flex-1">
-                    <label for="member-q"
-                        class="block text-white/40 text-[11px] uppercase tracking-wide mb-1.5">Cari</label>
-                    <input type="search" id="member-q" name="q" value="{{ $q }}" maxlength="100"
-                        placeholder="Nama, email, atau nomor HP"
-                        class="w-full bg-black border border-white/10 rounded-lg px-3 py-2.5 text-white text-sm focus:outline-none focus:border-[#B71C1C]">
-                </div>
-                <div class="flex items-center gap-2">
-                    <button type="submit"
-                        class="flex items-center justify-center gap-1.5 bg-[#B71C1C] hover:bg-[#891212] text-white text-sm font-semibold uppercase tracking-wide px-6 py-2.5 rounded-lg transition">
-                        <i class="bi bi-search"></i>
-                        Cari
-                    </button>
-                    @if ($q !== '')
-                        <a href="{{ route('dashboard.members') }}"
-                            class="text-[#e05656] hover:underline text-sm px-2 py-2.5">Reset</a>
-                    @endif
-                </div>
-            </form>
-
-            <x-dashboard.panel :title="$q !== '' ? 'Hasil pencarian (' . $members->total() . ')' : 'Daftar Anggota (' . $members->total() . ')'" class="gap-1">
-                @forelse ($members as $member)
-                    <a href="{{ route('dashboard.members.show', $member) }}"
-                        class="flex items-center gap-3 py-3 {{ !$loop->last ? 'border-b border-white/6' : '' }} hover:bg-white/5 -mx-2 px-2 rounded-lg transition">
-                        <x-dashboard.avatar :name="$member->name" />
-                        <div class="flex flex-col min-w-0 flex-1">
-                            <span class="text-sm font-semibold truncate">{{ $member->name }}</span>
-                            <span class="text-white/40 text-[11px] truncate">{{ $member->email }}</span>
-                            <span
-                                class="text-white/30 text-[11px] sm:hidden">{{ $member->phone ?: 'Belum ada nomor HP' }}</span>
-                        </div>
-                        <span class="hidden sm:block text-white/50 text-xs w-32 truncate">{{ $member->phone ?: '-' }}</span>
-                        <span class="hidden md:block text-white/40 text-xs w-28">
-                            {{ $member->created_at->translatedFormat('d M Y') }}
-                        </span>
-                        <div class="flex flex-col items-end shrink-0 w-28">
-                            <span class="text-xs font-semibold">{{ $member->orders_count }} pesanan</span>
-                            <span
-                                class="text-green-400 text-[11px] font-semibold">{{ $rupiah($member->total_spent ?? 0) }}</span>
-                        </div>
-                    </a>
-                @empty
-                    <div class="flex flex-col items-center gap-2 py-16">
-                        <i class="bi bi-person-lines-fill text-white/15 text-4xl"></i>
-                        <p class="text-white/30 text-sm">
-                            {{ $q !== '' ? 'Tidak ada anggota yang cocok dengan pencarian.' : 'Belum ada anggota yang mendaftar.' }}
-                        </p>
-                    </div>
-                @endforelse
-            </x-dashboard.panel>
-
-            @if ($members->hasPages())
-                <div class="mt-2">
-                    {{ $members->links() }}
-                </div>
-            @endif
-        </div>
+    <div class="grid grid-cols-3 gap-3 sm:gap-4">
+        <x-dash.stat label="Total Anggota" :value="$stats['total']" icon="bi-people" />
+        <x-dash.stat label="Baru Bulan Ini" :value="$stats['newMonth']" icon="bi-person-plus" tone="good" />
+        <x-dash.stat label="Pernah Memesan" :value="$stats['withOrders']" icon="bi-bag-check" tone="brand"
+            :note="$stats['total'] > 0 ? round(($stats['withOrders'] / $stats['total']) * 100) . '% dari seluruh anggota' : null" />
     </div>
+
+    <form method="GET" action="{{ route('dashboard.members') }}" class="mt-4 flex flex-wrap items-center gap-3">
+        <div class="relative flex-1 min-w-60">
+            <i class="bi bi-search absolute left-4 top-1/2 -translate-y-1/2 text-zinc-500" aria-hidden="true"></i>
+            <label for="member-q" class="sr-only">Cari anggota</label>
+            <input type="search" id="member-q" name="q" value="{{ $q }}" maxlength="100" placeholder="Cari nama, email, atau nomor HP"
+                class="w-full rounded-full border border-white/10 bg-zinc-900/60 py-3 pl-11 pr-4 text-sm text-white placeholder:text-zinc-500 focus:border-hot focus:outline-none">
+        </div>
+        <x-dash.btn type="submit" variant="primary" icon="bi-search">Cari</x-dash.btn>
+        @if ($q !== '')
+            <a href="{{ route('dashboard.members') }}" class="text-sm text-zinc-400 underline underline-offset-4 hover:text-white">Reset</a>
+        @endif
+    </form>
+
+    <x-dash.card class="mt-4" flush :title="$q !== '' ? 'Hasil pencarian (' . $members->total() . ')' : 'Daftar Anggota (' . $members->total() . ')'">
+        <div class="flex flex-col px-2 pb-2 sm:px-3 sm:pb-3">
+            @forelse ($members as $member)
+                <a href="{{ route('dashboard.members.show', $member) }}"
+                    class="flex items-center gap-4 rounded-2xl px-3 py-3 transition hover:bg-white/5">
+                    <x-dash.avatar :name="$member->name" />
+                    <div class="min-w-0 flex-1">
+                        <p class="truncate font-medium text-white">{{ $member->name }}</p>
+                        <p class="truncate text-sm text-zinc-500">{{ $member->email }}</p>
+                        <p class="truncate text-xs text-zinc-500 sm:hidden">{{ $member->phone ?: 'Belum ada nomor HP' }}</p>
+                    </div>
+                    <div class="hidden md:block text-sm text-zinc-400 w-36 truncate">{{ $member->phone ?: '-' }}</div>
+                    <div class="hidden lg:block text-sm text-zinc-500 w-28">{{ $member->created_at->translatedFormat('d M Y') }}</div>
+                    <div class="text-right shrink-0">
+                        <p class="text-sm font-medium text-white">{{ $member->orders_count }} pesanan</p>
+                        <p class="text-xs text-emerald-300">{{ $rupiah($member->total_spent ?? 0) }}</p>
+                    </div>
+                </a>
+            @empty
+                <x-dash.empty icon="bi-people"
+                    :title="$q !== '' ? 'Tidak ada anggota yang cocok dengan pencarian.' : 'Belum ada anggota yang mendaftar.'"
+                    :text="$q !== '' ? 'Coba nama, email, atau nomor HP yang lain.' : 'Anggota akan muncul di sini setelah pembeli membuat akun di toko.'" />
+            @endforelse
+        </div>
+        @if ($members->hasPages())
+            <div class="border-t border-white/8 p-4">{{ $members->links() }}</div>
+        @endif
+    </x-dash.card>
 @endsection

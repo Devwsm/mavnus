@@ -1,66 +1,65 @@
 @extends('layouts.bare')
+@section('title', 'Masuk · Mavnus')
 @section('content')
-    <main id="main-content" class="flex flex-col justify-center items-center bg-black w-full min-h-screen px-4 py-12">
-        <div class="relative w-full max-w-sm bg-zinc-950 border border-zinc-800 rounded-2xl
-                overflow-hidden">
-            {{-- Header --}}
-            <div class="px-8 pt-8 pb-6">
-                <p class="text-brick text-[10px] font-semibold tracking-[0.3em] uppercase">Member Access</p>
-                <h1 class="text-white text-4xl font-black uppercase tracking-tight leading-none mt-2">Mavnus</h1>
-                <p class="text-zinc-500 text-sm mt-1">Crew & member Login</p>
-            </div>
-            {{-- Perforated seam --}}
-            <div class="relative">
-                <div class="absolute -left-3 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-black"></div>
-                <div class="absolute -right-3 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-black"></div>
-                <div class="border-t-2 border-dashed border-zinc-700 mx-6"></div>
-            </div>
-            {{-- Form --}}
-            <div class="px-8 pt-6 pb-8">
-                <form action="#" method="POST" class="space-y-4">
+    <main id="main-content" class="fixed inset-0 z-50 overflow-y-auto bg-zinc-950 text-zinc-100" style="color-scheme: dark">
+        <div class="relative flex min-h-full items-center justify-center px-4 py-10">
+            {{-- Hiasan lembut di latar --}}
+            <span class="pointer-events-none absolute -top-32 -left-24 h-96 w-96 rounded-full bg-hot/20 blur-3xl" aria-hidden="true"></span>
+            <span class="pointer-events-none absolute -bottom-32 -right-24 h-96 w-96 rounded-full bg-cobalt/20 blur-3xl" aria-hidden="true"></span>
+
+            <div class="relative w-full max-w-sm">
+                <div class="mb-8 flex flex-col items-center gap-3 text-center">
+                    <span class="flex h-14 w-14 items-center justify-center rounded-3xl bg-hot text-2xl font-extrabold text-white">M</span>
+                    <div>
+                        <h1 class="text-2xl font-bold tracking-tight text-white">Selamat datang kembali</h1>
+                        <p class="mt-1 text-sm text-zinc-400">Masuk untuk mengelola toko Mavnus.</p>
+                    </div>
+                </div>
+
+                <form action="{{ route('crew.login.proses') }}" method="POST" class="flex flex-col gap-4 rounded-3xl border border-white/10 bg-zinc-900/70 p-6 backdrop-blur">
                     @csrf
                     @include('partials.alerts')
-                    <div>
-                        <label for="username"
-                            class="block text-[11px] font-semibold tracking-widest uppercase text-zinc-500 mb-1.5">
-                            Username
-                        </label>
-                        <input type="text" id="username" name="username"
-                            class="w-full bg-black/60 border border-zinc-800 rounded-lg px-4 py-2.5 text-white placeholder-zinc-600 focus:outline-none focus:border-brick focus:ring-1 focus:ring-brick transition"
-                            placeholder="crew.username">
+
+                    <div class="flex flex-col gap-1.5">
+                        <label for="username" class="text-sm font-medium text-zinc-200">Username</label>
+                        <input type="text" id="username" name="username" value="{{ old('username') }}" autocomplete="username" autofocus required
+                            placeholder="contoh: nama.kamu"
+                            class="w-full rounded-2xl border border-white/10 bg-zinc-950 px-4 py-3 text-base text-white placeholder:text-zinc-600 focus:border-hot focus:outline-none focus:ring-4 focus:ring-hot/15">
                     </div>
-                    <div>
-                        <div class="flex items-center justify-between mb-1.5">
-                            <label for="password"
-                                class="block text-[11px] font-semibold tracking-widest uppercase text-zinc-500">
-                                Password
-                            </label>
-                            <a href="#" class="text-brick hover:text-brick-deep text-xs transition">
-                                Lupa password?</a>
+
+                    <div class="flex flex-col gap-1.5">
+                        <label for="password" class="text-sm font-medium text-zinc-200">Password</label>
+                        <div class="relative">
+                            <input type="password" id="password" name="password" autocomplete="current-password" required
+                                placeholder="Password kamu"
+                                class="w-full rounded-2xl border border-white/10 bg-zinc-950 py-3 pl-4 pr-12 text-base text-white placeholder:text-zinc-600 focus:border-hot focus:outline-none focus:ring-4 focus:ring-hot/15">
+                            <button type="button" id="toggle-password" aria-label="Tampilkan password"
+                                class="absolute right-2 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-xl text-zinc-500 transition hover:bg-white/8 hover:text-white">
+                                <i class="bi bi-eye" aria-hidden="true"></i>
+                            </button>
                         </div>
-                        <input type="password" id="password" name="password"
-                            class="w-full bg-black/60 border border-zinc-800 rounded-lg px-4 py-2.5 text-white placeholder-zinc-600 focus:outline-none focus:border-brick focus:ring-1 focus:ring-brick transition"
-                            placeholder="••••••••">
                     </div>
+
                     <button type="submit"
-                        class="w-full bg-brick hover:bg-brick-deep text-white font-bold uppercase tracking-widest text-sm py-3 rounded-lg transition mt-2">
+                        class="mt-2 w-full rounded-full bg-hot py-3.5 text-base font-semibold text-white transition hover:bg-hot/85">
                         Masuk
                     </button>
                 </form>
 
-                {{-- Barcode footer --}}
-                <div class="mt-8">
-                    <div class="h-6 w-full opacity-30"
-                        style="background-image: repeating-linear-gradient(90deg, white 0 2px, transparent 2px 6px);"></div>
-                    <p class="text-center text-[10px] tracking-[0.2em] text-zinc-700 uppercase mt-2">
-                        Admit One • Mavnus Access
-                    </p>
-                </div>
+                <p class="mt-6 text-center text-sm text-zinc-500">
+                    Lupa password atau belum punya akun? Hubungi owner toko ya.
+                </p>
             </div>
         </div>
-
-        <p class="text-zinc-500 text-xs text-center mt-6">
-            Belum punya akun? <a href="#" class="text-brick hover:underline">Hubungi staff</a>
-        </p>
     </main>
+    <script>
+        // Tombol mata: lihat password yang sedang diketik
+        document.getElementById('toggle-password')?.addEventListener('click', (e) => {
+            const input = document.getElementById('password');
+            const show = input.type === 'password';
+            input.type = show ? 'text' : 'password';
+            e.currentTarget.innerHTML = '<i class="bi ' + (show ? 'bi-eye-slash' : 'bi-eye') + '"></i>';
+            e.currentTarget.setAttribute('aria-label', show ? 'Sembunyikan password' : 'Tampilkan password');
+        });
+    </script>
 @endsection

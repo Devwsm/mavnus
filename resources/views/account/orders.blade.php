@@ -65,13 +65,10 @@
                     </a>
                 @empty
                     {{-- Belum ada pesanan: kartu berwarna + pintasan kategori (merah | biru | hitam, tetangganya selalu beda) --}}
-                    <div
-                        class="relative overflow-hidden rounded-4xl bg-hot text-white on-dark p-7 md:p-10 min-h-64 flex flex-col justify-end gap-5">
+                    <div class="relative overflow-hidden rounded-4xl bg-hot text-white on-dark p-7 md:p-10 min-h-64 flex flex-col justify-end gap-5">
                         <span class="absolute -right-12 -top-16 h-56 w-56 rounded-full bg-ink" aria-hidden="true"></span>
-                        <span class="absolute right-40 -bottom-10 h-24 w-24 rounded-full bg-cobalt"
-                            aria-hidden="true"></span>
-                        <i class="bi bi-bag-heart absolute right-6 bottom-3 text-9xl opacity-25 rotate-12 select-none"
-                            aria-hidden="true"></i>
+                        <span class="absolute right-40 -bottom-10 h-24 w-24 rounded-full bg-cobalt" aria-hidden="true"></span>
+                        <i class="bi bi-bag-heart absolute right-6 bottom-3 text-9xl opacity-25 rotate-12 select-none" aria-hidden="true"></i>
                         <div class="relative max-w-md">
                             <p class="mv-display text-3xl md:text-4xl">
                                 @if ($statusFilter)
@@ -81,29 +78,22 @@
                                 @endif
                             </p>
                         </div>
-                        <a href="{{ route('home') }}"
-                            class="relative mv-btn bg-white text-ink hover:bg-white/90 self-start">
+                        <a href="{{ route('home') }}" class="relative mv-btn bg-white text-ink hover:bg-white/90 self-start">
                             {{ __('account.start_shopping') }}<i class="bi bi-arrow-up-right" aria-hidden="true"></i>
                         </a>
                     </div>
                     <div class="grid grid-cols-2 gap-3 lg:gap-4">
                         <a href="{{ route('clothes') }}"
                             class="group relative overflow-hidden rounded-4xl bg-cobalt text-white on-dark p-5 lg:p-7 min-h-36 lg:min-h-44 flex flex-col justify-end transition hover:-translate-y-0.5">
-                            <i class="bi bi-handbag absolute right-3 top-2 text-7xl lg:text-8xl opacity-20 -rotate-12 transition group-hover:rotate-0"
-                                aria-hidden="true"></i>
+                            <i class="bi bi-handbag absolute right-3 top-2 text-7xl lg:text-8xl opacity-20 -rotate-12 transition group-hover:rotate-0" aria-hidden="true"></i>
                             <span class="relative mv-display text-xl lg:text-3xl">{{ __('site.nav.clothes') }}</span>
-                            <span
-                                class="relative text-sm text-white/80 inline-flex items-center gap-1">{{ __('site.home.shop_all') }}<i
-                                    class="bi bi-arrow-right" aria-hidden="true"></i></span>
+                            <span class="relative text-sm text-white/80 inline-flex items-center gap-1">{{ __('site.home.shop_all') }}<i class="bi bi-arrow-right" aria-hidden="true"></i></span>
                         </a>
                         <a href="{{ route('accessoris') }}"
                             class="group relative overflow-hidden rounded-4xl bg-ink text-white on-dark p-5 lg:p-7 min-h-36 lg:min-h-44 flex flex-col justify-end transition hover:-translate-y-0.5">
-                            <i class="bi bi-box-seam absolute right-3 top-2 text-7xl lg:text-8xl opacity-20 rotate-12 transition group-hover:rotate-0"
-                                aria-hidden="true"></i>
+                            <i class="bi bi-box-seam absolute right-3 top-2 text-7xl lg:text-8xl opacity-20 rotate-12 transition group-hover:rotate-0" aria-hidden="true"></i>
                             <span class="relative mv-display text-xl lg:text-3xl">{{ __('site.nav.accessories') }}</span>
-                            <span
-                                class="relative text-sm text-white/80 inline-flex items-center gap-1">{{ __('site.home.shop_all') }}<i
-                                    class="bi bi-arrow-right" aria-hidden="true"></i></span>
+                            <span class="relative text-sm text-white/80 inline-flex items-center gap-1">{{ __('site.home.shop_all') }}<i class="bi bi-arrow-right" aria-hidden="true"></i></span>
                         </a>
                     </div>
                 @endforelse

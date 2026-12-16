@@ -65,7 +65,10 @@ Route::prefix('/dashboard')->middleware('cekLogin')->group(function () {
     // Produk (Clothes & Accessories digabung jadi 1 halaman)
     Route::prefix('/produk')->group(function () {
         Route::get('/', [productController::class, 'produk'])->name('dashboard.produk');
+        Route::get('/baru', [productController::class, 'create'])->name('dashboard.produk.create');
         Route::post('/store', [productController::class, 'store'])->name('produk.store');
+        Route::get('/{product}/edit', [productController::class, 'edit'])->name('dashboard.produk.edit');
+        Route::patch('/{product}/stok', [productController::class, 'updateStock'])->name('produk.stock');
         Route::delete('/{product}', [productController::class, 'destroy'])->name('produk.destroy');
         Route::put('/{product}', [productController::class, 'update'])->name('produk.update');
     });

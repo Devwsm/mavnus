@@ -40,10 +40,5 @@ class AppServiceProvider extends ServiceProvider
                 ? (int) CartItem::where('session_id', $key)->sum('quantity')
                 : 0);
         });
-
-        // Badge stok menipis di navbar dashboard (dihitung sekali per halaman, dipakai bersama kartu dashboard)
-        View::composer('partials.dashboard-navbar', function ($view) {
-            $view->with('navLowStockCount', Stock::lowCount());
-        });
     }
 }
