@@ -941,7 +941,8 @@
         position: fixed;
         inset: auto 0 0 0;
         z-index: 80;
-        padding: 1.25rem 1.25rem calc(1.25rem + env(safe-area-inset-bottom, 0px));
+        padding: 1.25rem 1.25rem
+            calc(1.25rem + env(safe-area-inset-bottom, 0px));
         border-radius: var(--radius-panel) var(--radius-panel) 0 0;
         background: var(--color-paper);
         color: var(--color-ink);
@@ -1100,8 +1101,9 @@
         z-index: 200 !important;
         padding: 1rem !important;
     }
-    .swal2-container.swal2-backdrop-show,
-    .swal2-container.swal2-noanimation {
+    /* Latar gelap + blur hanya untuk dialog. Toast tidak boleh ikut (dulu toast jadi berlatar buram). */
+    body:not(.swal2-toast-shown) .swal2-container.swal2-backdrop-show,
+    body:not(.swal2-toast-shown) .swal2-container.swal2-noanimation {
         background: rgb(10 10 10 / 0.55) !important;
         backdrop-filter: blur(3px);
         -webkit-backdrop-filter: blur(3px);
@@ -1127,17 +1129,17 @@
         overflow: visible !important;
     }
     .mv-swal .swal2-icon {
-        position: absolute;
-        top: -2.4rem;
-        left: 1.25rem;
-        width: 4.5rem;
-        height: 4.5rem;
-        margin: 0;
-        border: 2px solid var(--color-ink);
-        border-radius: 1.4rem;
-        background: var(--color-cobalt);
-        color: #fff;
-        box-shadow: 4px 4px 0 var(--color-ink);
+        position: absolute !important;
+        top: -2.4rem !important;
+        left: 1.25rem !important;
+        width: 4.5rem !important;
+        height: 4.5rem !important;
+        margin: 0 !important;
+        border: 2px solid var(--color-ink) !important;
+        border-radius: 1.4rem !important;
+        background: var(--color-cobalt) !important;
+        color: #fff !important;
+        box-shadow: 4px 4px 0 var(--color-ink) !important;
         transform: rotate(-6deg);
         animation: mv-sticker 0.7s var(--ease-spring) both;
     }
@@ -1148,37 +1150,37 @@
         }
     }
     .mv-swal .swal2-icon .swal2-icon-content {
-        font-size: 2.1rem;
-        line-height: 1;
+        font-size: 2.1rem !important;
+        line-height: 1 !important;
     }
     .mv-swal .swal2-icon.swal2-error {
-        background: var(--color-hot);
+        background: var(--color-hot) !important;
     }
     .mv-swal .swal2-icon.swal2-warning {
-        background: var(--color-ink);
+        background: var(--color-ink) !important;
     }
     .mv-swal .swal2-icon.swal2-question {
-        background: var(--color-paper);
-        color: var(--color-cobalt-ink);
+        background: var(--color-paper) !important;
+        color: var(--color-cobalt-ink) !important;
     }
     .mv-swal .swal2-title {
-        margin: 0.25rem 0 0;
-        padding: 0;
-        text-align: left;
-        font-family: var(--font-display);
-        font-weight: 800;
-        font-size: 1.65rem;
-        line-height: 1.1;
-        letter-spacing: -0.03em;
-        color: var(--color-ink);
+        margin: 0.25rem 0 0 !important;
+        padding: 0 !important;
+        text-align: left !important;
+        font-family: var(--font-display) !important;
+        font-weight: 800 !important;
+        font-size: 1.65rem !important;
+        line-height: 1.1 !important;
+        letter-spacing: -0.03em !important;
+        color: var(--color-ink) !important;
     }
     .mv-swal .swal2-html-container {
-        margin: 0.6rem 0 0;
-        padding: 0;
-        text-align: left;
-        font-size: 0.95rem;
-        line-height: 1.55;
-        color: var(--color-muted);
+        margin: 0.6rem 0 0 !important;
+        padding: 0 !important;
+        text-align: left !important;
+        font-size: 0.95rem !important;
+        line-height: 1.55 !important;
+        color: var(--color-muted) !important;
     }
     .mv-swal-list {
         display: grid;
@@ -1211,33 +1213,33 @@
         place-items: center;
     }
     .mv-swal .swal2-actions {
-        width: 100%;
-        margin: 1.4rem 0 0;
-        gap: 0.6rem;
-        justify-content: flex-end;
+        width: 100% !important;
+        margin: 1.4rem 0 0 !important;
+        gap: 0.6rem !important;
+        justify-content: flex-end !important;
     }
     .mv-swal .swal2-actions .mv-btn {
-        flex: 1;
-        margin: 0;
+        flex: 1 !important;
+        margin: 0 !important;
     }
     .mv-swal .swal2-input,
     .mv-swal .swal2-textarea {
-        margin: 1rem 0 0;
-        width: 100%;
-        font-size: 16px;
-        border-radius: var(--radius-field);
-        border: 1.5px solid var(--color-line);
-        box-shadow: none;
+        margin: 1rem 0 0 !important;
+        width: 100% !important;
+        font-size: 16px !important;
+        border-radius: var(--radius-field) !important;
+        border: 1.5px solid var(--color-line) !important;
+        box-shadow: none !important;
     }
     .mv-swal .swal2-validation-message {
-        margin: 0.8rem 0 0;
-        border-radius: 12px;
-        background: rgb(225 29 46 / 0.08);
-        color: var(--color-hot-deep);
-        font-weight: 600;
+        margin: 0.8rem 0 0 !important;
+        border-radius: 12px !important;
+        background: rgb(225 29 46 / 0.08) !important;
+        color: var(--color-hot-deep) !important;
+        font-weight: 600 !important;
     }
     .mv-swal .swal2-timer-progress-bar {
-        background: var(--color-hot);
+        background: var(--color-hot) !important;
     }
     .mv-swal-show {
         animation: mv-swal-in 0.45s var(--ease-spring) both;
@@ -1263,7 +1265,10 @@
     }
     .mv-toast {
         align-items: center !important;
-        gap: 0.75rem;
+        /* Jangan pakai `gap` saja: SweetAlert membuat grid dengan ~98 baris, jadi jarak antar baris
+           ikut dikali 98 dan toast jadi setinggi layar. Jarak hanya antar kolom. */
+        column-gap: 0.75rem !important;
+        row-gap: 0 !important;
         width: auto !important;
         max-width: min(26rem, calc(100vw - 2rem)) !important;
         padding: 0.6rem 1.25rem 0.6rem 0.6rem !important;
@@ -1276,41 +1281,64 @@
         overflow: hidden !important;
     }
     .mv-toast .swal2-icon {
-        flex-shrink: 0;
-        width: 2.4rem;
-        height: 2.4rem;
+        flex-shrink: 0 !important;
+        width: 2.4rem !important;
+        height: 2.4rem !important;
         margin: 0 !important;
-        border: 0;
-        border-radius: 999px;
-        background: var(--color-cobalt);
-        color: #fff;
-        position: static;
-        box-shadow: none;
+        border: 0 !important;
+        border-radius: 999px !important;
+        background: var(--color-cobalt) !important;
+        color: #fff !important;
+        position: static !important;
+        box-shadow: none !important;
         transform: none;
         animation: none;
     }
     .mv-toast .swal2-icon .swal2-icon-content {
-        font-size: 1.2rem;
+        font-size: 1.2rem !important;
     }
     .mv-toast .swal2-icon.swal2-error {
-        background: var(--color-hot);
+        background: var(--color-hot) !important;
     }
     .mv-toast .swal2-title {
         margin: 0 !important;
-        font-family: var(--font-display);
-        font-weight: 800;
-        font-size: 0.95rem;
-        color: #fff;
-        letter-spacing: -0.01em;
-        text-align: left;
+        font-family: var(--font-display) !important;
+        font-weight: 800 !important;
+        font-size: 0.95rem !important;
+        color: #fff !important;
+        letter-spacing: -0.01em !important;
+        text-align: left !important;
     }
     .mv-toast .swal2-html-container {
         margin: 0 !important;
-        font-size: 0.8rem;
-        color: rgb(255 255 255 / 0.75);
-        text-align: left;
+        font-size: 0.8rem !important;
+        color: rgb(255 255 255 / 0.75) !important;
+        text-align: left !important;
     }
     .mv-toast .swal2-timer-progress-bar {
-        background: var(--color-hot-soft);
+        background: var(--color-hot-soft) !important;
+    }
+
+    /* HP kecil: tombol dialog ditumpuk supaya tidak sempit, judul sedikit lebih kecil */
+    @media (max-width: 30rem) {
+        .mv-swal {
+            padding: 2.75rem 1.1rem 1.1rem !important;
+        }
+        .mv-swal .swal2-title {
+            font-size: 1.4rem !important;
+        }
+        .mv-swal .swal2-actions {
+            flex-direction: column-reverse !important;
+        }
+        .mv-swal .swal2-actions .mv-btn {
+            flex: none !important;
+            width: 100% !important;
+        }
+    }
+
+    /* Dashboard staf berlatar gelap: toast diberi garis terang supaya terlihat */
+    .mv-dash .mv-toast {
+        border-color: rgb(255 255 255 / 0.18) !important;
+        background: #18181b !important;
     }
 }

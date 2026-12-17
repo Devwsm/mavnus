@@ -50,8 +50,7 @@
                         </div>
                         <div class="flex items-center justify-between text-sm">
                             <span class="text-muted">{{ __('order.shipping') }}</span>
-                            <span id="checkoutShippingDisplay"
-                                class="text-muted">{{ __('checkout.not_selected') }}</span>
+                            <span id="checkoutShippingDisplay" class="text-muted">{{ __('checkout.not_selected') }}</span>
                         </div>
                         <div class="flex items-center justify-between text-base font-bold pt-2 border-t border-line">
                             <span>{{ __('order.total') }}</span>
@@ -72,8 +71,7 @@
                         <label for="customer_name"
                             class="block text-sm font-semibold mb-1.5">{{ __('checkout.full_name') }}</label>
                         <input type="text" id="customer_name" name="customer_name" autocomplete="name" required
-                            maxlength="255" value="{{ old('customer_name', auth()->user()->name ?? '') }}"
-                            class="mv-field"
+                            maxlength="255" value="{{ old('customer_name', auth()->user()->name ?? '') }}" class="mv-field"
                             placeholder="{{ __('checkout.name_placeholder') }}">
                         @auth
                             <p class="text-xs text-muted mt-1.5">{{ __('checkout.name_hint') }}</p>
@@ -85,8 +83,7 @@
                         <input type="tel" id="customer_phone" name="customer_phone" inputmode="numeric"
                             pattern="[0-9]{9,15}" minlength="9" maxlength="15" autocomplete="tel" data-digits-only required
                             value="{{ old('customer_phone', preg_replace('/\D/', '', auth()->user()->phone ?? '')) }}"
-                            class="mv-field"
-                            placeholder="08xxxxxxxxxx">
+                            class="mv-field" placeholder="08xxxxxxxxxx">
                         <p class="text-xs text-muted mt-1.5">{{ __('checkout.phone_hint') }}</p>
                     </div>
                     <div>
@@ -94,16 +91,14 @@
                             class="block text-sm font-semibold mb-1.5">{{ __('checkout.email') }}</label>
                         <input type="email" id="customer_email" name="customer_email" autocomplete="email" required
                             maxlength="255" value="{{ old('customer_email', auth()->user()->email ?? '') }}"
-                            class="mv-field"
-                            placeholder="{{ __('auth.email_placeholder') }}">
+                            class="mv-field" placeholder="{{ __('auth.email_placeholder') }}">
                         <p class="text-xs text-muted mt-1.5">{{ __('checkout.email_hint') }}</p>
                     </div>
                     <div class="relative">
                         <label for="destinationSearch"
                             class="block text-sm font-semibold mb-1.5">{{ __('checkout.destination') }}</label>
                         <input type="text" id="destinationSearch" autocomplete="off" role="combobox"
-                            aria-autocomplete="list" aria-controls="destinationResults"
-                            class="mv-field"
+                            aria-autocomplete="list" aria-controls="destinationResults" class="mv-field"
                             placeholder="{{ __('checkout.destination_placeholder') }}">
                         <input type="hidden" name="destination_id" id="destinationId" value="{{ old('destination_id') }}">
                         <input type="hidden" name="destination_label" id="destinationLabel"
@@ -117,9 +112,7 @@
                         <label for="customer_address"
                             class="block text-sm font-semibold mb-1.5">{{ __('checkout.address') }}</label>
                         <textarea id="customer_address" name="customer_address" rows="3" required maxlength="500"
-                            autocomplete="street-address"
-                            class="mv-field"
-                            placeholder="{{ __('checkout.address_placeholder') }}">{{ old('customer_address', auth()->user()->address ?? '') }}</textarea>
+                            autocomplete="street-address" class="mv-field" placeholder="{{ __('checkout.address_placeholder') }}">{{ old('customer_address', auth()->user()->address ?? '') }}</textarea>
                     </div>
                 </div>
 
@@ -344,7 +337,9 @@
                     icon: 'warning',
                     title: checkoutI18n.destinationMissingTitle,
                     text: checkoutI18n.destinationMissingText,
-                    confirmButtonColor: '#B77B1C',
+                    customClass: {
+                        confirmButton: 'mv-btn mv-btn--hot'
+                    },
                 });
                 return;
             }
@@ -354,7 +349,9 @@
                     icon: 'warning',
                     title: checkoutI18n.courierMissingTitle,
                     text: checkoutI18n.courierMissingText,
-                    confirmButtonColor: '#B77B1C',
+                    customClass: {
+                        confirmButton: 'mv-btn mv-btn--hot'
+                    },
                 });
                 return;
             }

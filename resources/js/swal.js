@@ -17,15 +17,30 @@ const ICONS = {
     question: "bi-question-lg",
 };
 
+// Class dasar semua alert. SweetAlert2 menggabungkan `customClass` dari mixin dan dari
+// pemanggilan SECARA DANGKAL: begitu sebuah alert mengirim customClass sendiri (mis. hanya
+// tombolnya), seluruh class dasar ikut hilang dan alert tampil dengan gaya bawaan.
+// Jadi class dasar digabung di sini supaya tampilan Mavnus selalu terpakai.
+const BASE_CLASSES = {
+    popup: "mv-swal",
+    confirmButton: "mv-btn mv-btn--ink",
+    cancelButton: "mv-btn mv-btn--ghost",
+    denyButton: "mv-btn mv-btn--hot",
+};
+
 function decorate(options) {
     if (!options || typeof options !== "object") return options;
-    if (!options.icon || options.iconHtml || !ICONS[options.icon]) {
-        return options;
+
+    const custom =
+        typeof options.customClass === "string"
+            ? { popup: options.customClass }
+            : options.customClass || {};
+    const next = { ...options, customClass: { ...BASE_CLASSES, ...custom } };
+
+    if (next.icon && !next.iconHtml && ICONS[next.icon]) {
+        next.iconHtml = `<i class="bi ${ICONS[next.icon]}" aria-hidden="true"></i>`;
     }
-    return {
-        ...options,
-        iconHtml: `<i class="bi ${ICONS[options.icon]}" aria-hidden="true"></i>`,
-    };
+    return next;
 }
 
 function load() {
@@ -36,12 +51,7 @@ function load() {
                 reverseButtons: true,
                 showClass: { popup: "mv-swal-show" },
                 hideClass: { popup: "mv-swal-hide" },
-                customClass: {
-                    popup: "mv-swal",
-                    confirmButton: "mv-btn mv-btn--ink",
-                    cancelButton: "mv-btn mv-btn--ghost",
-                    denyButton: "mv-btn mv-btn--hot",
-                },
+                customClass: BASE_CLASSES,
             });
             return real;
         });

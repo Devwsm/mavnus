@@ -18,8 +18,12 @@
     <meta property="og:title" content="@yield('title', __('site.meta.default_title'))">
     <meta property="og:description" content="@yield('meta_description', __('site.meta.default_description'))">
     <meta property="og:url" content="{{ url()->current() }}">
-    <meta property="og:image" content="@yield('og_image', asset('aset/logo/Whisnu-Santika_Logo-2025-2-White.png'))">
+    <meta property="og:image" content="@yield('og_image', asset('aset/og/og-mavnus.jpg'))">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Mavnus - toko merchandise resmi Whisnu Santika">
     <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="@yield('og_image', asset('aset/og/og-mavnus.jpg'))">
 
     {{-- Dipasang di <head> supaya SUDAH ada sebelum script inline di halaman jalan.
         Semua teks dari server/API yang disisipkan lewat innerHTML WAJIB lewat fungsi ini,
@@ -38,9 +42,7 @@
     @include('partials.js-config')
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
-    <link rel="icon"
-        href="{{ \App\Support\Img::url('aset/logo/favicon-192.png', 'aset/logo/Whisnu-Santika_Logo-2025-2-White.png') }}"
-        type="image/png">
+    @include('partials.favicons')
     @stack('head')
 </head>
 

@@ -15,19 +15,26 @@
     }
 </script>
 
+@php
+    // Area staf (dashboard & login crew) selalu berbahasa Indonesia, apa pun bahasa toko yang dipilih
+    $alertLocale =
+        request()->routeIs('crew.*') || request()->is('dashboard', 'dashboard/*') ? 'id' : app()->getLocale();
+@endphp
 @if ($errors->any())
     <script>
         document.addEventListener('DOMContentLoaded', () => {
             Swal.fire({
                 icon: 'error',
-                title: @json(__('site.alerts.error_title')),
+                title: @json(__('site.alerts.error_title', [], $alertLocale)),
                 // Pesan di-escape lewat JS (bukan disisipkan mentah ke template literal) supaya
                 // karakter ` atau ${ di pesan error tidak bisa merusak/menyuntik script ini
                 html: '<ul class="mv-swal-list">' +
                     @json($errors->all()).map(msg => '<li>' + escapeHtml(msg) + '</li>').join('') +
                     '</ul>',
-                confirmButtonText: @json(__('site.alerts.ok')),
-                customClass: { confirmButton: 'mv-btn mv-btn--hot' },
+                confirmButtonText: @json(__('site.alerts.ok', [], $alertLocale)),
+                customClass: {
+                    confirmButton: 'mv-btn mv-btn--hot'
+                },
             });
         });
     </script>
@@ -45,9 +52,15 @@
                 showConfirmButton: false,
                 timer: 3500,
                 timerProgressBar: true,
-                customClass: { popup: 'mv-toast' },
-                showClass: { popup: 'mv-swal-show' },
-                hideClass: { popup: 'mv-swal-hide' },
+                customClass: {
+                    popup: 'mv-toast'
+                },
+                showClass: {
+                    popup: 'mv-swal-show'
+                },
+                hideClass: {
+                    popup: 'mv-swal-hide'
+                },
             });
         });
     </script>
@@ -57,10 +70,12 @@
         document.addEventListener('DOMContentLoaded', () => {
             Swal.fire({
                 icon: 'error',
-                title: @json(__('site.alerts.failed_title')),
+                title: @json(__('site.alerts.failed_title', [], $alertLocale)),
                 text: @json(session('error')),
-                confirmButtonText: @json(__('site.alerts.ok')),
-                customClass: { confirmButton: 'mv-btn mv-btn--hot' },
+                confirmButtonText: @json(__('site.alerts.ok', [], $alertLocale)),
+                customClass: {
+                    confirmButton: 'mv-btn mv-btn--hot'
+                },
             });
         });
     </script>
