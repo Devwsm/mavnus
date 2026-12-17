@@ -18,12 +18,12 @@
     <meta property="og:title" content="@yield('title', __('site.meta.default_title'))">
     <meta property="og:description" content="@yield('meta_description', __('site.meta.default_description'))">
     <meta property="og:url" content="{{ url()->current() }}">
-    <meta property="og:image" content="@yield('og_image', asset('aset/og/og-mavnus.jpg'))">
+    <meta property="og:image" content="@yield('og_image', asset('aset/og/og-mavnus.jpg') . '?v=2')">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:image:alt" content="Mavnus - toko merchandise resmi Whisnu Santika">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:image" content="@yield('og_image', asset('aset/og/og-mavnus.jpg'))">
+    <meta name="twitter:image" content="@yield('og_image', asset('aset/og/og-mavnus.jpg') . '?v=2')">
 
     {{-- Dipasang di <head> supaya SUDAH ada sebelum script inline di halaman jalan.
         Semua teks dari server/API yang disisipkan lewat innerHTML WAJIB lewat fungsi ini,

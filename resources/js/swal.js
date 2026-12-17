@@ -3,7 +3,7 @@
 // Swal.fire({...}).then(...). Method lain (mis. showValidationMessage) hanya
 // dipanggil dari dalam dialog yang sedang terbuka, jadi library-nya sudah termuat.
 //
-// Tampilan alert (kartu bergaris, ikon stiker miring, toast pil) diatur di
+// Tampilan alert (kartu netral abu-abu/putih, toast sederhana) diatur di
 // resources/css/app.css bagian "Alert (SweetAlert2)".
 let real = null;
 let loading = null;
@@ -18,14 +18,15 @@ const ICONS = {
 };
 
 // Class dasar semua alert. SweetAlert2 menggabungkan `customClass` dari mixin dan dari
-// pemanggilan SECARA DANGKAL: begitu sebuah alert mengirim customClass sendiri (mis. hanya
-// tombolnya), seluruh class dasar ikut hilang dan alert tampil dengan gaya bawaan.
-// Jadi class dasar digabung di sini supaya tampilan Mavnus selalu terpakai.
+// pemanggilan SECARA DANGKAL: begitu sebuah alert mengirim customClass sendiri, seluruh
+// class dasar ikut hilang dan alert tampil dengan gaya bawaan. Jadi digabung di sini.
+// Tombol selalu memakai gaya yang sama (netral), apa pun customClass dari pemanggil;
+// hanya `popup` yang boleh diganti.
 const BASE_CLASSES = {
     popup: "mv-swal",
-    confirmButton: "mv-btn mv-btn--ink",
-    cancelButton: "mv-btn mv-btn--ghost",
-    denyButton: "mv-btn mv-btn--hot",
+    confirmButton: "mv-swal-btn",
+    cancelButton: "mv-swal-btn",
+    denyButton: "mv-swal-btn",
 };
 
 function decorate(options) {
@@ -35,7 +36,25 @@ function decorate(options) {
         typeof options.customClass === "string"
             ? { popup: options.customClass }
             : options.customClass || {};
-    const next = { ...options, customClass: { ...BASE_CLASSES, ...custom } };
+    const next = {
+        ...options,
+        customClass: {
+            ...BASE_CLASSES,
+            popup:
+                custom.popup ||
+                (options.toast ? "mv-toast" : BASE_CLASSES.popup),
+        },
+    };
+
+    // Toast: tanpa bar warna, tampil agak lama, dan berhenti selama disentuh/diarahkan kursor
+    if (next.toast) {
+        next.timerProgressBar = false;
+        next.timer = next.timer || 5000;
+        next.didOpen = (el) => {
+            el.addEventListener("mouseenter", () => window.Swal.stopTimer());
+            el.addEventListener("mouseleave", () => window.Swal.resumeTimer());
+        };
+    }
 
     if (next.icon && !next.iconHtml && ICONS[next.icon]) {
         next.iconHtml = `<i class="bi ${ICONS[next.icon]}" aria-hidden="true"></i>`;

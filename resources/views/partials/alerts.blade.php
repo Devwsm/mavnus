@@ -47,20 +47,8 @@
                 toast: true,
                 position: 'top',
                 icon: 'success',
-                iconHtml: '<i class="bi bi-check-lg" aria-hidden="true"></i>',
                 title: @json(session('success')),
                 showConfirmButton: false,
-                timer: 3500,
-                timerProgressBar: true,
-                customClass: {
-                    popup: 'mv-toast'
-                },
-                showClass: {
-                    popup: 'mv-swal-show'
-                },
-                hideClass: {
-                    popup: 'mv-swal-hide'
-                },
             });
         });
     </script>
