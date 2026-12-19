@@ -39,7 +39,7 @@
         <p class="text-muted text-center mt-8">
             {{ __('auth.login.no_account') }}
             <a href="{{ route('register') }}"
-                class="text-ink font-bold underline underline-offset-4 decoration-cobalt decoration-2 hover:text-cobalt-ink transition">{{ __('auth.login.register_here') }}</a>
+                class="whitespace-nowrap text-ink font-bold underline underline-offset-4 decoration-cobalt decoration-2 hover:text-cobalt-ink transition">{{ __('auth.login.register_here') }}</a>
         </p>
     </x-auth-shell>
 @endsection

@@ -140,29 +140,29 @@
                         <form action="{{ route('produk.stock', $product) }}" method="POST"
                             class="rounded-2xl bg-white/4 p-3">
                             @csrf @method('PATCH')
-                            <div class="flex items-end gap-2">
-                                <div class="flex flex-1 flex-wrap gap-2" data-arrow-nav>
+                            <div class="flex flex-col gap-3 sm:flex-row sm:items-end">
+                                <div class="{{ $isClothes ? 'grid grid-cols-4 gap-2' : 'flex' }} flex-1" data-arrow-nav>
                                     @if ($isClothes)
                                         @foreach ($product->variants as $variant)
-                                            <label class="flex flex-col items-center gap-1 text-[11px] text-zinc-400">
+                                            <label class="flex min-w-0 flex-col items-center gap-1 text-xs text-zinc-400">
                                                 {{ $variant->label }}
                                                 <input type="number" name="sizes[{{ $variant->label }}]"
                                                     value="{{ $variant->stock }}" min="0" inputmode="numeric"
                                                     aria-label="Stok ukuran {{ $variant->label }}"
-                                                    class="w-16 rounded-xl border bg-zinc-950 px-2 py-2 text-center text-sm focus:border-hot focus:outline-none {{ $stockTone($variant->stock) }}">
+                                                    class="w-full min-w-0 rounded-xl border bg-zinc-950 px-1 py-2 text-center text-sm focus:border-hot focus:outline-none {{ $stockTone($variant->stock) }}">
                                             </label>
                                         @endforeach
                                     @else
-                                        <label class="flex flex-col gap-1 text-[11px] text-zinc-400">
+                                        <label class="flex w-full flex-col gap-1 text-xs text-zinc-400 sm:w-auto">
                                             Stok
                                             <input type="number" name="stock" value="{{ $product->stock }}"
                                                 min="0" inputmode="numeric" aria-label="Stok"
-                                                class="w-24 rounded-xl border bg-zinc-950 px-3 py-2 text-center text-sm focus:border-hot focus:outline-none {{ $stockTone((int) $product->stock) }}">
+                                                class="w-full rounded-xl border bg-zinc-950 px-3 py-2 text-center text-sm sm:w-24 focus:border-hot focus:outline-none {{ $stockTone((int) $product->stock) }}">
                                         </label>
                                     @endif
                                 </div>
-                                <x-dash.btn type="submit" variant="soft" size="sm"
-                                    icon="bi-check2">Simpan</x-dash.btn>
+                                <x-dash.btn type="submit" variant="soft" size="sm" icon="bi-check2"
+                                    class="w-full sm:w-auto">Simpan</x-dash.btn>
                             </div>
                         </form>
 

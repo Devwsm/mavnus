@@ -8,7 +8,7 @@
 @section('hideBottomNav', 'yes')
 @section('content')
     <section id="main-content"
-        class="flex flex-col w-full bg-ground gap-4 px-3 sm:px-6 lg:px-12 pt-(--hh) pb-28 lg:pb-14 min-h-screen max-w-400 mx-auto w-full">
+        class="flex flex-col w-full bg-ground gap-4 px-3 sm:px-6 lg:px-12 pt-(--hh) pb-28 lg:pb-14 min-h-screen max-w-400 mx-auto">
         @include('partials.alerts')
 
         {{-- Top bar: back + judul --}}

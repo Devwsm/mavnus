@@ -1111,6 +1111,7 @@
         --sw-btn-hover: #3f3f46;
         --sw-btn-text: #ffffff;
         --sw-focus: #52525b;
+        --sw-bar: #71717a;
     }
     .mv-dash .mv-swal,
     .mv-dash .mv-toast {
@@ -1123,6 +1124,7 @@
         --sw-btn-hover: #e4e4e7;
         --sw-btn-text: #18181b;
         --sw-focus: #a1a1aa;
+        --sw-bar: #a1a1aa;
     }
 
     .swal2-container {
@@ -1301,16 +1303,18 @@
     }
 
     /* ---------- Toast (kabar singkat) ---------- */
+    /* Toast memakai flex (bukan grid bawaan SweetAlert) supaya ikon dan teks pasti sejajar
+       di tengah, berapa pun jumlah baris teksnya. */
     .mv-toast {
+        display: flex !important;
+        position: relative !important;
+        overflow: hidden !important;
         width: max-content !important;
         max-width: 100% !important;
         align-items: center !important;
-        /* Jangan pakai `gap` biasa: SweetAlert membuat grid ~98 baris, jadi jarak antar baris
-           ikut dikali 98 dan toast jadi setinggi layar. Jarak hanya antar kolom. */
-        column-gap: 0.75rem !important;
-        row-gap: 0 !important;
+        gap: 0.75rem !important;
         margin: 0 auto !important;
-        padding: 0.75rem 1.125rem 0.75rem 0.75rem !important;
+        padding: 0.75rem 1.125rem 0.875rem 0.75rem !important;
         border: 1px solid var(--sw-line) !important;
         border-radius: 0.875rem !important;
         background: var(--sw-bg) !important;
@@ -1320,6 +1324,7 @@
     }
     .mv-toast .swal2-icon {
         position: static !important;
+        flex: none !important;
         width: 2rem !important;
         height: 2rem !important;
         min-width: 2rem !important;
@@ -1336,6 +1341,8 @@
         line-height: 1 !important;
     }
     .mv-toast .swal2-title {
+        flex: 1 1 auto !important;
+        min-width: 0 !important;
         margin: 0 !important;
         padding: 0 !important;
         text-align: left !important;
@@ -1346,8 +1353,26 @@
         color: var(--sw-text) !important;
         overflow-wrap: anywhere;
     }
+    /* Bar waktu tipis di tepi bawah toast (abu-abu netral) */
     .mv-toast .swal2-timer-progress-bar-container {
-        display: none !important;
+        position: absolute !important;
+        inset: auto 0 0 0 !important;
+        display: block !important;
+        height: 0.25rem !important;
+        margin: 0 !important;
+        border-radius: 0 !important;
+        background: var(--sw-soft) !important;
+        overflow: hidden !important;
+    }
+    .mv-toast .swal2-timer-progress-bar {
+        height: 100% !important;
+        background: var(--sw-bar) !important;
+    }
+    /* Dashboard layar lebar: toast di tengah area isi, bukan di tengah layar (sidebar 16rem) */
+    @media (min-width: 64rem) {
+        .mv-dash .swal2-container.swal2-top {
+            left: calc(50% + 8rem) !important;
+        }
     }
 
     /* ---------- Animasi singkat ---------- */

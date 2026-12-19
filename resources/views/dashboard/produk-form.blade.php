@@ -87,11 +87,14 @@
                 <h2 class="{{ $sectionTitle }}">Jenis produk</h2>
                 @if ($isEdit)
                     <input type="hidden" name="category" value="{{ $category }}">
-                    <p class="mt-3 inline-flex items-center gap-2 rounded-full bg-white/8 px-4 py-2 text-sm text-zinc-200">
-                        <i class="bi {{ $category === 'clothes' ? 'bi-handbag' : 'bi-box-seam' }}" aria-hidden="true"></i>
-                        {{ $category === 'clothes' ? 'Pakaian' : 'Aksesoris' }}
-                        <span class="text-zinc-500">· jenis tidak bisa diganti setelah produk dibuat</span>
-                    </p>
+                    <div class="mt-3 flex flex-col items-start gap-2 sm:flex-row sm:items-center sm:gap-3">
+                        <p class="inline-flex items-center gap-2 rounded-full bg-white/8 px-4 py-2 text-sm text-zinc-200">
+                            <i class="bi {{ $category === 'clothes' ? 'bi-handbag' : 'bi-box-seam' }}"
+                                aria-hidden="true"></i>
+                            {{ $category === 'clothes' ? 'Pakaian' : 'Aksesoris' }}
+                        </p>
+                        <p class="text-sm text-zinc-500">Jenis tidak bisa diganti setelah produk dibuat.</p>
+                    </div>
                 @else
                     <div class="mt-3 grid grid-cols-2 gap-3">
                         @foreach (['clothes' => ['Pakaian', 'Kaos, hoodie, jaket (punya ukuran)', 'bi-handbag'], 'accessories' => ['Aksesoris', 'Keychain, sticker, totebag', 'bi-box-seam']] as $value => [$label, $desc, $icon])
@@ -143,7 +146,7 @@
 
                 @if ($isEdit && $product->images->isNotEmpty())
                     <p class="mt-4 text-sm font-medium text-zinc-200">Foto saat ini</p>
-                    <div class="mt-2 grid grid-cols-4 gap-2 sm:grid-cols-5">
+                    <div class="mt-2 grid grid-cols-3 gap-2 sm:grid-cols-5">
                         @foreach ($product->images as $image)
                             <label
                                 class="group relative aspect-square cursor-pointer overflow-hidden rounded-2xl bg-zinc-900"
@@ -153,8 +156,9 @@
                                 <img src="{{ Storage::url($image->image_path) }}" alt=""
                                     class="h-full w-full object-cover transition peer-checked:opacity-30">
                                 <span
-                                    class="absolute inset-x-0 bottom-0 bg-black/60 py-1 text-center text-[11px] text-zinc-200 peer-checked:bg-red-600 peer-checked:text-white">
-                                    <span class="group-has-checked:hidden">Klik untuk hapus</span>
+                                    class="absolute inset-x-0 bottom-0 bg-black/60 py-1 text-center text-xs text-zinc-200 peer-checked:bg-red-600 peer-checked:text-white">
+                                    <span class="group-has-checked:hidden"><i class="bi bi-trash3"
+                                            aria-hidden="true"></i> Hapus</span>
                                     <span class="hidden group-has-checked:inline">Akan dihapus</span>
                                 </span>
                             </label>
@@ -312,7 +316,7 @@
             {{-- 5. Jadwal tayang --}}
             <x-dash.card>
                 <h2 class="{{ $sectionTitle }}">Kapan tayang di toko?</h2>
-                <div class="mt-3 grid grid-cols-2 gap-3">
+                <div class="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
                     @foreach (['now' => ['Langsung tayang', 'Muncul di toko begitu disimpan'], 'scheduled' => ['Jadwalkan', 'Tayang otomatis, maksimal 7 hari lagi']] as $value => [$label, $desc])
                         <label class="cursor-pointer">
                             <input type="radio" name="release_mode" value="{{ $value }}" class="peer sr-only"
@@ -343,7 +347,8 @@
             <div
                 class="sticky bottom-20 z-10 flex items-center gap-3 rounded-3xl border border-white/10 bg-zinc-900/95 p-3 backdrop-blur lg:bottom-4">
                 <x-dash.btn type="submit" id="save-btn" variant="primary" size="lg" icon="bi-check2-circle"
-                    class="flex-1">{{ $isEdit ? 'Simpan perubahan' : 'Simpan produk' }}</x-dash.btn>
+                    class="flex-1"><span class="sm:hidden">Simpan</span><span
+                        class="hidden sm:inline">{{ $isEdit ? 'Simpan perubahan' : 'Simpan produk' }}</span></x-dash.btn>
                 <x-dash.btn :href="route('dashboard.produk')" variant="ghost" size="lg">Batal</x-dash.btn>
             </div>
         </div>

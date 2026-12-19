@@ -113,7 +113,7 @@
                     <label for="quick-search" class="sr-only">Cari pesanan, produk, atau anggota</label>
                     <input id="quick-search" type="search" name="q" value="{{ $quickQ }}" maxlength="100"
                         autocomplete="off" placeholder="Cari pesanan, produk, atau anggota"
-                        class="w-full rounded-full bg-white/5 border border-white/8 pl-11 pr-14 py-2.5 text-sm text-white placeholder:text-zinc-500 focus:outline-none focus:border-white/25 focus:bg-white/8">
+                        class="w-full truncate rounded-full bg-white/5 border border-white/8 pl-11 pr-4 sm:pr-14 py-2.5 text-sm text-white placeholder:text-zinc-500 focus:outline-none focus:border-white/25 focus:bg-white/8">
                     <kbd
                         class="hidden sm:block absolute right-4 top-1/2 -translate-y-1/2 rounded-md border border-white/10 px-1.5 text-xs text-zinc-500">/</kbd>
                 </form>

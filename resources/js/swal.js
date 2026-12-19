@@ -46,9 +46,9 @@ function decorate(options) {
         },
     };
 
-    // Toast: tanpa bar warna, tampil agak lama, dan berhenti selama disentuh/diarahkan kursor
+    // Toast: bar waktu netral, tampil agak lama, dan berhenti selama disentuh/diarahkan kursor
     if (next.toast) {
-        next.timerProgressBar = false;
+        next.timerProgressBar = true;
         next.timer = next.timer || 5000;
         next.didOpen = (el) => {
             el.addEventListener("mouseenter", () => window.Swal.stopTimer());

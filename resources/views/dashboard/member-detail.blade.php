@@ -36,7 +36,7 @@
                     @foreach ($profile as [$label, $value])
                         <div>
                             <dt class="text-zinc-500">{{ $label }}</dt>
-                            <dd class="mt-0.5 font-medium text-white break-words">{{ $value }}</dd>
+                            <dd class="mt-0.5 font-medium text-white wrap-break-word">{{ $value }}</dd>
                         </div>
                     @endforeach
                 </dl>
